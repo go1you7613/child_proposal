@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<title>제안서 작업 현황</title>
+<link rel="stylesheet" href="00_common/template/fonts.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:28px 34px;font-family:"Pretendard",-apple-system,sans-serif;
+     color:#3A4152;background:#F7F8FA;font-size:13px;line-height:1.6}
+h1{font-family:"Paperlogy",sans-serif;font-size:21px;color:#1A1F2B;margin:0 0 4px}
+.sub{color:#9AA1B0;font-size:12px;margin-bottom:20px}
+.kpi{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.kpi div{background:#fff;border:1px solid #DFE3EA;border-radius:6px;padding:10px 16px;min-width:104px}
+.kpi b{display:block;font-family:"Paperlogy",sans-serif;font-size:19px;color:#184898}
+.kpi span{font-size:11px;color:#9AA1B0}
+.kpi .bad b{color:#C0392B}
+/* 일괄 제어 — KPI 줄 오른쪽 끝. 카드가 아니므로 카드 스타일을 전부 되돌린다. */
+.kpi div.kpi-act{margin-left:auto;display:flex;gap:6px;align-items:center;
+     background:none;border:0;border-radius:0;padding:0;min-width:0}
+.kpi-act button{font-family:inherit;font-size:12px;font-weight:600;color:#6B7385;
+     background:#fff;border:1px solid #DFE3EA;border-radius:6px;padding:9px 15px;cursor:pointer}
+.kpi-act button:hover{border-color:#184898;color:#184898;background:#FAFCFF}
+.kpi-act button:active{background:#EDF3FB}
+.ch{background:#fff;border:1px solid #DFE3EA;border-radius:6px;margin-bottom:12px;overflow:hidden}
+.ch>h2{font-family:"Paperlogy",sans-serif;font-size:14px;margin:0;padding:11px 16px;
+       background:#EDF3FB;border-left:3px solid #184898;color:#1A1F2B;
+       display:flex;justify-content:space-between;align-items:center}
+.ch>h2 em{font-style:normal;font-size:11px;color:#6B7385;font-weight:400}
+/* ── 아코디언 ── 장(章) 헤더를 눌러 접는다. 상태는 localStorage 에 남는다. */
+.ch>h2{cursor:pointer;user-select:none;-webkit-user-select:none}
+.ch>h2 .t{flex:1 1 auto;min-width:0}
+.ch>h2 .r{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.chev{display:block;width:7px;height:7px;flex:0 0 auto;
+      border-right:1.6px solid #6B7385;border-bottom:1.6px solid #6B7385;
+      transform:rotate(45deg) translate(-2px,-2px);transition:transform .14s ease}
+.ch.collapsed .chev{transform:rotate(-135deg) translate(-2px,-2px)}
+.ch.collapsed>.ch-body{display:none}
+/* ── 도구 블록(A3 장표) ── 본문 장과 구분하려고 헤더 색을 뺀다. */
+.ch.tool>h2{background:#F2F4F7;border-left-color:#9AA1B0}
+/* ── 도구 버튼 줄 ── 카탈로그·규격서·아이콘. 여는 것 말고 할 일이 없어
+   표가 아니라 버튼으로 둔다. KPI 줄 바로 아래에 붙는다. */
+.toolbar{display:flex;flex-wrap:wrap;gap:7px;margin:-8px 0 20px}
+.toolbar a.tbtn{display:inline-flex;align-items:center;gap:6px;
+      background:#fff;border:1px solid #DFE3EA;border-radius:6px;
+      padding:8px 14px;font-size:12px;font-weight:600;color:#6B7385;
+      text-decoration:none;white-space:nowrap}
+.toolbar a.tbtn:hover{border-color:#184898;color:#184898;background:#FAFCFF;
+      text-decoration:none}
+.toolbar a.tbtn i{font-style:normal;font-size:11px;font-weight:600;color:#9AA1B0;
+      background:#F0F1F4;border-radius:999px;padding:1px 7px}
+table{width:100%;border-collapse:collapse}
+th,td{border-top:1px solid #EDEFF3;padding:7px 16px;text-align:left;vertical-align:top}
+th{background:#fff;color:#9AA1B0;font-size:11px;font-weight:600;white-space:nowrap}
+a{color:#184898;text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.empty{padding:13px 16px;color:#C8CDD6;font-size:12px}
+.pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:600}
+.ok{background:#E8F4EC;color:#1E7A45}
+.err{background:#FBE9E7;color:#C0392B}
+.warn{background:#FEF5E3;color:#9A6600}
+.none{background:#F0F1F4;color:#9AA1B0}
+.a3{background:#EDF3FB;color:#184898}
+.bar{display:inline-block;width:52px;height:6px;background:#EDEFF3;border-radius:3px;
+     vertical-align:middle;margin-right:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#184898}
+.bar i.hi{background:#C0392B}
+.secs{color:#9AA1B0;font-size:11px}
+.det{color:#C0392B;font-size:11px;padding-left:6px}
+footer{margin-top:22px;color:#C8CDD6;font-size:11px}
+
+.infobar{display:flex;flex-wrap:wrap;gap:7px;margin:-8px 0 20px}
+.ibtn{font-family:inherit;font-size:12.5px;font-weight:600;color:#fff;background:#184898;
+      border:1px solid #184898;border-radius:6px;padding:9px 16px;cursor:pointer}
+.ibtn:hover{background:#123A7C}
+.ibtn.off{background:#fff;color:#9AA1B0;border-color:#DFE3EA}
+.ibtn i{font-style:normal;font-size:11px;margin-left:4px}
+.panel-wrap{position:fixed;inset:0;background:rgba(26,31,43,.35);z-index:10;
+      display:flex;justify-content:center;align-items:flex-start;padding:40px 20px;overflow:auto}
+.panel-wrap[hidden],.panel[hidden]{display:none}
+.panel{background:#fff;border-radius:8px;width:min(980px,100%);box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.panel-hd{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;
+      border-bottom:1px solid #EDEFF3;font-family:"Paperlogy",sans-serif;font-size:15px;color:#1A1F2B}
+.pclose{font-family:inherit;font-size:12px;border:1px solid #DFE3EA;background:#fff;border-radius:6px;
+      padding:5px 12px;cursor:pointer;color:#6B7385}
+.panel-bd{padding:6px 22px 22px}
+.panel-bd h3.md,.panel-bd h4.md,.panel-bd h5.md,.panel-bd h6.md{font-family:"Paperlogy",sans-serif;
+      color:#1A1F2B;margin:18px 0 6px}
+.panel-bd h3.md{font-size:17px}.panel-bd h4.md{font-size:14.5px;border-left:3px solid #184898;padding-left:8px}
+.panel-bd h5.md,.panel-bd h6.md{font-size:13px}
+.panel-bd table.md{margin:6px 0 10px;border:1px solid #EDEFF3}
+.panel-bd table.md th{background:#EDF3FB;color:#184898}
+.panel-bd table.md td,.panel-bd table.md th{padding:6px 10px;font-size:12px;border:1px solid #EDEFF3}
+.panel-bd ul.md{margin:4px 0;padding-left:18px}
+.panel-bd blockquote{margin:6px 0;padding:6px 12px;background:#F7F8FA;border-left:3px solid #DFE3EA}
+.panel-bd code{background:#F0F1F4;padding:0 4px;border-radius:3px;font-size:11.5px}
+.ch.toc{border-color:#184898}
+.toc-t .sec-row td{background:#F7F9FD}
+.toc-t .it-row td{padding-top:5px;padding-bottom:5px}
+.rq{display:inline-block;font-size:10.5px;color:#9AA1B0;background:#F0F1F4;border-radius:3px;
+    padding:0 5px;margin:1px 2px 1px 0}
+.rq.on{color:#184898;background:#EDF3FB}
+.toc-t .pill{white-space:nowrap}
+a.obtn{display:inline-block;white-space:nowrap;font-size:11.5px;border:1px solid #184898;border-radius:5px;
+       padding:2px 10px;text-decoration:none}
+a.obtn:hover{background:#184898;color:#fff;text-decoration:none}
+</style></head><body>
+<h1>제안서 작업 현황</h1>
+<div class="sub">2027년 어린이놀이시설 안전관리시스템 유지보수 및 기능개선 · 확인용 (제출본 아님) · 생성 2026-12-03 09:34</div>
+<div class="kpi">
+<div><b>0%</b><span>진행률 · 항 0/79</span></div>
+<div><b>0 / 105</b><span>완료 배점</span></div>
+<div class=""><b>0</b><span>보류 항</span></div>
+<div class=""><b>81 / 81</b><span>요구사항 수록 ✓</span></div>
+<div><b>164</b><span>총 페이지 (본문만)</span></div>
+<div><b>0</b><span>별첨 페이지</span></div>
+<div><b>0</b><span>정량 페이지</span></div>
+<div><b>29</b><span>HTML 파일</span></div>
+<div><b>0</b><span>A3 페이지</span></div>
+<div class="bad"><b>6</b><span>검증 오류</span></div>
+<div><b>45</b><span>경고</span></div>
+<div class="kpi-act"><button type="button" data-all="open">전체 열기</button><button type="button" data-all="close">전체 닫기</button></div>
+</div>
+<div class="infobar"><button type="button" class="ibtn off" data-panel="summary">제안 요약 <i>미작성</i></button><button type="button" class="ibtn off" data-panel="company">업체 정보 <i>미작성</i></button><button type="button" class="ibtn" data-panel="sales">영업 확인사항</button></div>
+<div class="panel-wrap" hidden><div class="panel" id="panel-summary" hidden><div class="panel-hd"><b>제안 요약</b><button type="button" class="pclose" aria-label="닫기">닫기</button></div><div class="panel-bd"><div class="empty">아직 문서가 없습니다. <code>00_common/제안요약.md</code> 를 만들면 다음 빌드에 표시됩니다.</div></div></div><div class="panel" id="panel-company" hidden><div class="panel-hd"><b>업체 정보</b><button type="button" class="pclose" aria-label="닫기">닫기</button></div><div class="panel-bd"><div class="empty">아직 문서가 없습니다. <code>00_common/제안사정보.md</code> 를 만들면 다음 빌드에 표시됩니다.</div></div></div><div class="panel" id="panel-sales" hidden><div class="panel-hd"><b>영업 확인사항</b><button type="button" class="pclose" aria-label="닫기">닫기</button></div><div class="panel-bd"><h3 class='md'>미확정 질의서 - 2027년 어린이놀이시설 안전관리시스템 유지보수 및 기능개선</h3>
+<p>자료가 없어 쓰지 못한 것을 모은다. 내용을 지어내지 않는다. (갱신 2026-11-30)</p>
+<h4 class='md'>1. 업체 확인 (C)</h4>
+<table class="md">
+<tr><th>#</th><th>절</th><th>필요한 자료</th><th>요청 대상</th><th>상태</th></tr>
+<tr><td>C-01</td><td>전체</td><td>제안사 확정 (타나유엑스디 / 다른 업체), 단독 / 공동수급 / 하도급</td><td>김창균</td><td>대기</td></tr>
+<tr><td>C-02</td><td>1.1</td><td>일반현황, 연혁, 최근 3년 자본금, 부문별 매출 (서식 1호)</td><td>제안사</td><td>대기</td></tr>
+<tr><td>C-03</td><td>1.1</td><td>유사사업 실적 (재난, 안전 정보시스템 유지관리, 최근 3년), 실적증명서 (서식 2호)</td><td>제안사</td><td>대기</td></tr>
+<tr><td>C-04</td><td>1.1</td><td>신용평가등급 확인서 (나라장터 조회 여부)</td><td>제안사</td><td>대기</td></tr>
+<tr><td>C-05</td><td>1.2</td><td>수행조직, PM (공고일부터 평가일까지 재직), 비상 연락망</td><td>제안사</td><td>대기</td></tr>
+<tr><td>C-06</td><td>1.3</td><td>투입인력 명단, 이력, 자격 (PM, PL, 주요 기술자)</td><td>제안사</td><td>대기</td></tr>
+<tr><td>C-07</td><td>3.3</td><td>작업장소 (비상주 근무지), 보유 장비, 원격 작업 보안 체계</td><td>제안사</td><td>대기</td></tr>
+<tr><td>C-08</td><td>5.1</td><td>품질 인증 (SP 인증, ISO 등) 보유 여부</td><td>제안사</td><td>대기</td></tr>
+<tr><td>C-09</td><td>4.3</td><td>안전보건 관리 인력, 산업재해 발생 현황</td><td>제안사</td><td>대기</td></tr>
+<tr><td>C-10</td><td>2.1</td><td>서비스데스크 운영 인력, 운영 시간</td><td>제안사</td><td>대기</td></tr>
+<tr><td>C-11</td><td>2.1</td><td>2023 고도화 사업 참여 이력 (계약 형태, 금액, 완료일) - 사업 이해, 실적 근거</td><td>김창균</td><td>대기</td></tr>
+</table>
+<h4 class='md'>2. 발주처 질의 (K)</h4>
+<table class="md">
+<tr><th>#</th><th>절</th><th>내용</th><th>근거</th><th>상태</th></tr>
+<tr><td>K-01</td><td>1.1</td><td>유사 실적 범위에 구축(고도화) 사업 포함 여부</td><td>정량평가 수행실적</td><td>후보</td></tr>
+<tr><td>K-02</td><td>1.1</td><td>창업기업 신용평가 특례 적용 여부 (추정가격 고시금액 이상 건)</td><td>정량평가 주 4</td><td>후보</td></tr>
+<tr><td>K-03</td><td>2.1</td><td>2.28 전 조치 범위 (어떤 기능까지), 하위법령 확정 일정</td><td>RFP Ⅰ-2, Ⅱ-3</td><td>후보</td></tr>
+<tr><td>K-04</td><td>전체</td><td>현행 시스템 구성도 방문 열람 가능 일정 (보안서약)</td><td>RFP Ⅱ-2</td><td>후보</td></tr>
+<tr><td>K-05</td><td>전체</td><td>A3 용지 사용 가능 범위</td><td>RFP Ⅴ-2 「기타 용지 일부」</td><td>후보</td></tr>
+<tr><td>K-06</td><td>2.1</td><td>SLA 선택지표(가중치 70%) 예시 또는 전년도 지표</td><td>PMR-09</td><td>후보</td></tr>
+<tr><td>K-07</td><td>5.7</td><td>클라우드 네이티브 전환 본사업 일정, 사업자, 지원 범위</td><td>MPR-06</td><td>후보</td></tr>
+<tr><td>K-08</td><td>2.1</td><td>2차 인증 문자 발송 비용 부담 주체</td><td>SFR-11</td><td>후보</td></tr>
+</table><div class="secs" style="margin-top:14px">원본: <a href="00_common/%EB%AF%B8%ED%99%95%EC%A0%95_%EC%A7%88%EC%9D%98%EC%84%9C.md">00_common/미확정_질의서.md</a></div></div></div></div>
+<div class="toolbar"><a class="tbtn" href="00_common/template/%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83%EC%B9%B4%ED%83%88%EB%A1%9C%EA%B7%B8.html">레이아웃 카탈로그</a><a class="tbtn" href="00_common/template/%EB%B3%84%EC%B2%A8%EC%B9%B4%ED%83%88%EB%A1%9C%EA%B7%B8.html">별첨 카탈로그</a><a class="tbtn" href="00_common/template/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B7%9C%EA%B2%A9%EC%84%9C.md">디자인 규격서</a><a class="tbtn" href="00_common/template/%EA%B3%A8%EA%B2%A9%EA%B7%9C%EA%B2%A9%EC%84%9C.md">골격 규격서</a><a class="tbtn" href="00_common/template/%EC%95%84%EC%9D%B4%EC%BD%98%EA%B7%9C%EA%B2%A9%EC%84%9C.md">아이콘 규격서</a></div>
+<div class="ch toc" data-ch="__toc">
+<h2><span class="t">목차 진행 현황</span><span class="r"><em>항 0 / 79 완료</em><i class="chev"></i></span></h2>
+<div class="ch-body"><table class="toc-t"><thead><tr><th style="width:64px">번호</th><th>목차</th><th style="width:58px" class="num">배점</th><th style="width:190px">요구사항</th><th style="width:70px" class="num">면수</th><th style="width:120px">진행</th><th style="width:84px">검증</th><th style="width:72px"></th></tr></thead><tbody>
+<tr class="sec-row"><td><b>Ⅰ-1</b></td><td><b>제안사 일반현황</b></td><td class="num">10</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/3</span></td><td><span class="pill warn">경고 3</span></td><td><a class="obtn" href="20_1_%EC%9D%BC%EB%B0%98%ED%98%84%ED%99%A9/10_%EC%A0%9C%EC%95%88%EC%82%AC%EC%9D%BC%EB%B0%98%ED%98%84%ED%99%A9.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">1.1.1</td><td>일반현황 및 주요 연혁 (서식 1호)</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">1.1.2</td><td>자본금, 부문별 매출 현황 (최근 3년)</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">1.1.3</td><td>유사사업 수행실적 (서식 2호, 최근 3년)</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅰ-2</b></td><td><b>제안사의 조직 및 업무분장</b></td><td class="num">4</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/4</span></td><td><span class="pill warn">경고 2</span></td><td><a class="obtn" href="20_1_%EC%9D%BC%EB%B0%98%ED%98%84%ED%99%A9/20_%EC%A0%9C%EC%95%88%EC%82%AC%EC%9D%98%EC%A1%B0%EC%A7%81%EB%B0%8F%EC%97%85%EB%AC%B4%EB%B6%84%EC%9E%A5.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">1.2.1</td><td>사업 추진체계 (발주기관, 이해관계 기관, 사업자)</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">1.2.2</td><td>수행조직 구성 및 역할, 책임</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">1.2.3</td><td>업무분장, 협력 및 품질 확보 방안</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">1.2.4</td><td>사업관리자(PM) 및 비상 연락 체계</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅰ-3</b></td><td><b>투입인력</b></td><td class="num">—</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/3</span></td><td><span class="pill warn">경고 1</span></td><td><a class="obtn" href="20_1_%EC%9D%BC%EB%B0%98%ED%98%84%ED%99%A9/30_%ED%88%AC%EC%9E%85%EC%9D%B8%EB%A0%A5.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">1.3.1</td><td>투입인력 구성 및 수행방식 (비상주, 긴급 시 상주)</td><td></td><td><span class="rq on">MHR-01</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">1.3.2</td><td>핵심인력 이력 (PM, PL, 주요 기술자)</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">1.3.3</td><td>인력 관리, 교체 절차</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅰ-4</b></td><td><b>사업 이해 및 추진전략</b></td><td class="num">8</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/6</span></td><td><span class="pill ok">통과</span></td><td><a class="obtn" href="20_1_%EC%9D%BC%EB%B0%98%ED%98%84%ED%99%A9/40_%EC%82%AC%EC%97%85%EC%9D%B4%ED%95%B4%EB%B0%8F%EC%B6%94%EC%A7%84%EC%A0%84%EB%9E%B5.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">1.4.1</td><td>사업 배경 및 목표</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">1.4.2</td><td>현행 시스템 현황 및 문제점</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">1.4.3</td><td>법 개정에 따른 개선 방향 (놀이기구, 놀이공간 이원화)</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">1.4.4</td><td>추진전략 (일정, 위험요소 고려)</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">1.4.5</td><td>요구사항 대응 요약</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">1.4.6</td><td>기대효과</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅱ-1</b></td><td><b>기능개선 및 운영</b></td><td class="num">10</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/12</span></td><td><span class="pill warn">경고 2</span></td><td><a class="obtn" href="30_2_%EC%88%98%ED%96%89%EA%B3%84%ED%9A%8D/10_%EA%B8%B0%EB%8A%A5%EA%B0%9C%EC%84%A0%EB%B0%8F%EC%9A%B4%EC%98%81.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">2.1.1</td><td>운영 및 유지관리 총괄</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.1.2</td><td>서비스데스크 운영 및 관리</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.1.3</td><td>서비스수준관리 (SLA)</td><td></td><td><span class="rq on">PMR-09</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.1.4</td><td>OpenAPI 운영, 시스템 변경 반영</td><td></td><td><span class="rq on">MPR-03</span> <span class="rq on">MPR-04</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.1.5</td><td>신종 어린이놀이시설 관리 기능</td><td></td><td><span class="rq on">SFR-01</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.1.6</td><td>안전성평가 기능</td><td></td><td><span class="rq on">SFR-02</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.1.7</td><td>중대사고 통보 기능</td><td></td><td><span class="rq on">SFR-03</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.1.8</td><td>온라인서비스센터 실시간 처리 기능</td><td></td><td><span class="rq on">SFR-04</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.1.9</td><td>이수증 발급, 안전검사 결과 관리</td><td></td><td><span class="rq on">SFR-05</span> <span class="rq on">SFR-06</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.1.10</td><td>안전점검 대리인 관리, 사용자 편의 기능</td><td></td><td><span class="rq on">SFR-07</span> <span class="rq on">SFR-08</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.1.11</td><td>통계 현황정보, 알림통지 관리</td><td></td><td><span class="rq on">SFR-09</span> <span class="rq on">SFR-10</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.1.12</td><td>2차 인증 기능</td><td></td><td><span class="rq on">SFR-11</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅱ-2</b></td><td><b>예방 및 점검</b></td><td class="num">5</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/3</span></td><td><span class="pill warn">경고 2</span></td><td><a class="obtn" href="30_2_%EC%88%98%ED%96%89%EA%B3%84%ED%9A%8D/20_%EC%98%88%EB%B0%A9%EB%B0%8F%EC%A0%90%EA%B2%80.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">2.2.1</td><td>예방점검 대상 및 주기</td><td></td><td><span class="rq on">MPR-01</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.2.2</td><td>점검 체계 및 지원</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.2.3</td><td>점검 결과 처리 및 보고</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅱ-3</b></td><td><b>장애대응 및 복구</b></td><td class="num">5</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/4</span></td><td><span class="pill warn">경고 1</span></td><td><a class="obtn" href="30_2_%EC%88%98%ED%96%89%EA%B3%84%ED%9A%8D/30_%EC%9E%A5%EC%95%A0%EB%8C%80%EC%9D%91%EB%B0%8F%EB%B3%B5%EA%B5%AC.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">2.3.1</td><td>장애 등급 및 처리 기준</td><td></td><td><span class="rq on">MPR-02</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.3.2</td><td>장애대응체계 구성 및 운영</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.3.3</td><td>원인 분석 및 긴급 복구</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.3.4</td><td>장애관리 매뉴얼 및 교육훈련</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅱ-4</b></td><td><b>데이터 요구사항</b></td><td class="num">5</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/5</span></td><td><span class="pill ok">통과</span></td><td><a class="obtn" href="30_2_%EC%88%98%ED%96%89%EA%B3%84%ED%9A%8D/40_%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">2.4.1</td><td>데이터 표준 수립 및 관리</td><td></td><td><span class="rq on">DAR-01</span> <span class="rq on">DAR-02</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.4.2</td><td>분류체계 재설계 및 데이터 구조</td><td></td><td><span class="rq on">DAR-03</span> <span class="rq on">DAR-04</span> <span class="rq on">DAR-05</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.4.3</td><td>기존 데이터 전환 및 검증</td><td></td><td><span class="rq on">DAR-06</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.4.4</td><td>데이터 관리체계, 품질 유지관리</td><td></td><td><span class="rq on">DAR-07</span> <span class="rq on">DAR-10</span> <span class="rq on">DAR-11</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">2.4.5</td><td>데이터 개방, 메타데이터, 법령 준수</td><td></td><td><span class="rq on">DAR-08</span> <span class="rq on">DAR-09</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅲ-1</b></td><td><b>시스템 운영 요구사항</b></td><td class="num">—</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/4</span></td><td><span class="pill warn">경고 2</span></td><td><a class="obtn" href="40_3_%EC%88%98%ED%96%89%EA%B8%B0%EB%B0%98/10_%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9A%B4%EC%98%81%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">3.1.1</td><td>운영 절차 및 방법</td><td></td><td><span class="rq on">PSR-01</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">3.1.2</td><td>성능 관리</td><td></td><td><span class="rq on">PER-01</span> <span class="rq on">PER-02</span> <span class="rq on">PER-03</span> <span class="rq on">PER-04</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">3.1.3</td><td>인터페이스, 접근성 및 호환성</td><td></td><td><span class="rq on">SIR-01</span> <span class="rq on">SIR-02</span> <span class="rq on">SIR-03</span> <span class="rq on">SIR-04</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">3.1.4</td><td>운영 중 비상사태 대응</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅲ-2</b></td><td><b>제약사항</b></td><td class="num">5</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/4</span></td><td><span class="pill warn">경고 1</span></td><td><a class="obtn" href="40_3_%EC%88%98%ED%96%89%EA%B8%B0%EB%B0%98/20_%EC%A0%9C%EC%95%BD%EC%82%AC%ED%95%AD.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">3.2.1</td><td>제약사항 대응 총괄</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">3.2.2</td><td>표준, 지침 준수</td><td></td><td><span class="rq on">COR-02</span> <span class="rq on">COR-03</span> <span class="rq on">COR-04</span> <span class="rq on">COR-05</span> <span class="rq on">COR-10</span> <span class="rq on">COR-11</span> <span class="rq on">COR-12</span> <span class="rq on">COR-13</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">3.2.3</td><td>법제도 준수 (하도급, SW사업 정보, 과업심의 등)</td><td></td><td><span class="rq on">COR-01</span> <span class="rq on">COR-07</span> <span class="rq on">COR-08</span> <span class="rq on">COR-09</span> <span class="rq on">COR-14</span> <span class="rq on">COR-15</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">3.2.4</td><td>제약사항 검증 방안</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅲ-3</b></td><td><b>수행환경</b></td><td class="num">4</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/2</span></td><td><span class="pill warn">경고 2</span></td><td><a class="obtn" href="40_3_%EC%88%98%ED%96%89%EA%B8%B0%EB%B0%98/30_%EC%88%98%ED%96%89%ED%99%98%EA%B2%BD.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">3.3.1</td><td>작업장소 및 장비</td><td></td><td><span class="rq on">COR-06</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">3.3.2</td><td>원격 작업 보안 관리</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅳ-1</b></td><td><b>관리방법론</b></td><td class="num">9</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/6</span></td><td><span class="pill ok">통과</span></td><td><a class="obtn" href="50_4_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EA%B4%80%EB%A6%AC/10_%EA%B4%80%EB%A6%AC%EB%B0%A9%EB%B2%95%EB%A1%A0.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">4.1.1</td><td>사업추진방법론 및 단계별 산출물</td><td></td><td><span class="rq on">QUR-05</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">4.1.2</td><td>진도 관리, 보고 체계</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">4.1.3</td><td>위험 및 이슈 관리</td><td></td><td><span class="rq on">QUR-04</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">4.1.4</td><td>형상 및 문서 관리</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">4.1.5</td><td>기능점수(FP) 재산정</td><td></td><td><span class="rq on">PMR-08</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">4.1.6</td><td>분리발주 사업자 협력 (클라우드 네이티브 전환)</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅳ-2</b></td><td><b>일정계획</b></td><td class="num">5</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/3</span></td><td><span class="pill warn">경고 3</span></td><td><a class="obtn" href="50_4_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EA%B4%80%EB%A6%AC/20_%EC%9D%BC%EC%A0%95%EA%B3%84%ED%9A%8D.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">4.2.1</td><td>전체 일정 (법 시행 2.28, 기능개선 6개월)</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">4.2.2</td><td>단계별 활동, 산출물 연계</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">4.2.3</td><td>자원, 인력 투입 계획</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅳ-3</b></td><td><b>안전 및 보건관리</b></td><td class="num">3</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/2</span></td><td><span class="pill warn">경고 2</span></td><td><a class="obtn" href="50_4_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EA%B4%80%EB%A6%AC/30_%EC%95%88%EC%A0%84%EB%B0%8F%EB%B3%B4%EA%B1%B4%EA%B4%80%EB%A6%AC.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">4.3.1</td><td>안전보건 관리 인력 및 활동 계획</td><td></td><td><span class="rq on">COR-16</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">4.3.2</td><td>안전보건 교육 계획</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅴ-1</b></td><td><b>품질보증</b></td><td class="num">5</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/3</span></td><td><span class="pill warn">경고 1</span></td><td><a class="obtn" href="60_5_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%A7%80%EC%9B%90/10_%ED%92%88%EC%A7%88%EB%B3%B4%EC%A6%9D.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">5.1.1</td><td>품질보증 조직 및 절차</td><td></td><td><span class="rq on">QUR-01</span> <span class="rq on">QUR-02</span> <span class="rq on">QUR-03</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">5.1.2</td><td>신뢰성, 이식성, 상호운용성</td><td></td><td><span class="rq on">QUR-06</span> <span class="rq on">QUR-07</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">5.1.3</td><td>테스트 및 시범운영</td><td></td><td><span class="rq on">TER-01</span> <span class="rq on">TER-02</span> <span class="rq on">TER-03</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅴ-2</b></td><td><b>교육훈련</b></td><td class="num">4</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/2</span></td><td><span class="pill warn">경고 1</span></td><td><a class="obtn" href="60_5_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%A7%80%EC%9B%90/20_%EA%B5%90%EC%9C%A1%ED%9B%88%EB%A0%A8.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">5.2.1</td><td>대상별 교육 계획 (관리자, 사용자)</td><td></td><td><span class="rq on">PSR-02</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">5.2.2</td><td>교육 방법, 일정, 조직</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅴ-3</b></td><td><b>유지관리</b></td><td class="num">—</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/2</span></td><td><span class="pill warn">경고 4</span></td><td><a class="obtn" href="60_5_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%A7%80%EC%9B%90/30_%EC%9C%A0%EC%A7%80%EA%B4%80%EB%A6%AC.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">5.3.1</td><td>유지관리 계획, 조직, 절차, 범위</td><td></td><td><span class="rq on">MPR-05</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">5.3.2</td><td>하자보수</td><td></td><td><span class="rq on">PSR-04</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅴ-4</b></td><td><b>기밀보안</b></td><td class="num">10</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/4</span></td><td><span class="pill warn">경고 5</span></td><td><a class="obtn" href="60_5_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%A7%80%EC%9B%90/40_%EA%B8%B0%EB%B0%80%EB%B3%B4%EC%95%88.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">5.4.1</td><td>기밀보안 체계 및 관리적 보안</td><td></td><td><span class="rq on">PMR-01</span> <span class="rq on">PMR-02</span> <span class="rq on">PMR-03</span> <span class="rq on">PMR-04</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">5.4.2</td><td>물리적 보안 (사무실, 장비, 매체, 네트워크)</td><td></td><td><span class="rq on">PMR-05</span> <span class="rq on">PMR-06</span> <span class="rq on">PMR-07</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">5.4.3</td><td>기술적 보안 (시큐어코딩, 취약점 점검)</td><td></td><td><span class="rq on">SER-01</span> <span class="rq on">SER-02</span> <span class="rq on">SER-03</span> <span class="rq on">SER-04</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">5.4.4</td><td>개인정보 보호 대책</td><td></td><td><span class="rq on">SER-05</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅴ-5</b></td><td><b>비상대책</b></td><td class="num">5</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/2</span></td><td><span class="pill warn">경고 1</span></td><td><a class="obtn" href="60_5_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%A7%80%EC%9B%90/50_%EB%B9%84%EC%83%81%EB%8C%80%EC%B1%85.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">5.5.1</td><td>백업 및 복구 대책</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">5.5.2</td><td>비상 대응 체계</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅴ-6</b></td><td><b>인수인계</b></td><td class="num">4</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/2</span></td><td><span class="pill warn">경고 1</span></td><td><a class="obtn" href="60_5_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%A7%80%EC%9B%90/60_%EC%9D%B8%EC%88%98%EC%9D%B8%EA%B3%84.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">5.6.1</td><td>인계 전략, 검사 대상 및 방법</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">5.6.2</td><td>기술이전</td><td></td><td><span class="rq on">PSR-03</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="sec-row"><td><b>Ⅴ-7</b></td><td><b>기술지원</b></td><td class="num">4</td><td></td><td class="num">0</td><td><span class="bar"><i style="width:0%"></i></span><span class="secs">0/3</span></td><td><span class="pill warn">경고 1</span></td><td><a class="obtn" href="60_5_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%A7%80%EC%9B%90/70_%EA%B8%B0%EC%88%A0%EC%A7%80%EC%9B%90.html">열기</a></td></tr>
+<tr class="it-row"><td class="secs">5.7.1</td><td>기술지원 범위, 내용, 수준</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">5.7.2</td><td>클라우드 네이티브 전환 기술지원</td><td></td><td><span class="rq on">MPR-06</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+<tr class="it-row"><td class="secs">5.7.3</td><td>기술 매뉴얼</td><td></td><td><span class="secs">—</span></td><td class="num">0</td><td><span class="pill err">없음</span></td><td></td><td></td></tr>
+</tbody></table><div class="det" style="color:#9AA1B0;padding:8px 16px">상태는 원고에서 자동 판정합니다 (빈 면 → 미착수, 미작성 표시 남음 → 작성중, 없음 → 완료). 「보류」만 outline.json 항에 <code>"status": "보류"</code> 로 적습니다. 요구사항 코드가 파란색이면 원고에 data-req 로 수록된 것입니다.</div></div></div>
+<div class="ch collapsed tool" data-ch="tool-a3">
+<h2><span class="t">A3 장표</span><span class="r"><em>없음</em><i class="chev"></i></span></h2>
+<div class="ch-body">
+<div class="empty">A3 페이지가 없습니다. <code>95_A3/</code> 에 A3 장표를 만들고 본문에 같은 <code>data-a3</code> 를 가진 <code>.t-a3ref</code> 플레이스홀더를 넣으십시오.</div>
+</div></div>
+<div class="ch collapsed" data-ch="10_표지부">
+<h2><span class="t">10_표지부</span><span class="r"><em>5p · 파일 3</em><i class="chev"></i></span></h2>
+<div class="ch-body">
+<table><thead><tr><th style="width:30%">파일</th><th style="width:28%">절</th><th class="num" style="width:72px">페이지</th><th style="width:52px">A3</th><th style="width:120px">콘텐츠 사용률</th><th>검증</th></tr></thead><tbody>
+<tr><td><a href="10_%ED%91%9C%EC%A7%80%EB%B6%80/00_%ED%91%9C%EC%A7%80.html">00_표지.html</a></td><td class="secs">—</td><td class="num">0</td><td><span class="secs">—</span></td><td><span class="secs">—</span></td><td><span class="pill ok">통과</span>
+</td></tr>
+<tr><td><a href="10_%ED%91%9C%EC%A7%80%EB%B6%80/10_%EC%A1%B0%EA%B2%AC%ED%91%9C.html">10_조견표.html</a></td><td class="secs">조견표</td><td class="num">5</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:99%"></i></span><span class="secs">99%</span></td><td><span class="pill ok">통과</span>
+</td></tr>
+<tr><td><a href="10_%ED%91%9C%EC%A7%80%EB%B6%80/20_%EB%AA%A9%EC%B0%A8.html">20_목차.html</a></td><td class="secs">—</td><td class="num">0</td><td><span class="secs">—</span></td><td><span class="secs">—</span></td><td><span class="pill ok">통과</span>
+</td></tr>
+</tbody></table>
+</div></div>
+<div class="ch collapsed" data-ch="20_1_일반현황">
+<h2><span class="t">20_1_일반현황</span><span class="r"><em>23p · 파일 5</em><i class="chev"></i></span></h2>
+<div class="ch-body">
+<table><thead><tr><th style="width:30%">파일</th><th style="width:28%">절</th><th class="num" style="width:72px">페이지</th><th style="width:52px">A3</th><th style="width:120px">콘텐츠 사용률</th><th>검증</th></tr></thead><tbody>
+<tr><td><a href="20_1_%EC%9D%BC%EB%B0%98%ED%98%84%ED%99%A9/00_%EA%B0%84%EC%A7%80.html">00_간지.html</a></td><td class="secs">—</td><td class="num">0</td><td><span class="secs">—</span></td><td><span class="secs">—</span></td><td><span class="pill ok">통과</span>
+</td></tr>
+<tr><td><a href="20_1_%EC%9D%BC%EB%B0%98%ED%98%84%ED%99%A9/10_%EC%A0%9C%EC%95%88%EC%82%AC%EC%9D%BC%EB%B0%98%ED%98%84%ED%99%A9.html">10_제안사일반현황.html</a></td><td class="secs">Ⅰ-1 제안사 일반현황</td><td class="num">4</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill warn">경고 3</span>
+</td></tr>
+<tr><td><a href="20_1_%EC%9D%BC%EB%B0%98%ED%98%84%ED%99%A9/20_%EC%A0%9C%EC%95%88%EC%82%AC%EC%9D%98%EC%A1%B0%EC%A7%81%EB%B0%8F%EC%97%85%EB%AC%B4%EB%B6%84%EC%9E%A5.html">20_제안사의조직및업무분장.html</a></td><td class="secs">Ⅰ-2 제안사의 조직 및 업무분장</td><td class="num">5</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill warn">경고 2</span>
+</td></tr>
+<tr><td><a href="20_1_%EC%9D%BC%EB%B0%98%ED%98%84%ED%99%A9/30_%ED%88%AC%EC%9E%85%EC%9D%B8%EB%A0%A5.html">30_투입인력.html</a></td><td class="secs">Ⅰ-3 투입인력</td><td class="num">4</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill warn">경고 1</span>
+</td></tr>
+<tr><td><a href="20_1_%EC%9D%BC%EB%B0%98%ED%98%84%ED%99%A9/40_%EC%82%AC%EC%97%85%EC%9D%B4%ED%95%B4%EB%B0%8F%EC%B6%94%EC%A7%84%EC%A0%84%EB%9E%B5.html">40_사업이해및추진전략.html</a></td><td class="secs">Ⅰ-4 사업 이해 및 추진전략</td><td class="num">10</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill ok">통과</span>
+</td></tr>
+</tbody></table>
+</div></div>
+<div class="ch collapsed" data-ch="30_2_수행계획">
+<h2><span class="t">30_2_수행계획</span><span class="r"><em>60p · 파일 5</em><i class="chev"></i></span></h2>
+<div class="ch-body">
+<table><thead><tr><th style="width:30%">파일</th><th style="width:28%">절</th><th class="num" style="width:72px">페이지</th><th style="width:52px">A3</th><th style="width:120px">콘텐츠 사용률</th><th>검증</th></tr></thead><tbody>
+<tr><td><a href="30_2_%EC%88%98%ED%96%89%EA%B3%84%ED%9A%8D/00_%EA%B0%84%EC%A7%80.html">00_간지.html</a></td><td class="secs">—</td><td class="num">0</td><td><span class="secs">—</span></td><td><span class="secs">—</span></td><td><span class="pill ok">통과</span>
+</td></tr>
+<tr><td><a href="30_2_%EC%88%98%ED%96%89%EA%B3%84%ED%9A%8D/10_%EA%B8%B0%EB%8A%A5%EA%B0%9C%EC%84%A0%EB%B0%8F%EC%9A%B4%EC%98%81.html">10_기능개선및운영.html</a></td><td class="secs">Ⅱ-1 기능개선 및 운영</td><td class="num">33</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill warn">경고 2</span>
+</td></tr>
+<tr><td><a href="30_2_%EC%88%98%ED%96%89%EA%B3%84%ED%9A%8D/20_%EC%98%88%EB%B0%A9%EB%B0%8F%EC%A0%90%EA%B2%80.html">20_예방및점검.html</a></td><td class="secs">Ⅱ-2 예방 및 점검</td><td class="num">7</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill warn">경고 2</span>
+</td></tr>
+<tr><td><a href="30_2_%EC%88%98%ED%96%89%EA%B3%84%ED%9A%8D/30_%EC%9E%A5%EC%95%A0%EB%8C%80%EC%9D%91%EB%B0%8F%EB%B3%B5%EA%B5%AC.html">30_장애대응및복구.html</a></td><td class="secs">Ⅱ-3 장애대응 및 복구</td><td class="num">8</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill warn">경고 1</span>
+</td></tr>
+<tr><td><a href="30_2_%EC%88%98%ED%96%89%EA%B3%84%ED%9A%8D/40_%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD.html">40_데이터요구사항.html</a></td><td class="secs">Ⅱ-4 데이터 요구사항</td><td class="num">12</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill ok">통과</span>
+</td></tr>
+</tbody></table>
+</div></div>
+<div class="ch collapsed" data-ch="40_3_수행기반">
+<h2><span class="t">40_3_수행기반</span><span class="r"><em>20p · 파일 4</em><i class="chev"></i></span></h2>
+<div class="ch-body">
+<table><thead><tr><th style="width:30%">파일</th><th style="width:28%">절</th><th class="num" style="width:72px">페이지</th><th style="width:52px">A3</th><th style="width:120px">콘텐츠 사용률</th><th>검증</th></tr></thead><tbody>
+<tr><td><a href="40_3_%EC%88%98%ED%96%89%EA%B8%B0%EB%B0%98/00_%EA%B0%84%EC%A7%80.html">00_간지.html</a></td><td class="secs">—</td><td class="num">0</td><td><span class="secs">—</span></td><td><span class="secs">—</span></td><td><span class="pill ok">통과</span>
+</td></tr>
+<tr><td><a href="40_3_%EC%88%98%ED%96%89%EA%B8%B0%EB%B0%98/10_%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9A%B4%EC%98%81%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD.html">10_시스템운영요구사항.html</a></td><td class="secs">Ⅲ-1 시스템 운영 요구사항</td><td class="num">9</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill warn">경고 2</span>
+</td></tr>
+<tr><td><a href="40_3_%EC%88%98%ED%96%89%EA%B8%B0%EB%B0%98/20_%EC%A0%9C%EC%95%BD%EC%82%AC%ED%95%AD.html">20_제약사항.html</a></td><td class="secs">Ⅲ-2 제약사항</td><td class="num">8</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill warn">경고 1</span>
+</td></tr>
+<tr><td><a href="40_3_%EC%88%98%ED%96%89%EA%B8%B0%EB%B0%98/30_%EC%88%98%ED%96%89%ED%99%98%EA%B2%BD.html">30_수행환경.html</a></td><td class="secs">Ⅲ-3 수행환경</td><td class="num">3</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill warn">경고 2</span>
+</td></tr>
+</tbody></table>
+</div></div>
+<div class="ch collapsed" data-ch="50_4_프로젝트관리">
+<h2><span class="t">50_4_프로젝트관리</span><span class="r"><em>21p · 파일 4</em><i class="chev"></i></span></h2>
+<div class="ch-body">
+<table><thead><tr><th style="width:30%">파일</th><th style="width:28%">절</th><th class="num" style="width:72px">페이지</th><th style="width:52px">A3</th><th style="width:120px">콘텐츠 사용률</th><th>검증</th></tr></thead><tbody>
+<tr><td><a href="50_4_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EA%B4%80%EB%A6%AC/00_%EA%B0%84%EC%A7%80.html">00_간지.html</a></td><td class="secs">—</td><td class="num">0</td><td><span class="secs">—</span></td><td><span class="secs">—</span></td><td><span class="pill ok">통과</span>
+</td></tr>
+<tr><td><a href="50_4_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EA%B4%80%EB%A6%AC/10_%EA%B4%80%EB%A6%AC%EB%B0%A9%EB%B2%95%EB%A1%A0.html">10_관리방법론.html</a></td><td class="secs">Ⅳ-1 관리방법론</td><td class="num">11</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill ok">통과</span>
+</td></tr>
+<tr><td><a href="50_4_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EA%B4%80%EB%A6%AC/20_%EC%9D%BC%EC%A0%95%EA%B3%84%ED%9A%8D.html">20_일정계획.html</a></td><td class="secs">Ⅳ-2 일정계획</td><td class="num">6</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill warn">경고 3</span>
+</td></tr>
+<tr><td><a href="50_4_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EA%B4%80%EB%A6%AC/30_%EC%95%88%EC%A0%84%EB%B0%8F%EB%B3%B4%EA%B1%B4%EA%B4%80%EB%A6%AC.html">30_안전및보건관리.html</a></td><td class="secs">Ⅳ-3 안전 및 보건관리</td><td class="num">4</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill warn">경고 2</span>
+</td></tr>
+</tbody></table>
+</div></div>
+<div class="ch collapsed" data-ch="60_5_프로젝트지원">
+<h2><span class="t">60_5_프로젝트지원</span><span class="r"><em>40p · 파일 8</em><i class="chev"></i></span></h2>
+<div class="ch-body">
+<table><thead><tr><th style="width:30%">파일</th><th style="width:28%">절</th><th class="num" style="width:72px">페이지</th><th style="width:52px">A3</th><th style="width:120px">콘텐츠 사용률</th><th>검증</th></tr></thead><tbody>
+<tr><td><a href="60_5_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%A7%80%EC%9B%90/00_%EA%B0%84%EC%A7%80.html">00_간지.html</a></td><td class="secs">—</td><td class="num">0</td><td><span class="secs">—</span></td><td><span class="secs">—</span></td><td><span class="pill ok">통과</span>
+</td></tr>
+<tr><td><a href="60_5_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%A7%80%EC%9B%90/10_%ED%92%88%EC%A7%88%EB%B3%B4%EC%A6%9D.html">10_품질보증.html</a></td><td class="secs">Ⅴ-1 품질보증</td><td class="num">7</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill warn">경고 1</span>
+</td></tr>
+<tr><td><a href="60_5_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%A7%80%EC%9B%90/20_%EA%B5%90%EC%9C%A1%ED%9B%88%EB%A0%A8.html">20_교육훈련.html</a></td><td class="secs">Ⅴ-2 교육훈련</td><td class="num">4</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill warn">경고 1</span>
+</td></tr>
+<tr><td><a href="60_5_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%A7%80%EC%9B%90/30_%EC%9C%A0%EC%A7%80%EA%B4%80%EB%A6%AC.html">30_유지관리.html</a></td><td class="secs">Ⅴ-3 유지관리</td><td class="num">5</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill warn">경고 4</span>
+</td></tr>
+<tr><td><a href="60_5_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%A7%80%EC%9B%90/40_%EA%B8%B0%EB%B0%80%EB%B3%B4%EC%95%88.html">40_기밀보안.html</a></td><td class="secs">Ⅴ-4 기밀보안</td><td class="num">13</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill warn">경고 5</span>
+</td></tr>
+<tr><td><a href="60_5_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%A7%80%EC%9B%90/50_%EB%B9%84%EC%83%81%EB%8C%80%EC%B1%85.html">50_비상대책.html</a></td><td class="secs">Ⅴ-5 비상대책</td><td class="num">4</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill warn">경고 1</span>
+</td></tr>
+<tr><td><a href="60_5_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%A7%80%EC%9B%90/60_%EC%9D%B8%EC%88%98%EC%9D%B8%EA%B3%84.html">60_인수인계.html</a></td><td class="secs">Ⅴ-6 인수인계</td><td class="num">3</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill warn">경고 1</span>
+</td></tr>
+<tr><td><a href="60_5_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%A7%80%EC%9B%90/70_%EA%B8%B0%EC%88%A0%EC%A7%80%EC%9B%90.html">70_기술지원.html</a></td><td class="secs">Ⅴ-7 기술지원</td><td class="num">4</td><td><span class="secs">—</span></td><td><span class="bar"><i class="" style="width:100%"></i></span><span class="secs">100%</span></td><td><span class="pill warn">경고 1</span>
+</td></tr>
+</tbody></table>
+</div></div>
+<div class="ch collapsed" data-ch="90_별첨">
+<h2><span class="t">별첨</span><span class="r"><em>0개 파일 · 계획 58p · 작성 0p · 미착수</em><i class="chev"></i></span></h2>
+<div class="ch-body">
+<div class="empty">미착수</div>
+<div class="det" style="margin-top:10px">본문과 별도로 제출하며 <b>표지부 목차에는 넣지 않습니다</b>. 증빙 PDF 는 <b>03. 자료실/별첨증빙/</b> 에 올리면 150dpi JPEG(1125×1625 · 약 54KB/장)로 변환해 1장 = 1페이지로 배치합니다. 재직증명서·경력증빙에 주민번호 뒷자리·주소가 있으면 <b>자동 마스킹하지 않고 보고</b>합니다.</div>
+</div></div>
+<footer>build_index.py 로 자동 생성됩니다. 직접 수정하지 마십시오. 검증 결과는 validate.py 실행 후 반영됩니다. 장 제목을 누르면 접힙니다(접힘 상태는 브라우저에 저장).</footer>
+<script>
+(function(){
+  var KEY = 'ncsc.index.open.v2';
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { st = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} }
+
+  var list = [].slice.call(document.querySelectorAll('.ch[data-ch]'));
+  var items = [];
+
+  list.forEach(function(ch){
+    var id = ch.getAttribute('data-ch');
+    var h  = ch.querySelector('h2');
+    if (!h) return;
+    if (st[id]) ch.classList.remove('collapsed');
+    h.setAttribute('role', 'button');
+    h.setAttribute('tabindex', '0');
+    function mark(){
+      h.setAttribute('aria-expanded', ch.classList.contains('collapsed') ? 'false' : 'true');
+    }
+    function set(open){
+      ch.classList.toggle('collapsed', !open);
+      if (open) st[id] = 1; else delete st[id];
+      mark();
+    }
+    mark();
+    h.addEventListener('click', function(){
+      set(ch.classList.contains('collapsed')); save();
+    });
+    h.addEventListener('keydown', function(ev){
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault(); set(ch.classList.contains('collapsed')); save();
+      }
+    });
+    items.push(set);
+  });
+
+  document.querySelectorAll('[data-all]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var open = btn.getAttribute('data-all') === 'open';
+      items.forEach(function(set){ set(open); });
+      save();
+    });
+  });
+})();
+
+(function(){
+  var wrap = document.querySelector('.panel-wrap');
+  if (!wrap) return;
+  function close(){ wrap.hidden = true;
+    [].forEach.call(wrap.querySelectorAll('.panel'), function(p){ p.hidden = true; }); }
+  [].forEach.call(document.querySelectorAll('[data-panel]'), function(b){
+    b.addEventListener('click', function(){
+      close(); wrap.hidden = false;
+      document.getElementById('panel-' + b.getAttribute('data-panel')).hidden = false; });
+  });
+  [].forEach.call(wrap.querySelectorAll('.pclose'), function(b){ b.addEventListener('click', close); });
+  wrap.addEventListener('click', function(e){ if (e.target === wrap) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+})();
+</script>
+</body></html>

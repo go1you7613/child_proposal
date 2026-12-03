@@ -1,0 +1,719 @@
+{
+ "version": "0.1",
+ "style": "스타일 1 (라인 + 옅은 면)",
+ "grid": 64,
+ "icons": [
+  {
+   "file": "ic-person-citizen.svg",
+   "key": "person-citizen",
+   "group": "사람",
+   "name": "국민(사용자)",
+   "keywords": [
+    "국민",
+    "사용자",
+    "민원인",
+    "고객"
+   ]
+  },
+  {
+   "file": "ic-person-staff.svg",
+   "key": "person-staff",
+   "group": "사람",
+   "name": "담당자",
+   "keywords": [
+    "담당자",
+    "직원",
+    "업무",
+    "담당"
+   ]
+  },
+  {
+   "file": "ic-person-pm.svg",
+   "key": "person-pm",
+   "group": "사람",
+   "name": "PM, 관리자",
+   "keywords": [
+    "PM",
+    "관리자",
+    "책임자",
+    "사업관리"
+   ]
+  },
+  {
+   "file": "ic-person-developer.svg",
+   "key": "person-developer",
+   "group": "사람",
+   "name": "개발자",
+   "keywords": [
+    "개발자",
+    "개발",
+    "프로그래머"
+   ]
+  },
+  {
+   "file": "ic-person-tester.svg",
+   "key": "person-tester",
+   "group": "사람",
+   "name": "시험 담당",
+   "keywords": [
+    "시험",
+    "테스트",
+    "담당",
+    "테스터"
+   ]
+  },
+  {
+   "file": "ic-person-qa.svg",
+   "key": "person-qa",
+   "group": "사람",
+   "name": "품질 담당",
+   "keywords": [
+    "품질",
+    "QA",
+    "품질보증",
+    "담당"
+   ]
+  },
+  {
+   "file": "ic-person-security-officer.svg",
+   "key": "person-security-officer",
+   "group": "사람",
+   "name": "보안 담당",
+   "keywords": [
+    "보안",
+    "담당",
+    "보안관리자"
+   ]
+  },
+  {
+   "file": "ic-person-operator.svg",
+   "key": "person-operator",
+   "group": "사람",
+   "name": "운영자",
+   "keywords": [
+    "운영자",
+    "운영",
+    "헬프데스크",
+    "상담"
+   ]
+  },
+  {
+   "file": "ic-person-client.svg",
+   "key": "person-client",
+   "group": "사람",
+   "name": "발주처",
+   "keywords": [
+    "발주처",
+    "발주기관",
+    "기관",
+    "공공기관"
+   ]
+  },
+  {
+   "file": "ic-person-expert.svg",
+   "key": "person-expert",
+   "group": "사람",
+   "name": "외부 전문가",
+   "keywords": [
+    "전문가",
+    "자문",
+    "외부전문가",
+    "컨설턴트"
+   ]
+  },
+  {
+   "file": "ic-person-team.svg",
+   "key": "person-team",
+   "group": "사람",
+   "name": "팀",
+   "keywords": [
+    "팀",
+    "조직",
+    "인력",
+    "그룹",
+    "협업"
+   ]
+  },
+  {
+   "file": "ic-person-reviewer.svg",
+   "key": "person-reviewer",
+   "group": "사람",
+   "name": "감리, 검토자",
+   "keywords": [
+    "감리",
+    "검토",
+    "검수",
+    "점검자"
+   ]
+  },
+  {
+   "file": "ic-infra-web-server.svg",
+   "key": "infra-web-server",
+   "group": "시스템, 인프라",
+   "name": "WEB 서버",
+   "keywords": [
+    "웹서버",
+    "WEB",
+    "웹"
+   ]
+  },
+  {
+   "file": "ic-infra-was.svg",
+   "key": "infra-was",
+   "group": "시스템, 인프라",
+   "name": "WAS",
+   "keywords": [
+    "WAS",
+    "애플리케이션서버",
+    "응용서버",
+    "미들웨어"
+   ]
+  },
+  {
+   "file": "ic-infra-db.svg",
+   "key": "infra-db",
+   "group": "시스템, 인프라",
+   "name": "DB",
+   "keywords": [
+    "DB",
+    "데이터베이스",
+    "DBMS"
+   ]
+  },
+  {
+   "file": "ic-infra-storage.svg",
+   "key": "infra-storage",
+   "group": "시스템, 인프라",
+   "name": "스토리지",
+   "keywords": [
+    "스토리지",
+    "저장장치",
+    "디스크",
+    "NAS",
+    "SAN"
+   ]
+  },
+  {
+   "file": "ic-infra-backup.svg",
+   "key": "infra-backup",
+   "group": "시스템, 인프라",
+   "name": "백업",
+   "keywords": [
+    "백업",
+    "복구",
+    "백업장치"
+   ]
+  },
+  {
+   "file": "ic-infra-rack.svg",
+   "key": "infra-rack",
+   "group": "시스템, 인프라",
+   "name": "서버랙",
+   "keywords": [
+    "서버랙",
+    "랙",
+    "전산실",
+    "데이터센터",
+    "서버"
+   ]
+  },
+  {
+   "file": "ic-infra-switch.svg",
+   "key": "infra-switch",
+   "group": "시스템, 인프라",
+   "name": "스위치",
+   "keywords": [
+    "스위치",
+    "네트워크",
+    "L2",
+    "L3",
+    "라우터"
+   ]
+  },
+  {
+   "file": "ic-infra-firewall.svg",
+   "key": "infra-firewall",
+   "group": "시스템, 인프라",
+   "name": "방화벽",
+   "keywords": [
+    "방화벽",
+    "보안장비",
+    "침입차단"
+   ]
+  },
+  {
+   "file": "ic-infra-load-balancer.svg",
+   "key": "infra-load-balancer",
+   "group": "시스템, 인프라",
+   "name": "부하분산",
+   "keywords": [
+    "부하분산",
+    "L4",
+    "로드밸런서",
+    "이중화"
+   ]
+  },
+  {
+   "file": "ic-infra-cloud.svg",
+   "key": "infra-cloud",
+   "group": "시스템, 인프라",
+   "name": "클라우드",
+   "keywords": [
+    "클라우드",
+    "cloud",
+    "가상화",
+    "G클라우드"
+   ]
+  },
+  {
+   "file": "ic-infra-vm.svg",
+   "key": "infra-vm",
+   "group": "시스템, 인프라",
+   "name": "가상서버",
+   "keywords": [
+    "가상서버",
+    "VM",
+    "가상머신",
+    "가상화"
+   ]
+  },
+  {
+   "file": "ic-infra-pc.svg",
+   "key": "infra-pc",
+   "group": "시스템, 인프라",
+   "name": "PC",
+   "keywords": [
+    "PC",
+    "컴퓨터",
+    "단말",
+    "사용자PC"
+   ]
+  },
+  {
+   "file": "ic-infra-laptop.svg",
+   "key": "infra-laptop",
+   "group": "시스템, 인프라",
+   "name": "노트북",
+   "keywords": [
+    "노트북",
+    "랩톱",
+    "단말"
+   ]
+  },
+  {
+   "file": "ic-infra-mobile.svg",
+   "key": "infra-mobile",
+   "group": "시스템, 인프라",
+   "name": "모바일",
+   "keywords": [
+    "모바일",
+    "스마트폰",
+    "앱",
+    "휴대폰"
+   ]
+  },
+  {
+   "file": "ic-infra-tablet.svg",
+   "key": "infra-tablet",
+   "group": "시스템, 인프라",
+   "name": "태블릿",
+   "keywords": [
+    "태블릿",
+    "패드",
+    "모바일기기"
+   ]
+  },
+  {
+   "file": "ic-infra-api.svg",
+   "key": "infra-api",
+   "group": "시스템, 인프라",
+   "name": "API",
+   "keywords": [
+    "API",
+    "인터페이스",
+    "연계",
+    "오픈API"
+   ]
+  },
+  {
+   "file": "ic-infra-link.svg",
+   "key": "infra-link",
+   "group": "시스템, 인프라",
+   "name": "외부기관 연계",
+   "keywords": [
+    "연계",
+    "외부기관",
+    "기관간",
+    "연동",
+    "인터페이스"
+   ]
+  },
+  {
+   "file": "ic-infra-monitoring.svg",
+   "key": "infra-monitoring",
+   "group": "시스템, 인프라",
+   "name": "모니터링 화면",
+   "keywords": [
+    "모니터링",
+    "관제",
+    "대시보드",
+    "감시"
+   ]
+  },
+  {
+   "file": "ic-data-data.svg",
+   "key": "data-data",
+   "group": "데이터, 보안",
+   "name": "데이터",
+   "keywords": [
+    "데이터",
+    "테이블",
+    "정보",
+    "자료"
+   ]
+  },
+  {
+   "file": "ic-data-encryption.svg",
+   "key": "data-encryption",
+   "group": "데이터, 보안",
+   "name": "암호화",
+   "keywords": [
+    "암호화",
+    "잠금",
+    "보안",
+    "자물쇠"
+   ]
+  },
+  {
+   "file": "ic-data-key.svg",
+   "key": "data-key",
+   "group": "데이터, 보안",
+   "name": "키",
+   "keywords": [
+    "키",
+    "암호키",
+    "열쇠",
+    "인증키"
+   ]
+  },
+  {
+   "file": "ic-data-auth.svg",
+   "key": "data-auth",
+   "group": "데이터, 보안",
+   "name": "인증",
+   "keywords": [
+    "인증",
+    "로그인",
+    "신원확인",
+    "SSO"
+   ]
+  },
+  {
+   "file": "ic-data-privacy.svg",
+   "key": "data-privacy",
+   "group": "데이터, 보안",
+   "name": "개인정보",
+   "keywords": [
+    "개인정보",
+    "개인정보보호",
+    "개인"
+   ]
+  },
+  {
+   "file": "ic-data-log.svg",
+   "key": "data-log",
+   "group": "데이터, 보안",
+   "name": "로그",
+   "keywords": [
+    "로그",
+    "기록",
+    "이력",
+    "감사로그"
+   ]
+  },
+  {
+   "file": "ic-data-access.svg",
+   "key": "data-access",
+   "group": "데이터, 보안",
+   "name": "접근통제",
+   "keywords": [
+    "접근통제",
+    "권한",
+    "출입",
+    "접근제어"
+   ]
+  },
+  {
+   "file": "ic-data-vulnerability.svg",
+   "key": "data-vulnerability",
+   "group": "데이터, 보안",
+   "name": "취약점",
+   "keywords": [
+    "취약점",
+    "버그",
+    "결함",
+    "점검"
+   ]
+  },
+  {
+   "file": "ic-data-malware.svg",
+   "key": "data-malware",
+   "group": "데이터, 보안",
+   "name": "악성코드",
+   "keywords": [
+    "악성코드",
+    "바이러스",
+    "해킹"
+   ]
+  },
+  {
+   "file": "ic-data-audit.svg",
+   "key": "data-audit",
+   "group": "데이터, 보안",
+   "name": "감사",
+   "keywords": [
+    "감사",
+    "감리",
+    "점검",
+    "검토"
+   ]
+  },
+  {
+   "file": "ic-data-masking.svg",
+   "key": "data-masking",
+   "group": "데이터, 보안",
+   "name": "마스킹",
+   "keywords": [
+    "마스킹",
+    "비식별",
+    "가림",
+    "개인정보보호"
+   ]
+  },
+  {
+   "file": "ic-data-data-flow.svg",
+   "key": "data-data-flow",
+   "group": "데이터, 보안",
+   "name": "데이터 흐름",
+   "keywords": [
+    "데이터",
+    "흐름",
+    "이관",
+    "연계",
+    "ETL",
+    "전환"
+   ]
+  },
+  {
+   "file": "ic-activity-analysis.svg",
+   "key": "activity-analysis",
+   "group": "활동, 관리",
+   "name": "분석",
+   "keywords": [
+    "분석",
+    "통계",
+    "지표",
+    "진단"
+   ]
+  },
+  {
+   "file": "ic-activity-inspection.svg",
+   "key": "activity-inspection",
+   "group": "활동, 관리",
+   "name": "점검",
+   "keywords": [
+    "점검",
+    "체크리스트",
+    "확인",
+    "정기점검"
+   ]
+  },
+  {
+   "file": "ic-activity-test.svg",
+   "key": "activity-test",
+   "group": "활동, 관리",
+   "name": "시험",
+   "keywords": [
+    "시험",
+    "테스트",
+    "검증",
+    "실험"
+   ]
+  },
+  {
+   "file": "ic-activity-tuning.svg",
+   "key": "activity-tuning",
+   "group": "활동, 관리",
+   "name": "튜닝",
+   "keywords": [
+    "튜닝",
+    "최적화",
+    "조정",
+    "설정"
+   ]
+  },
+  {
+   "file": "ic-activity-report.svg",
+   "key": "activity-report",
+   "group": "활동, 관리",
+   "name": "보고서",
+   "keywords": [
+    "보고서",
+    "결과보고",
+    "문서",
+    "리포트"
+   ]
+  },
+  {
+   "file": "ic-activity-schedule.svg",
+   "key": "activity-schedule",
+   "group": "활동, 관리",
+   "name": "일정",
+   "keywords": [
+    "일정",
+    "달력",
+    "계획",
+    "마일스톤"
+   ]
+  },
+  {
+   "file": "ic-activity-meeting.svg",
+   "key": "activity-meeting",
+   "group": "활동, 관리",
+   "name": "회의",
+   "keywords": [
+    "회의",
+    "보고회",
+    "협의",
+    "의사소통"
+   ]
+  },
+  {
+   "file": "ic-activity-training.svg",
+   "key": "activity-training",
+   "group": "활동, 관리",
+   "name": "교육",
+   "keywords": [
+    "교육",
+    "훈련",
+    "강의",
+    "기술이전"
+   ]
+  },
+  {
+   "file": "ic-activity-quality.svg",
+   "key": "activity-quality",
+   "group": "활동, 관리",
+   "name": "품질",
+   "keywords": [
+    "품질",
+    "품질보증",
+    "인증",
+    "우수"
+   ]
+  },
+  {
+   "file": "ic-activity-risk.svg",
+   "key": "activity-risk",
+   "group": "활동, 관리",
+   "name": "위험",
+   "keywords": [
+    "위험",
+    "리스크",
+    "경고",
+    "주의"
+   ]
+  },
+  {
+   "file": "ic-activity-issue.svg",
+   "key": "activity-issue",
+   "group": "활동, 관리",
+   "name": "이슈",
+   "keywords": [
+    "이슈",
+    "문제",
+    "쟁점",
+    "깃발"
+   ]
+  },
+  {
+   "file": "ic-activity-deliverable.svg",
+   "key": "activity-deliverable",
+   "group": "활동, 관리",
+   "name": "산출물",
+   "keywords": [
+    "산출물",
+    "문서",
+    "결과물",
+    "폴더"
+   ]
+  },
+  {
+   "file": "ic-status-ok.svg",
+   "key": "status-ok",
+   "group": "상태",
+   "name": "정상",
+   "keywords": [
+    "정상",
+    "양호",
+    "안정"
+   ]
+  },
+  {
+   "file": "ic-status-warning.svg",
+   "key": "status-warning",
+   "group": "상태",
+   "name": "경고",
+   "keywords": [
+    "경고",
+    "주의",
+    "임계치"
+   ]
+  },
+  {
+   "file": "ic-status-failure.svg",
+   "key": "status-failure",
+   "group": "상태",
+   "name": "장애",
+   "keywords": [
+    "장애",
+    "오류",
+    "실패",
+    "중단"
+   ]
+  },
+  {
+   "file": "ic-status-done.svg",
+   "key": "status-done",
+   "group": "상태",
+   "name": "완료",
+   "keywords": [
+    "완료",
+    "승인",
+    "확정"
+   ]
+  },
+  {
+   "file": "ic-status-progress.svg",
+   "key": "status-progress",
+   "group": "상태",
+   "name": "진행",
+   "keywords": [
+    "진행",
+    "처리중",
+    "반복"
+   ]
+  },
+  {
+   "file": "ic-status-waiting.svg",
+   "key": "status-waiting",
+   "group": "상태",
+   "name": "대기",
+   "keywords": [
+    "대기",
+    "보류",
+    "접수"
+   ]
+  }
+ ]
+}

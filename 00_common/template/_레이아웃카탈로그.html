@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>레이아웃 카탈로그 v2 — 밴드형 L1~L6</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<link rel="stylesheet" href="fonts.css?v=20260811a">
+<link rel="stylesheet" href="layout.css?v=20260811a">
+<link rel="stylesheet" href="theme.css?v=20260811a">
+<link rel="stylesheet" href="theme-v2.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     L2 · 적층 2단형   원본 15p / 47p (32%) — 최다 빈도
+     구성 : h-sub 가. → 프로세스 플로우 → h-sub 나. → 표
+     ══════════════════════════════════════════════════════════ -->
+<section class="page t-band" data-size="a4p" data-ch="Ⅲ" data-sec="3.2.2" data-no="1" data-tpl="L2">
+  <div class="page-header">
+    <div class="hd-biz">전기통신금융사기 통합분석대응시스템 3년차 고도화</div>
+    <div class="hd-tag">Ⅲ. 기술 및 기능</div>
+    <div class="hd-doc">제·안·서</div>
+  </div>
+
+  <div class="title-card">
+    <div class="tc-crumb">
+      <span class="path">2. 기능 요구사항 ▶ <b>가. 피싱 인프라 분석 시스템</b></span>
+      <span class="eng">Phishing Infrastructure Analysis</span>
+    </div>
+    <h1 class="tc-title">피싱 인프라 확장 탐색 및 위험도 관리</h1>
+    <p class="tc-summary">전화번호를 기점으로 연관 인프라를 확장 탐색하여 자산을 식별하고,
+      위험도를 <b>100점 척도로 점수화</b>한 뒤 5단계로 등급화하여 조치 우선순위를 산출합니다.</p>
+  </div>
+
+  <div class="section-bar">
+    <span>피싱 인프라 분석 체계 및 위험도 산정</span>
+    <span class="eng">Analysis Framework</span>
+  </div>
+
+  <div class="content">
+
+    <div class="h-sub">가. 분석 4단계 처리 절차</div>
+
+    <div class="row flow sp-s">
+      <div class="step on">
+        <div class="st">01 · 수집</div>
+        <div class="sd">전화번호·URL·APK를 수집하여 분석 대기열에 적재</div>
+      </div>
+      <div class="step">
+        <div class="st">02 · 확장 탐색</div>
+        <div class="sd">IP 대역·인증서·favicon 해시로 연관 자산 확장</div>
+      </div>
+      <div class="step">
+        <div class="st">03 · 위험도 산정</div>
+        <div class="sd">가중치 모델로 100점 환산 후 5단계 등급화</div>
+      </div>
+      <div class="step">
+        <div class="st">04 · 조치 연계</div>
+        <div class="sd">긴급차단·유관기관 통보로 자동 연계</div>
+      </div>
+    </div>
+
+    <div class="row sp"><div class="h-sub">나. 위험도 산정 지표 및 배점</div></div>
+
+    <div class="row sp-s">
+      <table>
+        <colgroup><col class="w88"><col><col class="w70"><col class="w64"></colgroup>
+        <thead><tr><th>요구사항</th><th>지표</th><th class="num">가중치</th><th>충족</th></tr></thead>
+        <tbody>
+          <tr><td class="id">FUN-001</td><td>피싱 인프라 확장 탐색 정확도</td><td class="num">30</td><td><span class="tag">충족</span></td></tr>
+          <tr><td class="id">FUN-002</td><td>위험도 점수화 및 5단계 등급화</td><td class="num">25</td><td><span class="tag">충족</span></td></tr>
+          <tr><td class="id">FUN-003</td><td>위험도 품질 관리 (오탐 검증)</td><td class="num">25</td><td><span class="tag">충족</span></td></tr>
+          <tr><td class="id">FUN-006</td><td>격리 분석환경 아키텍처</td><td class="num">20</td><td><span class="tag">충족</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="row sp"><div class="banner">운영 실증 데이터 기반의 위험도 산정으로 오탐률 3% 미만 확보</div></div>
+  </div>
+
+  <div class="footer-line"></div>
+  <div class="page-footer">
+    <div class="ft-logo-l"></div><div class="ft-no">Ⅲ - 41</div><div class="ft-logo-r"></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     L1 · 과제해결형   원본 7p / 47p (15%) — 구조 100% 동일 반복
+     구성 : 핵심 목적 3분할 → 과제·문제점·해결방안 3열 표 → 제안사 강점 띠
+     ══════════════════════════════════════════════════════════ -->
+<section class="page t-band" data-size="a4p" data-ch="Ⅲ" data-sec="3.2.4" data-no="2" data-tpl="L1">
+  <div class="page-header">
+    <div class="hd-biz">전기통신금융사기 통합분석대응시스템 3년차 고도화</div>
+    <div class="hd-tag">Ⅲ. 기술 및 기능</div>
+    <div class="hd-doc">제·안·서</div>
+  </div>
+
+  <div class="title-card">
+    <div class="tc-crumb">
+      <span class="path">2. 기능 요구사항 ▶ <b>다. 제보경로 홈페이지 개선</b></span>
+      <span class="eng">Report Channel Improvement</span>
+    </div>
+    <h1 class="tc-title">통합제보 · 상세제보 이원화 및 시나리오 관리</h1>
+    <p class="tc-summary">제보 진입 장벽을 낮추는 <b>시나리오형 통합제보</b>와 수사 활용도를 높이는
+      단계적 <b>상세제보</b>를 분리 제공하고, 시나리오를 관리자가 직접 편집하도록 구현합니다.</p>
+  </div>
+
+  <div class="section-bar">
+    <span>제보경로 개선 방안</span>
+    <span class="eng">Improvement Strategy</span>
+  </div>
+
+  <div class="content">
+
+    <div class="h-sub">가. 홈페이지 개선의 핵심 목적</div>
+
+    <div class="row purpose sp-s">
+      <div class="p-item">
+        <div class="pt">제보 접근성 향상</div>
+        <div class="pd">질문 응답형 시나리오로 비전문 신고자도 3분 내 제보를 완료</div>
+      </div>
+      <div class="p-item">
+        <div class="pt">수사 활용도 제고</div>
+        <div class="pd">단계적 구조화 입력으로 수사 착수에 필요한 항목 누락을 차단</div>
+      </div>
+      <div class="p-item">
+        <div class="pt">운영 자율성 확보</div>
+        <div class="pd">신종 수법 발생 시 개발 없이 관리자가 시나리오를 즉시 추가</div>
+      </div>
+    </div>
+
+    <div class="row sp"><div class="h-sub">나. 주요 과제별 문제점 및 해결방안</div></div>
+
+    <div class="row sp-s">
+      <table class="task">
+        <colgroup><col class="w110"><col><col></colgroup>
+        <thead><tr><th>주요 과제</th><th>문제점</th><th class="sol">해결방안</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="task-n">제보 이탈률</td>
+            <td>자유서술 단일 폼으로 작성 부담이 커 중도 이탈 발생</td>
+            <td class="sol">유형 선택 → 조건부 질문 분기로 입력 항목을 최소화</td>
+          </tr>
+          <tr>
+            <td class="task-n">정보 누락</td>
+            <td>필수 항목 미기재로 수사 착수 전 재확인 절차가 반복</td>
+            <td class="sol">단계별 유효성 검증 및 미입력 항목 실시간 안내</td>
+          </tr>
+          <tr>
+            <td class="task-n">신종 수법 대응</td>
+            <td>수법 변화 시 화면 개발이 필요해 대응까지 수 주 소요</td>
+            <td class="sol">시나리오 추가·편집·삭제 UI 제공으로 당일 반영</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="row sp">
+      <div class="strength">
+        <div class="s-label">제안사의<br>강점 및 차별화</div>
+        <div class="s-body">
+          <div class="s-item">
+            <div class="sh">운영 데이터 보유</div>
+            <div class="sb">2025·2026 유지보수 수행으로 확보한 실제 제보 이탈 구간 분석 결과 보유</div>
+          </div>
+          <div class="s-item">
+            <div class="sh">원 설계 구조 이해</div>
+            <div class="sb">1차 구축 참여로 기존 제보 테이블·연계 규격을 그대로 승계</div>
+          </div>
+          <div class="s-item">
+            <div class="sh">AI 표기 의무 대응</div>
+            <div class="sb">AI 산출물 표기 요건을 화면 설계 단계에서 선반영</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-line"></div>
+  <div class="page-footer">
+    <div class="ft-logo-l"></div><div class="ft-no">Ⅲ - 42</div><div class="ft-logo-r"></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     L3 · 표 중심형   원본 10p / 47p (21%)
+     구성 : 좌측 카테고리 열 고정 + 본문 열 가변. 페이지 대부분을 표가 차지
+     ══════════════════════════════════════════════════════════ -->
+<section class="page t-table t-band" data-size="a4p" data-ch="Ⅲ" data-sec="3.2.1" data-no="3" data-tpl="L3">
+  <div class="page-header">
+    <div class="hd-biz">전기통신금융사기 통합분석대응시스템 3년차 고도화</div>
+    <div class="hd-tag">Ⅲ. 기술 및 기능</div>
+    <div class="hd-doc">제·안·서</div>
+  </div>
+
+  <div class="title-card">
+    <div class="tc-crumb">
+      <span class="path">2. 기능 요구사항 ▶ <b>총괄</b></span>
+      <span class="eng">Requirement Traceability</span>
+    </div>
+    <h1 class="tc-title">기능 요구사항 대비 구현 방안 총괄표</h1>
+    <p class="tc-summary">FUN 요구사항 11개 전체에 대한 구현 방안과 검증 방법을 과제 단위로 총괄 제시합니다.</p>
+  </div>
+
+  <div class="content">
+    <table class="matrix">
+      <colgroup><col class="w60"><col class="w64"><col class="w110"><col><col class="w88"></colgroup>
+      <thead>
+        <tr><th>과제</th><th>ID</th><th>요구사항</th><th>구현 방안</th><th>검증 방법</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="cat" rowspan="6">①<br>피싱<br>인프라</td>
+            <td class="id">FUN-001</td><td>피싱 인프라 분석</td>
+            <td>전화번호 기점 확장 탐색 엔진 구축</td><td>정탐률 측정</td></tr>
+        <tr><td class="id">FUN-002</td><td>위험도 관리</td>
+            <td>가중치 기반 100점 환산 · 5단계 등급화</td><td>샘플 검증</td></tr>
+        <tr><td class="id">FUN-003</td><td>위험도 품질 관리</td>
+            <td>오탐 재검증 루프 및 담당자 확인 절차</td><td>오탐률 측정</td></tr>
+        <tr><td class="id">FUN-004</td><td>수동 입력 분석</td>
+            <td>단일 URL·앱 즉시 분석 UI 제공</td><td>기능 시험</td></tr>
+        <tr><td class="id">FUN-005</td><td>조치 연계</td>
+            <td>분석 결과 기반 차단 요청 자동 생성</td><td>연계 시험</td></tr>
+        <tr><td class="id">FUN-006</td><td>격리 분석환경</td>
+            <td>운영망 분리 샌드박스 아키텍처</td><td>보안 점검</td></tr>
+
+        <tr><td class="cat">②</td><td class="id">—</td><td>지능형 연관 분석</td>
+            <td>IP·인증서·favicon 해시 군집화 및 그래프 시각화</td><td>군집 정확도</td></tr>
+
+        <tr><td class="cat">③</td><td class="id">FUN-009</td><td>제보경로 개선</td>
+            <td>시나리오형 통합제보 + 단계적 상세제보</td><td>사용성 시험</td></tr>
+
+        <tr><td class="cat" rowspan="4">④<br>연계·<br>개선</td>
+            <td class="id">FUN-007</td><td>유관기관 연계</td>
+            <td>금융위 ASAP 고도화 · KISA 플랫폼 신규 연계</td><td>연계 시험</td></tr>
+        <tr><td class="id">FUN-008</td><td>DBMS 교체 지원</td>
+            <td>CDC 기반 동기화 · 업무단위 단계적 전환</td><td>정합성 검증</td></tr>
+        <tr><td class="id">FUN-010</td><td>기존 기능 개선</td>
+            <td>현황판·긴급차단·STT·검색엔진 개선</td><td>성능 측정</td></tr>
+        <tr><td class="id">FUN-011</td><td>AI 유형분류 고도화</td>
+            <td>학습 데이터 확충 및 재학습 파이프라인</td><td>정확도 측정</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer-line"></div>
+  <div class="page-footer">
+    <div class="ft-logo-l"></div><div class="ft-no">Ⅲ - 43</div><div class="ft-logo-r"></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     L4 · 밀집 혼합형   원본 9p / 47p (19%)
+     구성 : 3단 적층 + 좌우 2분할.  신규 컴포넌트 없이 L2 요소 조합만으로 구성
+     ══════════════════════════════════════════════════════════ -->
+<section class="page t-band" data-size="a4p" data-ch="Ⅲ" data-sec="3.2.5" data-no="4" data-tpl="L4">
+  <div class="page-header">
+    <div class="hd-biz">전기통신금융사기 통합분석대응시스템 3년차 고도화</div>
+    <div class="hd-tag">Ⅲ. 기술 및 기능</div>
+    <div class="hd-doc">제·안·서</div>
+  </div>
+
+  <div class="title-card">
+    <div class="tc-crumb">
+      <span class="path">2. 기능 요구사항 ▶ <b>라. 유관기관 연계 개선</b></span>
+      <span class="eng">External Interface</span>
+    </div>
+    <h1 class="tc-title">금융위 ASAP 고도화 및 KISA 플랫폼 신규 연계</h1>
+    <p class="tc-summary">기존 ASAP 연계를 <b>실시간 방식으로 전환</b>하고, KISA AI 공동대응플랫폼을
+      신규 연계하여 차단 요청부터 결과 회신까지 단일 흐름으로 통합합니다.</p>
+  </div>
+
+  <div class="section-bar">
+    <span>유관기관 연계 구조 및 전환 방안</span>
+    <span class="eng">Interface Architecture</span>
+  </div>
+
+  <div class="content">
+
+    <div class="h-sub">가. 연계 대상별 현행 방식과 개선 방향</div>
+
+    <div class="c6 sp-s">
+      <div class="card">
+        <div class="ch"><span class="num-dot">1</span><div class="t">금융위 ASAP</div></div>
+        <ul class="b">
+          <li>현행 — 일 1회 배치 파일 송수신</li>
+          <li>개선 — 이벤트 기반 실시간 API 전환</li>
+          <li>차단 요청 후 결과 회신까지 평균 4시간 → 10분</li>
+        </ul>
+      </div>
+    </div>
+    <div class="c6 sp-s">
+      <div class="card tint">
+        <div class="ch"><span class="num-dot">2</span><div class="t">KISA AI 공동대응플랫폼</div></div>
+        <ul class="b">
+          <li>신규 연계 — 표준 규격 협의 후 인터페이스 개발</li>
+          <li>피싱 탐지 정보 상호 공유로 탐지 범위 확대</li>
+          <li>연구과제 수행 중이라 규격 사전 확보</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row sp"><div class="h-sub">나. 연계 인터페이스 명세</div></div>
+
+    <div class="row sp-s">
+      <table>
+        <colgroup><col class="w88"><col class="w110"><col><col class="w70"></colgroup>
+        <thead><tr><th>기관</th><th>인터페이스</th><th>전송 항목</th><th>주기</th></tr></thead>
+        <tbody>
+          <tr><td>금융위</td><td class="id">ASAP-001</td><td>계좌 지급정지 요청 · 처리 결과 회신</td><td>실시간</td></tr>
+          <tr><td>KISA</td><td class="id">KISA-001</td><td>피싱 URL·APK 탐지 정보 상호 공유</td><td>실시간</td></tr>
+          <tr><td>통신사</td><td class="id">TEL-002</td><td>번호 이용중지 요청 및 처리 상태</td><td>5분</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="row sp"><div class="h-sub">다. 단계별 적용 계획</div></div>
+
+    <div class="row flow sp-s">
+      <div class="step on"><div class="st">1단계</div><div class="sd">규격 협의 · 시험계 연동</div></div>
+      <div class="step"><div class="st">2단계</div><div class="sd">병행 운영 · 정합성 검증</div></div>
+      <div class="step"><div class="st">3단계</div><div class="sd">실시간 전환 · 배치 폐기</div></div>
+    </div>
+  </div>
+
+  <div class="footer-line"></div>
+  <div class="page-footer">
+    <div class="ft-logo-l"></div><div class="ft-no">Ⅲ - 44</div><div class="ft-logo-r"></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     L5 · 화면 제시형   원본 4p / 47p (9%)
+     구성 : 대형 캡처 + 번호 콜아웃 + 설명. 캡처 확보 전에는 .ph 자리표시자
+     ══════════════════════════════════════════════════════════ -->
+<section class="page t-band" data-size="a4p" data-ch="Ⅲ" data-sec="3.2.4" data-no="5" data-tpl="L5">
+  <div class="page-header">
+    <div class="hd-biz">전기통신금융사기 통합분석대응시스템 3년차 고도화</div>
+    <div class="hd-tag">Ⅲ. 기술 및 기능</div>
+    <div class="hd-doc">제·안·서</div>
+  </div>
+
+  <div class="title-card">
+    <div class="tc-crumb">
+      <span class="path">2. 기능 요구사항 ▶ <b>다. 제보경로 홈페이지 개선</b></span>
+      <span class="eng">Report UI Design</span>
+    </div>
+    <h1 class="tc-title">시나리오형 통합제보 화면 구성</h1>
+    <p class="tc-summary">유형 선택부터 제출까지 <b>3단계</b>로 구성하고, 각 단계에서 필요한 항목만
+      노출하여 비전문 신고자의 작성 부담을 최소화합니다.</p>
+  </div>
+
+  <div class="section-bar">
+    <span>통합제보 화면 설계</span>
+    <span class="eng">Screen Layout</span>
+  </div>
+
+  <div class="content">
+
+    <div class="h-sub">가. 화면 구성 및 주요 기능</div>
+
+    <div class="c7 sp-s">
+      <div class="shot ph h300">
+        캡처 자리 — 통합제보 메인 화면<br>(정량제안서 화면설계서 확정 후 삽입)
+      </div>
+    </div>
+
+    <div class="c5 sp-s">
+      <div class="card">
+        <div class="t">화면 요소</div>
+        <ol class="cal-list">
+          <li>피해 유형 선택 — 6개 대분류를 아이콘 카드로 제시</li>
+          <li>조건부 질문 분기 — 선택 유형에 해당하는 항목만 노출</li>
+          <li>증빙 첨부 — 문자·통화녹음·화면 캡처 다중 업로드</li>
+          <li>입력 요약 확인 — 제출 전 전체 항목 재확인</li>
+          <li>접수번호 발급 — 진행 상태 조회 링크 함께 안내</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="row sp"><div class="h-sub">나. 관리자 시나리오 편집 화면</div></div>
+
+    <div class="c6 sp-s">
+      <div class="shot ph h130">캡처 자리 — 시나리오 목록</div>
+    </div>
+    <div class="c6 sp-s">
+      <div class="shot ph h130">캡처 자리 — 질문 분기 편집</div>
+    </div>
+
+    <div class="row sp-s">
+      <div class="caption">※ 화면은 예시이며 최종 설계는 착수 후 협의를 거쳐 확정합니다.
+        AI 산출물이 포함된 영역에는 표기 의무에 따라 안내 문구를 노출합니다.</div>
+    </div>
+  </div>
+
+  <div class="footer-line"></div>
+  <div class="page-footer">
+    <div class="ft-logo-l"></div><div class="ft-no">Ⅲ - 45</div><div class="ft-logo-r"></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     L6 · 전면 도해형   원본 2p / 47p (4%)
+     구성 : 타이틀 카드·섹션 바 없이 지면 전체를 AS-IS → TO-BE 비교에 사용
+             .t-full 유형. 도해가 커지면 A3 로 승격한다
+     ══════════════════════════════════════════════════════════ -->
+<section class="page t-full" data-size="a4p" data-ch="Ⅲ" data-sec="3.2.5" data-no="6" data-tpl="L6">
+  <div class="page-header">
+    <div class="hd-biz">전기통신금융사기 통합분석대응시스템 3년차 고도화</div>
+    <div class="hd-tag">Ⅲ. 기술 및 기능</div>
+    <div class="hd-doc">제·안·서</div>
+  </div>
+
+  <div class="content">
+
+    <div class="row">
+      <div class="stage">
+        <span class="sg">AS-IS · 현행 간편제보 구성</span>
+        <span class="sn">이동통신사 경유 수신 — 규격 불일치로 누락 발생</span>
+      </div>
+    </div>
+
+    <div class="row sp-s">
+      <div class="shot ph h240">도해 자리 — 현행 제보 수신 경로</div>
+    </div>
+
+    <div class="row sp">
+      <div class="transition">KISA 직접 연계로 전환</div>
+    </div>
+
+    <div class="row sp">
+      <div class="stage to">
+        <span class="sg">TO-BE · KISA 연계 구성 방안</span>
+        <span class="sn">발신 사업자 직접 수신 — 표준 규격 기반 무손실 전달</span>
+      </div>
+    </div>
+
+    <div class="row sp-s">
+      <div class="shot ph h240">도해 자리 — 개선 후 제보 수신 경로</div>
+    </div>
+
+    <div class="row sp">
+      <div class="banner">간편제보 연계 규격서는 2025년 5월 유지보수 수행 중 사전 협의 완료</div>
+    </div>
+  </div>
+
+  <div class="footer-line"></div>
+  <div class="page-footer">
+    <div class="ft-logo-l"></div><div class="ft-no">Ⅲ - 46</div><div class="ft-logo-r"></div>
+  </div>
+</section>
+
+</body>
+</html>

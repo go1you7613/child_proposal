@@ -1,0 +1,337 @@
+/* ============================================================
+   layout.css — 제안서 골격 (geometry only)
+   전기통신금융사기 통합분석대응시스템 3년차 고도화
+
+   [범위] 좌표와 크기만 정의한다.
+          색상·그라데이션·라운드 반경·아이콘·굵기 등 시각 디자인은
+          theme.css(별도 작업)에서 정의하며 이 파일에서는 다루지 않는다.
+
+   [근거] 골격규격서.md — 2차 제안서 실측 기반
+   ============================================================ */
+
+/* ============================================================
+   1. 골격 변수 — 수정은 여기서만
+   ============================================================ */
+:root{
+  /* 페이지 */
+  --pg-w        : 794px;   /* A4 세로 폭 */
+  --pg-w-wide   : 1588px;  /* A3 가로 폭 = A4 × 2 */
+  --pg-h        : 1123px;  /* 공통 높이 */
+
+  /* 여백 */
+  --mg-x        : 48px;
+  --mg-top      : 16px;
+  --mg-bottom   : 16px;
+
+  /* 본문 폭 */
+  --body-w      : 698px;   /* 794 − 48×2 */
+  --body-w-wide : 1492px;  /* 1588 − 48×2 */
+
+  /* 그리드 — 698 = 12×49 + 11×10 */
+  --col          : 49px;
+  --gut          : 10px;
+  --col-count    : 12;
+
+  /* ── A3 그리드 ──────────────────────────────────────────
+     A3 반쪽을 A4 본문(698px)과 똑같이 두면 중앙 갭이 96px 로 강제되어
+     좌·우가 따로 노는 지면처럼 보인다. 반쪽을 710px 로 넓혀 갭을 72px 로 줄였다.
+     그 대가로 A3 칼럼은 50px 로, A4 의 49px 보다 1px 넓다.
+
+     A4 는 --col(49px) 을, A3 는 --col-wide(50px) 를 쓴다. 섞으면 폭이 어긋난다.
+
+     grid의 gap이 스페이서 트랙 양옆에도 붙으므로 트랙 자체는 52px 로 둔다.
+       10(gap) + 52(track) + 10(gap) = 72  ← 실효 갭
+     검산: 24칼럼×50 + 52 + 24거터×10 = 1200 + 52 + 240 = 1492 ✓ */
+  --col-wide     : 50px;
+  --block-gap    : 52px;
+
+  /* 수직 배치 */
+  --hd-y        : 16px;    --hd-h    : 24px;   /* 헤더        16~39   (장 태그 1줄) */
+  --tc-y        : 52px;    --tc-h    : 156px;  /* 타이틀 카드  52~207  (요약문 최대 3줄) */
+  --sb-y        : 234px;   --sb-h    : 24px;   /* 섹션 바     234~257 */
+  --ct-y        : 258px;   --ct-h    : 808px;  /* 콘텐츠      258~1065 ★유일한 가변 영역 */
+  --fl-y        : 1066px;  --fl-h    : 2px;    /* 푸터 구분선 1066     */
+  --ft-y        : 1076px;  --ft-h    : 32px;   /* 푸터       1076~1107 */
+
+  /* 헤더 요소 */
+  --hd-tag-x    : 331px;  --hd-tag-w : 132px;  --hd-tag-h : 24px;  /* 장 태그 1줄 */
+  --hd-doc-w    : 58px;   --hd-doc-h : 19px;                        /* 문서구분  */
+  --hd-biz-w    : 190px;  --hd-biz-h : 13px;                        /* 사업명    */
+
+  /* 푸터 요소 — 로고 박스는 원본 이미지 비율에 맞춰 왜곡을 방지한다
+     경찰청     161×46 = 3.500  →  77 × 22
+     더블에스코어 161×48 = 3.354  →  74 × 22 */
+  --ft-logo-l-w : 77px;   --ft-logo-l-h : 22px;
+  --ft-logo-r-w : 74px;   --ft-logo-r-h : 22px;
+  --ft-no-w     : 62px;   --ft-no-h     : 19px;
+
+  /* 타이포 크기 — 고정 높이 영역에 들어맞는지를 결정하므로 골격에서 관리한다.
+     색상·굵기·자간 등 시각 속성은 theme.css(디자인 단계)에서 정의한다. */
+  --fs-body     : 14px;   --lh-body    : 1.50;   /* 본문 · 표 */
+  --fs-title    : 22px;   --lh-title   : 1.3;    /* 페이지 대제목 */
+  --fs-crumb    : 12px;   --lh-crumb   : 1.4;    /* breadcrumb */
+  --fs-summary  : 15px;   --lh-summary : 1.45;    /* 요약문 (최대 3줄) */
+  --fs-secbar   : 15px;                          /* 섹션 바 */
+  --fs-tag      : 13px;                          /* 장 태그 */
+  --fs-hdbiz    : 11px;                          /* 헤더 사업명 */
+  --fs-hddoc    : 11px;                          /* 헤더 문서구분 */
+  --fs-pgno     : 11px;                          /* 페이지 번호 */
+  --fs-caption  : 11px;                          /* 캡션 · 주석 */
+}
+
+/* 크기 적용 — 카드 내부 3요소는 156px 안에 들어맞도록 계산된 값
+   14(패딩) + 17(crumb) + 6 + 29(title) + 8 + 65(summary 3줄) + 14(패딩) = 153 ≤ 156
+   본문이 14px 로 커지면서 요약문을 15px 로 올려 위계를 유지했다.
+   줄간을 1.6→1.45 로 조여 3줄 높이는 67→65px 로 오히려 줄었다. */
+.content     { font-size: var(--fs-body);    line-height: var(--lh-body); }
+.tc-crumb    { font-size: var(--fs-crumb);   line-height: var(--lh-crumb); }
+.tc-title    { font-size: var(--fs-title);   line-height: var(--lh-title); margin: 6px 0 8px; }
+.tc-summary  { font-size: var(--fs-summary); line-height: var(--lh-summary); }
+.section-bar { font-size: var(--fs-secbar); }
+.caption, .note { font-size: var(--fs-caption); }
+
+/* 헤더·푸터 텍스트 — line-height 1.2 고정으로 24px 밴드를 넘지 않게 한다 */
+.hd-biz { font-size: var(--fs-hdbiz); line-height: 1.2; }
+.hd-doc { font-size: var(--fs-hddoc); line-height: 1.2; }
+.hd-tag { font-size: var(--fs-tag);   line-height: 1.2; white-space: nowrap; }
+.ft-no  { font-size: var(--fs-pgno);  line-height: 1.2; }
+
+/* ============================================================
+   2. 페이지 컨테이너
+   ============================================================ */
+.page{
+  position: relative;
+  width: var(--pg-w);
+  height: var(--pg-h);
+  box-sizing: border-box;
+  overflow: hidden;          /* 넘침은 검증기가 잡는다 — 시각적으로 새지 않게 */
+  background: #fff;
+  break-after: page;
+  page-break-after: always;
+}
+.page:last-child{ break-after: auto; page-break-after: auto; }
+
+/* A3 가로 — 수직 골격은 A4를 그대로 상속, 폭만 확장 */
+.page.wide{
+  width: var(--pg-w-wide);
+}
+
+/* ============================================================
+   3. 골격 영역 — 절대 배치로 고정
+   ============================================================ */
+.page-header,
+.title-card,
+.section-bar,
+.content,
+.footer-line,
+.page-footer{
+  position: absolute;
+  left: var(--mg-x);
+  width: var(--body-w);
+  box-sizing: border-box;
+
+  /* 고정 영역은 자기 경계에서 잘라낸다.
+     이것이 없으면 넘친 콘텐츠가 푸터 위로 그려져 조판이 깨진 채 출력된다.
+     넘침 자체는 검증기가 scrollHeight로 검출한다 —
+     scrollHeight는 overflow:hidden 상태에서도 실제 콘텐츠 높이를 보고한다. */
+  overflow: hidden;
+}
+.page.wide .page-header,
+.page.wide .title-card,
+.page.wide .section-bar,
+.page.wide .content,
+.page.wide .footer-line,
+.page.wide .page-footer{
+  width: var(--body-w-wide);
+}
+
+.page-header { top: var(--hd-y); height: var(--hd-h); }
+.title-card  { top: var(--tc-y); height: var(--tc-h); }
+.section-bar { top: var(--sb-y); height: var(--sb-h); }
+.content     { top: var(--ct-y); height: var(--ct-h); }
+.footer-line { top: var(--fl-y); height: var(--fl-h); }
+.page-footer { top: var(--ft-y); height: var(--ft-h); }
+
+/* ============================================================
+   4. 헤더 내부 — 3분할
+   ============================================================ */
+/* 사업명·문서구분은 고정폭을 두지 않는다.
+   원본 PPT는 사업명 박스가 189.3px였으나 줄바꿈이 꺼진 상태로
+   텍스트가 박스를 넘겨 1줄로 그려져 있었다. 고정폭을 그대로 옮기면 2줄로 접힌다.
+   좌·우 셀은 1fr(각 283px)이므로 nowrap으로 두면 충돌하지 않는다. */
+.page-header{ display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.hd-biz { justify-self: start;  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hd-tag { justify-self: center; width: var(--hd-tag-w); height: var(--hd-tag-h);
+          display: flex; align-items: center; justify-content: center; text-align: center; }
+.hd-doc { justify-self: end;    white-space: nowrap;
+          display: flex; align-items: center; justify-content: center; }
+
+/* ============================================================
+   5. 타이틀 카드 내부 — 고정 188px, 텍스트만 가변
+   ============================================================ */
+.title-card{ display: flex; flex-direction: column; align-items: center; justify-content: center;
+             padding: 14px 24px; }
+.tc-crumb   { }                 /* 2. 기능 요구사항 ▶ 가. … */
+.tc-title   { }                 /* 페이지 대제목 */
+.tc-summary { text-align: center; }
+
+/* ============================================================
+   6. 섹션 바 내부
+   ============================================================ */
+.section-bar{ display: flex; align-items: center; }
+
+/* ============================================================
+   7. 콘텐츠 — 12칼럼 그리드 (유일한 가변 영역)
+   ============================================================ */
+.content{
+  display: grid;
+  grid-template-columns: repeat(var(--col-count), var(--col));
+  gap: var(--gut);
+  align-content: start;
+}
+
+/* A3 — 좌·우 12칼럼 블록(710px) 2개 + 중앙 갭 72px
+   칼럼은 --col 이 아니라 --col-wide(50px) 를 쓴다. */
+.page.wide .content{
+  grid-template-columns:
+    repeat(var(--col-count), var(--col-wide))
+    var(--block-gap)
+    repeat(var(--col-count), var(--col-wide));
+}
+
+/* 칼럼 스팬 유틸 */
+.c1{grid-column:span 1}   .c2{grid-column:span 2}   .c3{grid-column:span 3}
+.c4{grid-column:span 4}   .c5{grid-column:span 5}   .c6{grid-column:span 6}
+.c7{grid-column:span 7}   .c8{grid-column:span 8}   .c9{grid-column:span 9}
+.c10{grid-column:span 10} .c11{grid-column:span 11} .c12{grid-column:span 12}
+
+/* ── A3 좌·우 반쪽 ──────────────────────────────────────────
+   A3 콘텐츠 그리드는 [12칼럼][76px 스페이서][12칼럼] = 25트랙이다.
+   스페이서도 실재하는 트랙이라, span 만 지정하면 자동 배치가
+   13번 트랙부터 채워 우측 블록이 88px 왼쪽으로 밀리고
+   마지막 25번 트랙이 비어 우측에 59px 여백이 남는다.
+
+   따라서 A3 좌·우 블록은 반드시 시작 칼럼을 명시한다.
+   span 12 로 쓰지 말고 .half-l / .half-r 을 쓸 것.        */
+.page.wide .content > .half-l{ grid-column: 1  / span 12; }
+.page.wide .content > .half-r{ grid-column: 14 / span 12; }
+
+/* 태그 기본 마진 제거 — 간격은 .sp / .sp-s 로만 준다.
+   <p> 의 기본 1em 마진(14px)이 타이틀 카드 156px 규격을 2px 넘겨 실제로 오류가 났다.
+   같은 내용을 <div> 로 쓰면 통과하고 <p> 로 쓰면 실패하는 상황은 없어야 한다.
+   제목(h1~h3)은 .tc-title 등이 고유 마진을 갖고 있으므로 건드리지 않는다. */
+.page p, .page ul, .page ol{ margin: 0; }
+
+/* 전폭 — 규격에 무관하게 콘텐츠 전체 폭 */
+.full{ grid-column: 1 / -1; }
+
+/* 콘텐츠 내 세로 흐름 블록 (그리드 자식으로서 전폭 차지) */
+.row{ grid-column: 1 / -1; }
+
+/* 블록 요소를 칼럼 지정 없이 넣으면 1칼럼(49px)에 배치되어 세로로 폭주한다.
+   표·문단·목록·제목은 전폭을 기본값으로 둔다. 칼럼 배치가 필요하면 .c1~.c12 로 감싼다. */
+.content > table,
+.content > p,
+.content > ul,
+.content > ol,
+.content > h1, .content > h2, .content > h3,
+.content > .h-sub,
+.content > .banner,
+/* 도형 컴포넌트도 같은 규칙을 따른다. 빠뜨리면 1칼럼(49px)에 갇혀
+   글자가 세로로 폭주한다 — 카탈로그 1p 에서 실제로 재현됐다. */
+.content > .dg-h,
+.content > .caption,
+.content > .note,
+.content > .dg-area,
+.content > .dg-cards,
+.content > .dg-chain,
+.content > .dg-fan,
+.content > .dg-layer,
+.content > .dg-annot,
+.content > .dg-updown,
+.content > .dg-tails,
+.content > .dg-fc{ grid-column: 1 / -1; }
+
+/* ============================================================
+   8. 푸터 내부 — 3분할
+   ============================================================ */
+.page-footer{ display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.ft-logo-l { justify-self: start;  width: var(--ft-logo-l-w); height: var(--ft-logo-l-h); }
+.ft-no     { justify-self: center; width: var(--ft-no-w);     height: var(--ft-no-h);
+             display: flex; align-items: center; justify-content: center; }
+.ft-logo-r { justify-self: end;    width: var(--ft-logo-r-w); height: var(--ft-logo-r-h); }
+
+/* ============================================================
+   9. 골격 확인용 디버그 모드
+   <body class="skeleton"> 로 활성화. 제출본에서는 사용하지 않는다.
+   ============================================================ */
+.skeleton .page{ outline: 1px solid #f00; }
+.skeleton .page-header,
+.skeleton .title-card,
+.skeleton .section-bar,
+.skeleton .content,
+.skeleton .page-footer{ outline: 1px dashed #09f; }
+.skeleton .footer-line{ background: #09f; }
+.skeleton .content > *{ outline: 1px dotted #0a0; }
+
+/* 넘침 경고 — 작성 중 눈으로 바로 알 수 있게.
+   검증기가 넘침을 검출하면 해당 페이지에 .has-overflow 를 부여한다. */
+.has-overflow .content{ box-shadow: inset 0 -6px 0 #e03131; }
+.has-overflow::after{
+  content: "콘텐츠 넘침";
+  position: absolute; right: 0; bottom: 0;
+  padding: 3px 8px; font-size: 11px;
+  background: #e03131; color: #fff;
+}
+
+/* 그리드 가이드 오버레이 */
+/* ============================================================
+   10. 페이지 유형 변형
+   2차 제안서 134페이지 전수 스캔 결과 5종 확인 (표준형 91%)
+   ============================================================ */
+
+/* 표 전용형 — 섹션 바 없음, 콘텐츠가 섹션 바 자리까지 올라옴 (원본 p9~12) */
+.page.t-table   .section-bar{ display: none; }
+.page.t-table   .content{ top: var(--sb-y); height: calc(var(--ct-h) + var(--sb-h)); }
+
+/* A3 대체 플레이스홀더 — 골격 유지, 콘텐츠에 안내만 (원본 p2·3·4·38) */
+.page.t-a3ref   .content{ display: flex; align-items: center; justify-content: center; }
+
+/* 전면 이미지형 — 골격 최소, 콘텐츠 전면 사용 (원본 p69·73) */
+.page.t-full    .title-card,
+.page.t-full    .section-bar{ display: none; }
+.page.t-full    .content{ top: var(--tc-y); height: calc(var(--fl-y) - var(--tc-y)); }  /* 52~1065 = 1014 */
+
+/* 장 간지 — 헤더·카드·바·푸터 없음, 절 목록만
+   간지는 페이지 번호를 매기지 않는 것이 관례라 푸터 전체를 숨긴다.
+   (숨기지 않으면 빈 로고 상자와 번호 없는 박스가 하단에 남는다) */
+.page.t-divider .page-header,
+.page.t-divider .title-card,
+.page.t-divider .section-bar,
+.page.t-divider .footer-line,
+.page.t-divider .page-footer{ display: none; }
+.page.t-divider .content{ top: var(--mg-top); height: calc(var(--ft-y) - var(--mg-top)); }
+
+.skeleton .content::before{
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(255,0,0,.07) 0, rgba(255,0,0,.07) var(--col),
+    transparent var(--col), transparent calc(var(--col) + var(--gut))
+  );
+}
+
+/* ── 별첨 전용 ─────────────────────────────────────────────
+   증빙 페이지는 타이틀카드·섹션바를 쓰지 않는다. 그만큼 콘텐츠가 위로 올라와
+   스캔 이미지가 커진다. 헤더·푸터는 본문과 동일하게 유지해 통일감을 지킨다.
+     콘텐츠 52 ~ 1065 = 1013px  (본문 std 808px 대비 +205px) */
+.page.t-attach .title-card,
+.page.t-attach .section-bar{ display: none; }
+.page.t-attach .content{ top: var(--tc-y); height: calc(var(--fl-y) - var(--tc-y) - 1px); }
+
+/* 별첨 컴포넌트도 콘텐츠 그리드에서 전폭을 차지한다 */
+.content > .at-strip,
+.content > .at-shot,
+.content > .at-cap{ grid-column: 1 / -1; }

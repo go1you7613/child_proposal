@@ -1,0 +1,6 @@
+/* A안: 남색 + 청록 (비교용) - palette.css 다음에 읽는다 */
+:root{
+  --p-pri-900:#142A45; --p-pri:#1E3A5F; --p-sec:#2F6EA6; --p-tint:#E8F0F6;
+  --p-acc:#12A4A0; --p-acc-700:#0B7D7A; --p-acc-050:#E2F5F4;
+  --p-surf:#F4F6F8; --p-line:#DDE3EA; --p-text:#2E3A45; --p-band-t:#BFD0E2; --p-alert:#D64545;
+}

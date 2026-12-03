@@ -1,0 +1,1269 @@
+/* ============================================================
+   theme.css — 시각 디자인 (확정 v1 · 2026-08-11)
+   전기통신금융사기 통합분석대응시스템 3년차 고도화
+
+   [주색] 코퍼레이트 블루 #184898  — 참조 이미지 픽셀 실측 중심값
+          채도 0.84 / 명도 35%. 인디고(#4052F5) 대비 진해서
+          옅은 틴트·hairline과 경합하지 않고 소량으로 위계가 잡힌다.
+
+   [디자인 언어] 깔끔·미니멀
+     · 흰 지면 지배, 색 면적 최소
+     · 굵은 밴드 대신 hairline 구분
+     · 그라데이션 없음 — 평면 처리
+     · 국문 제목 + 영문 대문자 부제 병기
+     · 번호 배지 · 육각/원형 모티프
+     · 둥근 태그 라벨
+
+   [범위] 색·굵기·테두리·라운드만 정의한다.
+          좌표와 크기는 layout.css가 소유하며 여기서 재정의하지 않는다.
+
+   [로드 순서] fonts.css → layout.css → theme.css
+   ============================================================ */
+
+:root{
+  /* ── 주색 : 여기 한 줄만 바꾸면 전체 톤이 전환된다 ────────── */
+  --bl-500 : #184898;   /* 코퍼레이트 블루 (참조 2 실측) */
+
+  /* 주색 파생 */
+  --bl-900 : #0E2A5C;
+  --bl-700 : #123A7A;
+  --bl-300 : #4878B8;
+  --bl-100 : #C9DCF2;
+  --bl-050 : #EDF3FB;
+
+  /* ── 잉크 · 중성색 ──────────────────────────────────────── */
+  --ink    : #1A1F2B;   /* 제목 */
+  --ink-80 : #3A4152;   /* 본문 */
+  --ink-60 : #6B7385;   /* 보조 */
+  --ink-40 : #9AA1B0;   /* 캡션 · 영문 부제 */
+  --line   : #DFE3EA;   /* hairline */
+  --line-2 : #EDEFF3;   /* 더 연한 구분선 */
+  --bg-50  : #F7F8FA;   /* 옅은 면 */
+  --white  : #FFFFFF;
+
+  /* ── 형태 ──────────────────────────────────────────────── */
+  --r-pill : 999px;
+  --r-tag  : 4px;
+  --r-card : 6px;
+  --hair   : 1px;
+}
+
+/* ============================================================
+   페이지 지면
+   ============================================================ */
+.page{ background: var(--white); color: var(--ink-80); }
+
+/* ============================================================
+   헤더 — 좌 사업명 / 중앙 장 태그 / 우 문서구분
+   ============================================================ */
+.hd-biz{ color: var(--ink-40); letter-spacing: -0.01em; }
+
+.hd-tag{
+  background: var(--bl-500);
+  color: var(--white);
+  border-radius: var(--r-pill);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.hd-doc{
+  border: var(--hair) solid var(--line);
+  border-radius: var(--r-pill);
+  color: var(--ink-60);
+  padding: 0 10px;
+  letter-spacing: 0.08em;
+}
+
+/* ============================================================
+   타이틀 카드 — 흰 지면 + 좌측 블루 액센트 + hairline 하단
+   ============================================================ */
+.title-card{
+  background: var(--white);
+  border-left: 3px solid var(--bl-500);
+  border-bottom: var(--hair) solid var(--line);
+  align-items: flex-start;      /* 좌측 정렬 (원본은 중앙 정렬) */
+  text-align: left;
+}
+
+/* crumb 줄 = 좌측 국문 경로 + 우측 영문 부제 (한 줄, 높이 증가 없음) */
+.tc-crumb{
+  width: 100%;
+  display: flex; justify-content: space-between; align-items: baseline;
+  color: var(--ink-60);
+}
+.tc-crumb .path   { font-weight: 500; }
+.tc-crumb .path b { color: var(--bl-500); font-weight: 700; }
+.tc-crumb .eng{
+  font-size: calc(var(--fs-body) * 0.84); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-40); white-space: nowrap; padding-left: 16px;
+}
+
+.tc-title{ color: var(--ink); font-weight: 800; letter-spacing: -0.02em; }
+.tc-summary{ color: var(--ink-80); text-align: left; }
+.tc-summary b{ color: var(--bl-500); font-weight: 600; }
+
+/* ============================================================
+   섹션 바 — 굵은 밴드 대신 좌측 블루 마커 + hairline
+   ============================================================ */
+.section-bar{
+  background: var(--bl-050);
+  border-left: 3px solid var(--bl-500);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 0 12px;
+  gap: 8px;
+  letter-spacing: -0.01em;
+}
+.section-bar .eng{
+  margin-left: auto;
+  font-size: calc(var(--fs-body) * 0.84); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--bl-300); font-weight: 500;
+}
+
+/* ============================================================
+   콘텐츠 공통
+   ============================================================ */
+.content{ color: var(--ink-80); }
+
+/* 섹션 바 바로 아래 숨통.
+   첫 자식에만 margin-top 을 주면 A3 처럼 첫 행에 블록이 둘 이상일 때
+   좌측 블록만 내려가 상단선이 어긋난다. 컨테이너 padding 으로 줘야
+   첫 행 전체가 균일하게 내려간다. box-sizing:border-box 이므로
+   808px 규격 높이는 그대로 유지된다. */
+.content{ padding-top: 6px; }
+
+/* 소제목 — 블루 사각 마커 + 텍스트 */
+.h-sub{
+  font-family: var(--font-title, "Paperlogy");
+  font-size: calc(var(--fs-body) * 1.08); font-weight: 700; color: var(--ink);
+  display: flex; align-items: center; gap: 7px;
+  margin: 0 0 8px;
+}
+.h-sub::before{
+  content: ""; width: 3px; height: 12px; background: var(--bl-500); flex: none;
+}
+
+/* 번호 배지 — 육각형 (참조 2 모티프) */
+.num-hex{
+  width: 34px; height: 38px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bl-500); color: var(--white);
+  font-family: var(--font-title, "Paperlogy"); font-weight: 700; font-size: calc(var(--fs-body) * 1.08);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+.num-hex.o{ background: var(--bl-050); color: var(--bl-500); }
+
+/* 번호 배지 — 원형 */
+.num-dot{
+  width: 22px; height: 22px; flex: none; border-radius: var(--r-pill);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bl-500); color: var(--white);
+  font-size: calc(var(--fs-body) * 0.92); font-weight: 700;
+}
+
+/* 스텝 카드 — 흰 지면 + hairline (그림자·그라데이션 없음) */
+.card{
+  background: var(--white);
+  border: var(--hair) solid var(--line);
+  border-radius: var(--r-card);
+  padding: 10px 12px;
+}
+.card.tint { background: var(--bl-050); border-color: var(--bl-100); }
+.card .t   { font-family: var(--font-title,"Paperlogy"); font-weight: 700;
+             font-size: var(--fs-body); color: var(--ink); margin-bottom: 4px; }
+.card .d   { font-size: calc(var(--fs-body) * 0.92); color: var(--ink-60); line-height: 1.55; }
+
+/* 카드 헤더 — 번호 배지 + 제목 한 줄 */
+.card .ch      { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.card .ch .t   { margin: 0; }
+
+/* 태그 라벨 */
+.tag{
+  display: inline-flex; align-items: center; height: 18px; padding: 0 8px;
+  border-radius: var(--r-tag);
+  background: var(--bl-050); color: var(--bl-700);
+  font-size: calc(var(--fs-body) * 0.84); font-weight: 600; letter-spacing: -0.01em;
+}
+.tag.line{ background: transparent; border: var(--hair) solid var(--line); color: var(--ink-60); }
+
+/* 표 — hairline, 헤더만 옅은 블루 */
+table{ width: 100%; border-collapse: collapse; }
+th, td{
+  border: var(--hair) solid var(--line);
+  padding: 3px 7px; text-align: left; vertical-align: middle;
+}
+th{ background: var(--bl-050); color: var(--ink); font-weight: 600; }
+td{ color: var(--ink-80); }
+tbody tr:nth-child(even) td{ background: var(--bg-50); }
+.num{ text-align: right; font-variant-numeric: tabular-nums; }
+
+/* 불릿 */
+ul.b{ margin: 0; padding: 0; list-style: none; }
+ul.b li{ position: relative; padding-left: 11px; margin-bottom: 3px; }
+ul.b li::before{
+  content: ""; position: absolute; left: 0; top: 7px;
+  width: 3px; height: 3px; border-radius: 50%; background: var(--bl-300);
+}
+
+/* 강조 문구 배너 — 배경 없이 상하 hairline만 */
+.banner{
+  border-top: var(--hair) solid var(--line);
+  border-bottom: var(--hair) solid var(--line);
+  padding: 9px 0; text-align: center;
+  font-family: var(--font-title,"Paperlogy"); font-weight: 700;
+  font-size: calc(var(--fs-body) * 1.17); color: var(--bl-500); letter-spacing: -0.01em;
+}
+
+/* 캡션 · 주석 */
+.caption, .note{ color: var(--ink-40); }
+
+/* ============================================================
+   레이아웃 카탈로그 컴포넌트
+   2차 제안서 47p 분석에서 도출한 반복 구조를 3차 디자인 언어로 옮긴 것.
+   2차는 굵은 색 밴드와 마젠타로 위계를 만들었으나, 디자인규격서가
+   "팔레트 외 유채색 금지 · 상태 구분은 명도로"를 규정하므로
+   구조만 승계하고 강조는 전부 주색의 명도 단계로 처리한다.
+   ============================================================ */
+
+/* ── 프로세스 플로우 (L2) ────────────────────────────────────
+   단계를 가로로 나열하고 사이에 셰브런을 넣는다.
+   칼럼 수로 나누지 않고 flex 균등분할이라 단계 수가 3~5개로 변해도
+   HTML 수정 없이 폭이 맞는다.                                    */
+.flow{ display: flex; align-items: stretch; gap: 0; }
+.flow > .step{
+  position: relative;          /* 셰브런의 배치 기준 — 빠지면 .page 기준으로 튄다 */
+  flex: 1 1 0; min-width: 0;
+  border: var(--hair) solid var(--line); border-radius: var(--r-card);
+  background: var(--white); padding: 9px 11px;
+}
+.flow > .step.on{ background: var(--bl-050); border-color: var(--bl-100); }
+.flow > .step + .step{ margin-left: 26px; }
+/* 셰브런 — 단계 사이 26px 간격 한가운데 */
+.flow > .step + .step::before{
+  content: ""; position: absolute; left: -16px; top: 15px;
+  width: 6px; height: 6px;
+  border-top: 1.5px solid var(--bl-300); border-right: 1.5px solid var(--bl-300);
+  transform: rotate(45deg);
+}
+.flow .st{ font-size: calc(var(--fs-body) * 0.92); font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+.flow .sd{ font-size: calc(var(--fs-body) * 0.875); color: var(--ink-60); line-height: 1.5; }
+
+/* ── 핵심 목적 3분할 (L1) ──────────────────────────────────
+   2차의 "시스템 구축의 핵심 목적" 블루 박스 3개 + 사이 ＋ 기호.
+   틴트 카드로 낮추고 연결 기호는 hairline 색으로 눌러 색 면적을 줄였다. */
+.purpose{ display: flex; align-items: stretch; }
+.purpose > .p-item{
+  position: relative;          /* ＋ 기호의 배치 기준 */
+  flex: 1 1 0; min-width: 0;
+  background: var(--bl-050); border: var(--hair) solid var(--bl-100);
+  border-radius: var(--r-card); padding: 10px 12px;
+}
+.purpose > .p-item + .p-item{ margin-left: 30px; }
+.purpose > .p-item + .p-item::before{
+  content: "+"; position: absolute; left: -20px; top: 50%;
+  transform: translateY(-50%);
+  font-size: calc(var(--fs-body) * 1.08); font-weight: 700; color: var(--bl-300);
+}
+.purpose .pt{ font-size: calc(var(--fs-body) * 0.92); font-weight: 700; color: var(--bl-700); margin-bottom: 4px; }
+.purpose .pd{ font-size: calc(var(--fs-body) * 0.875); color: var(--ink-80); line-height: 1.55; }
+
+/* ── 과제 · 문제점 · 해결방안 3열 표 (L1) ────────────────────
+   2차는 해결방안 열 헤더를 마젠타로 칠했다.
+   여기서는 주색 명도(050 → 500)와 좌측 3px 마커로 같은 위계를 만든다. */
+table.task th{ font-size: calc(var(--fs-body) * 0.875); text-align: center; }
+table.task th.sol{ background: var(--bl-500); color: var(--white); }
+table.task td{ font-size: calc(var(--fs-body) * 0.875); line-height: 1.55; vertical-align: top; }
+table.task td.task-n{ font-weight: 600; color: var(--ink); background: var(--bl-050); }
+/* 해결방안 열의 좌측 3px 마커는 쓰지 않는다.
+   1열 오른쪽에만 굵은 세로선이 생겨 표 격자가 어긋나 보인다(전 페이지 공통 지적).
+   위계는 th.sol 의 주색 채움만으로 충분하다. */
+table.task tbody tr:nth-child(even) td.task-n{ background: var(--bl-050); }
+
+/* ── 제안사 강점 띠 (L1) ────────────────────────────────────
+   2차의 마젠타 세로 라벨 + 3분할. 라벨은 주색 채움으로 대체한다. */
+.strength{ display: flex; align-items: stretch;
+           border: var(--hair) solid var(--line); border-radius: var(--r-card);
+           overflow: hidden; }
+.strength > .s-label{
+  flex: 0 0 78px; background: var(--bl-500); color: var(--white);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--font-title,"Paperlogy"); font-weight: 700;
+  font-size: calc(var(--fs-body) * 0.92); line-height: 1.35; padding: 8px 6px;
+}
+.strength > .s-body{ flex: 1 1 0; display: flex; min-width: 0; }
+.strength .s-item{ flex: 1 1 0; min-width: 0; padding: 8px 11px; }
+.strength .s-item + .s-item{ border-left: var(--hair) solid var(--line); }
+.strength .sh{ font-size: calc(var(--fs-body) * 0.875); font-weight: 700; color: var(--bl-700); margin-bottom: 2px; }
+.strength .sb{ font-size: calc(var(--fs-body) * 0.84); color: var(--ink-60); line-height: 1.5; }
+
+/* ── 대형 대응표 (L3) ───────────────────────────────────────
+   좌측 카테고리 열을 고정하고 본문 열만 늘어나게 둔다. */
+table.matrix th{ font-size: calc(var(--fs-body) * 0.875); text-align: center; }
+table.matrix td{ font-size: calc(var(--fs-body) * 0.875); line-height: 1.5; vertical-align: top; padding: 5px 8px; }
+table.matrix td.cat{
+  background: var(--bl-050); font-weight: 600; color: var(--ink);
+  text-align: center; vertical-align: middle;
+}
+table.matrix tbody tr:nth-child(even) td.cat{ background: var(--bl-050); }
+/* 요구사항 ID 는 절대 줄바꿈하지 않는다 — FUN-004 가 "FUN-" / "004" 로 쪼개졌다 */
+table.matrix .id, table.task .id, td.id{
+  font-variant-numeric: tabular-nums; font-weight: 600;
+  color: var(--bl-700); white-space: nowrap;
+}
+
+/* ── 캡처 프레임 (L5) ───────────────────────────────────────
+   화면 캡처를 그냥 얹으면 지면에서 떠 보인다. 테두리와 캡션으로 묶는다.
+   .ph 는 캡처 확보 전 자리표시자 — 점선으로 미완성임을 드러낸다.     */
+.shot{
+  position: relative;                /* 콜아웃 배지의 배치 기준 */
+  border: var(--hair) solid var(--line); border-radius: var(--r-card);
+  background: var(--bg-50); overflow: hidden;
+}
+.shot > img{ display: block; width: 100%; }
+.shot .shot-cap{
+  border-top: var(--hair) solid var(--line); background: var(--white);
+  padding: 4px 9px; font-size: calc(var(--fs-body) * 0.84); color: var(--ink-60);
+}
+.shot.ph{
+  border-style: dashed; border-color: var(--bl-100);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-40); font-size: calc(var(--fs-body) * 0.92); text-align: center;
+}
+/* 캡처 위 번호 콜아웃 — 원형 배지 */
+.shot .cal{
+  position: absolute;
+  width: 17px; height: 17px; border-radius: 50%;
+  background: var(--bl-500); color: var(--white);
+  font-size: calc(var(--fs-body) * 0.84); font-weight: 700; line-height: 17px; text-align: center;
+}
+/* 콜아웃 설명 목록 — 번호와 본문을 나란히 */
+.cal-list{ margin: 0; padding: 0; list-style: none; }
+.cal-list li{ position: relative; padding-left: 22px; margin-bottom: 5px;
+              font-size: calc(var(--fs-body) * 0.875); color: var(--ink-80); line-height: 1.5; }
+.cal-list li::before{
+  counter-increment: cal; content: counter(cal);
+  position: absolute; left: 0; top: 1px;
+  width: 15px; height: 15px; border-radius: 50%;
+  background: var(--bl-050); color: var(--bl-700);
+  border: var(--hair) solid var(--bl-100);
+  font-size: calc(var(--fs-body) * 0.75); font-weight: 700; line-height: 14px; text-align: center;
+}
+.cal-list{ counter-reset: cal; }
+
+/* ── AS-IS / TO-BE 단계 밴드 (L6) ───────────────────────────
+   2차는 AS-IS·TO-BE 모두 굵은 색 밴드였다.
+   현재는 중립(AS-IS)과 주색(TO-BE)의 대비로 방향성을 만든다.        */
+.stage{
+  display: flex; align-items: baseline; gap: 9px;
+  padding: 7px 12px; border-radius: var(--r-tag);
+  background: var(--bg-50); border-left: 3px solid var(--ink-40);
+}
+.stage .sg{
+  font-family: var(--font-title,"Paperlogy"); font-weight: 700;
+  font-size: var(--fs-body); color: var(--ink-60); letter-spacing: -0.01em;
+}
+.stage .sn{ font-size: calc(var(--fs-body) * 0.875); color: var(--ink-40); }
+.stage.to{ background: var(--bl-050); border-left-color: var(--bl-500); }
+.stage.to .sg{ color: var(--bl-700); }
+.stage.to .sn{ color: var(--ink-60); }
+
+/* 전환 표시 — AS-IS 와 TO-BE 사이 */
+.transition{
+  display: flex; flex-direction: column; align-items: center;
+  gap: 3px; color: var(--bl-500);
+  font-size: calc(var(--fs-body) * 0.875); font-weight: 600;
+}
+.transition::before{
+  content: ""; width: 9px; height: 9px;
+  border-right: 2px solid var(--bl-300); border-bottom: 2px solid var(--bl-300);
+  transform: rotate(45deg);
+}
+
+/* ── 높이 유틸 — 도해·캡처 자리표시자용 ─────────────────────
+   인라인 style 로 높이를 주면 검증기가 경고로 잡는다. */
+.h100{height:100px} .h130{height:130px} .h160{height:160px}
+.h200{height:200px} .h240{height:240px} .h300{height:300px}
+
+/* ============================================================
+   유틸리티 — 인라인 style 사용을 막기 위한 최소 집합
+   (인라인 style은 검증기가 경고로 잡는다)
+   ============================================================ */
+.sp    { margin-top: 9px; }   /* 블록 간 간격 */
+.sp-s  { margin-top: 5px; }    /* 좁은 간격 */
+
+/* 표 컬럼 고정폭 — 5px 단위 스케일 (w5 ~ w150)
+   <col class="wNN">로만 폭을 지정한다. 인라인 style 금지.
+   값을 바꿀 때는 마크업의 클래스 번호만 바꾼다(예: w90 → w95).
+   5의 배수만 쓴다. 새 값이 필요하면 이 스케일을 확장하고 개별 규칙을 만들지 않는다. */
+.w5{width:5px}  .w10{width:10px}  .w15{width:15px}  .w20{width:20px}  .w25{width:25px}  .w30{width:30px}
+.w35{width:35px}  .w40{width:40px}  .w45{width:45px}  .w50{width:50px}  .w55{width:55px}  .w60{width:60px}
+.w65{width:65px}  .w70{width:70px}  .w75{width:75px}  .w80{width:80px}  .w85{width:85px}  .w90{width:90px}
+.w88{width:88px}  .w95{width:95px}  .w96{width:96px}  .w100{width:100px}  .w105{width:105px}  .w110{width:110px}  .w115{width:115px}  .w120{width:120px}
+.w125{width:125px}  .w130{width:130px}  .w135{width:135px}  .w140{width:140px}  .w145{width:145px}  .w150{width:150px}
+
+/* 레거시 폭 클래스(w64 · w88 · w96) — 2026-09-10 전량 교체 완료 후 삭제.
+   현재 폭 유틸은 5px 단위 스케일(w5 ~ w150)만 사용한다. */
+
+/* ============================================================
+   푸터
+   ============================================================ */
+.footer-line{ background: var(--line); }
+.page-footer{ color: var(--ink-40); }
+.ft-no{
+  border: var(--hair) solid var(--line);
+  border-radius: var(--r-pill);
+  color: var(--ink-60);
+}
+
+/* 로고 — background-image 로 주입한다.
+   url()은 이 CSS 파일 기준 상대경로로 해석되므로 HTML이 어느 폴더 깊이에 있어도
+   경로 수정이 필요 없다 (fonts.css와 동일한 방식).
+   HTML에서는 빈 div 로 둔다: <div class="ft-logo-l"></div>
+   박스 비율을 원본 이미지 비율에 맞췄으므로 contain 으로 왜곡이 없다. */
+.ft-logo-l{
+  background: url("../assets/img/client-logo.png") no-repeat left center;
+  background-size: contain;
+}
+.ft-logo-r{
+  background: url("../assets/img/company-logo.png") no-repeat right center;
+  background-size: contain;
+}
+
+/* ============================================================
+   페이지 유형별
+   ============================================================ */
+.t-a3ref .content{ color: var(--ink-40); }
+.t-divider .content{ background: var(--white); }
+
+/* ── A3 대체 플레이스홀더 안내 ──────────────────────────────
+   A3 는 별도 PDF 로 출력하므로 A4 본문에는 이 면이 대신 들어간다.
+   이 면이 페이지 번호를 차지해야 A4 PDF 에 번호 결번이 생기지 않는다.
+   실제 A3 장표는 95_A3/ 에 같은 data-ch·data-no 로 존재한다. */
+.t-a3ref .a3ref-note{
+  text-align: center; font-family: "Paperlogy", sans-serif;
+  font-size: 21px; color: var(--ink-40); letter-spacing: .02em; line-height: 1.5;
+}
+.t-a3ref .a3ref-note span{
+  display: block; margin-top: 12px;
+  font-family: "Pretendard", sans-serif; font-size: 12px;
+  color: var(--ink-40); letter-spacing: 0;
+}
+
+/* ── 대목차 간지 (B안 · 상단 블루밴드) ──────────────────────
+   194p 문서를 화면으로 넘겨 볼 때 장 경계가 보여야 한다.
+   본문 페이지가 전부 흰 배경이라, 상단을 주색으로 채워야
+   스크롤 중에도 "장이 바뀌었다"가 즉시 읽힌다.
+
+   좌표는 .content(= t-divider 에서 16~1075px) 기준 절대배치다.
+   골격 변수를 건드리지 않으므로 본문 페이지 조판에 영향이 없다. */
+.dv-wrap{ position: absolute; inset: 0; }
+
+.dv-band{                                   /* 상단 주색 밴드 */
+  position: absolute; left: 0; right: 0; top: 0; height: 378px;
+  background: var(--bl-500);
+}
+.dv-brand{                                  /* 밴드 우하단 발주기관 로고 + 사업명 */
+  position: absolute; right: 24px; top: 336px;
+  display: flex; align-items: center; gap: 10px;
+}
+.dv-brand .mk{                              /* 발주기관 로고 — 칸 폭은 로고 가로세로 비율에 맞출 것 */
+  width: 77px; height: 22px;
+  background: url("../assets/img/client-logo.png") no-repeat center / contain;
+  /* 주색 밴드 위에 얹히므로 흰색으로 반전한다.
+     원본이 팔레트(P) 모드 단색이라 반전만으로 충분하다. */
+  filter: brightness(0) invert(1);
+  opacity: .92;
+}
+.dv-brand .bz{ font-size: 10.5px; color: rgba(255,255,255,.85); }
+
+.dv-badge{                                  /* 장 번호 워터마크 */
+  position: absolute; left: 100px; top: 150px; line-height: 1;
+  font-family: "Paperlogy", sans-serif; font-size: 86px; font-weight: 800;
+  color: rgba(255,255,255,.22);
+}
+.dv-tit{                                    /* 장 제목 (밴드 안, 흰 글씨) */
+  position: absolute; left: 100px; top: 262px;
+  font-family: "Paperlogy", sans-serif; font-size: 36px; font-weight: 700;
+  color: var(--white); letter-spacing: -0.03em;
+}
+.dv-eng{
+  position: absolute; left: 100px; top: 314px;
+  font-size: 12px; color: rgba(255,255,255,.65); letter-spacing: 0.02em;
+}
+
+.dv-rule{                                   /* 밴드 아래 짧은 주색 밑줄 */
+  position: absolute; left: 100px; top: 424px;
+  width: 56px; height: 3px; background: var(--bl-500);
+}
+.dv-list{ position: absolute; left: 100px; top: 452px; }
+.dv-list li{
+  list-style: none; margin-bottom: 16px;
+  font-size: 17px; color: var(--ink-80); letter-spacing: -0.02em;
+}
+.dv-list li span{                           /* 절 번호 */
+  color: var(--ink-40); margin-right: 12px; font-variant-numeric: tabular-nums;
+}
+/* 절이 7개인 장(Ⅵ)은 줄간을 좁혀 하단 여백을 지킨다 */
+.dv-list.dense li{ font-size: 16px; margin-bottom: 12px; }
+
+/* ── 조견표 전용 ────────────────────────────────────────────
+   제출본 조견표. 평가위원이 채점하며 페이지를 찾는 표라
+   "미작성" 표시가 눈에 띄어야 집필 누락을 잡을 수 있다. */
+table.matrix td.cat .pt{
+  display: block; margin-top: 2px; font-weight: 700;
+  font-size: calc(var(--fs-body) * 0.79); color: var(--bl-500);
+}
+table.matrix td.pg{ white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.matrix .miss{ color: var(--ink-40); font-weight: 600; }
+
+/* 조견표 합계 행 — 평가위원이 100점을 한눈에 확인한다 */
+table.matrix tr.sum td{
+  background: var(--bl-050); font-weight: 700; color: var(--bl-700);
+  border-top: 2px solid var(--bl-500);
+}
+
+/* ── 미확정 값 자리표시자 ──────────────────────────────────
+   아직 확보하지 못한 수치·명칭을 표시한다.
+   실선이나 평범한 텍스트로 두면 확정값처럼 보여 그대로 제출된다.
+   점선 밑줄 + 회색으로 "비어 있음"을 지면에서 즉시 드러낸다.
+   validate.py 가 잔존 개수를 세어 경고하므로 제출 전에 반드시 0 이어야 한다. */
+.todo{
+  color: var(--ink-40);
+  border-bottom: 1px dashed var(--bl-300);
+  padding: 0 2px;
+  font-style: normal;
+}
+.todo::before{ content: "▢ "; color: var(--bl-300); }
+
+/* ============================================================
+   도형 컴포넌트 (v1 · 2026-08-12) — 접두사 dg-
+
+   [배경] 본문 179p 중 178p(99%)가 표를 포함하고 123p(69%)는 표가 정확히 2개다.
+          표 347개 중 203개(59%)가 소형(≤3열·≤5행)으로, 표일 이유가 없다.
+          레퍼런스(Ⅲ.기술및기능_3.보안요구사항.pdf)의 도형 문법을 옮겨
+          소형 표를 도형으로 대체한다.
+
+   [원칙] 색·굵기는 기존 토큰만 쓴다. 새 색을 만들지 않는다.
+          좌표는 흐름 배치(flex/grid)로 잡는다. 절대좌표를 쓰지 않아
+          텍스트가 길어져도 깨지지 않는다. (예외: G6 순서도)
+
+   [제외] G4 원형 노드 — 채택하지 않음.
+   [제한] G6 순서도(.dg-fc) — A3(t-a3ref)에서만 사용한다. A4 698px에서는
+          판단 마름모 + 분기 2열이 들어가지 않는다. validate 가 검사한다.
+   ============================================================ */
+
+/* ── 공통 노드 ─────────────────────────────────────────────
+   레퍼런스의 노드는 전부 "라운드 사각 + 1px 테두리 + 중앙정렬 제목".
+   캡슐(pill)형과 각진형 두 가지만 쓴다. */
+.dg-node{
+  border: var(--hair) solid var(--bl-500); border-radius: var(--r-card);
+  background: var(--white); color: var(--ink);
+  padding: 8px 10px; text-align: center;
+  font-size: calc(var(--fs-body) * 0.93); font-weight: 700; letter-spacing: -0.02em;
+}
+.dg-node.pill{ border-radius: var(--r-pill); }
+.dg-node.fill{ background: var(--bl-050); }
+.dg-node .sub{                              /* 제목 아래 부제 1줄 */
+  display: block; margin-top: 3px;
+  font-size: calc(var(--fs-body) * 0.82); font-weight: 400; color: var(--ink-60);
+}
+.dg-node .no{                               /* 번호 배지 — 제목과 한 줄 */
+  display: inline-block; width: 15px; height: 15px; line-height: 15px;
+  margin-right: 5px; border-radius: var(--r-pill);
+  background: var(--bl-500); color: var(--white);
+  font-size: calc(var(--fs-body) * 0.71); font-weight: 700; text-align: center;
+  vertical-align: 1px;
+}
+
+/* 노드 안 불릿 목록 — 좌측 정렬로 전환된다 */
+.dg-node ul{ margin: 6px 0 0; padding: 0; text-align: left; }
+.dg-node li{
+  list-style: none; position: relative; padding-left: 9px; margin-top: 3px;
+  font-size: calc(var(--fs-body) * 0.86); font-weight: 400; color: var(--ink-80);
+  line-height: 1.42;
+}
+.dg-node li::before{
+  content: "·"; position: absolute; left: 2px; color: var(--bl-500); font-weight: 700;
+}
+
+/* ── 화살표 / 연결선 ───────────────────────────────────────
+   선은 hairline, 촉은 셰브런. 레퍼런스처럼 마지막 구간에만 촉을 두려면
+   .ar.line 을 쓴다. */
+.dg-ar{
+  flex: 0 0 24px; align-self: center; position: relative; height: 12px;
+}
+.dg-ar::before{                             /* 선 */
+  content: ""; position: absolute; left: 2px; right: 6px; top: 5px;
+  border-top: var(--hair) solid var(--bl-300);
+}
+.dg-ar::after{                              /* 촉 */
+  content: ""; position: absolute; right: 5px; top: 2px; width: 6px; height: 6px;
+  border-top: 1.5px solid var(--bl-300); border-right: 1.5px solid var(--bl-300);
+  transform: rotate(45deg);
+}
+.dg-ar.line::after{ display: none; }        /* 촉 없는 연결선 */
+.dg-ar.w40{ flex-basis: 40px; }
+/* 라벨을 단 화살표는 라벨이 좌우 노드를 덮지 않도록 구간을 넓힌다.
+   40px 에 '정합성 검증'(6자)을 얹으면 양쪽 노드 위로 22px 씩 삐져나온다. */
+.dg-ar.w95{ flex-basis: 95px; }
+.dg-ar.w96 .lb{ top: -10px; }
+.dg-ar .lb{                                 /* G10 · 연결선 위 알약 라벨 */
+  position: absolute; left: 50%; top: -9px; transform: translateX(-50%);
+  white-space: nowrap; padding: 1px 8px; border-radius: var(--r-pill);
+  background: var(--bl-050); border: var(--hair) solid var(--bl-100);
+  font-size: calc(var(--fs-body) * 0.71); font-weight: 600; color: var(--bl-700);
+}
+.dg-ar.w40 .lb{ top: -10px; }
+
+/* ============================================================
+   G1 · 점선 영역 박스 — 상단 중앙에 { 라벨 }
+   레퍼런스 전 페이지의 최상위 문법. 한 지면을 2~3구획으로 나눈다.
+   ============================================================ */
+.dg-area{
+  position: relative; margin-top: 14px;
+  border: 1px dashed var(--bl-300); border-radius: var(--r-tag);
+  padding: 22px 14px 14px;
+}
+.dg-area > .lb{
+  position: absolute; left: 50%; top: -9px; transform: translateX(-50%);
+  background: var(--white); padding: 0 12px; white-space: nowrap;
+  font-size: calc(var(--fs-body) * 0.86); font-weight: 700; color: var(--bl-700);
+  letter-spacing: -0.02em;
+}
+.dg-area > .lb::before{ content: "{ "; color: var(--ink-40); }
+.dg-area > .lb::after { content: " }"; color: var(--ink-40); }
+
+/* ============================================================
+   G2 · 헤더 밴드 카드 — 제목 밴드 + 불릿 본문, 2~3열 병렬
+   소형 표(≤3열·≤5행) 203개의 1순위 대체 대상.
+   ============================================================ */
+.dg-cards{ display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
+.dg-cards.c2{ grid-template-columns: repeat(2, 1fr); }
+.dg-cards.c4{ grid-template-columns: repeat(4, 1fr); }
+.dg-card{ border: var(--hair) solid var(--bl-500); border-radius: var(--r-tag); overflow: hidden; }
+.dg-card > .hd{
+  background: var(--bl-050); border-bottom: var(--hair) solid var(--bl-100);
+  padding: 6px 8px; text-align: center;
+  font-size: calc(var(--fs-body) * 0.93); font-weight: 700; color: var(--bl-700);
+  letter-spacing: -0.02em;
+}
+/* 헤더 번호 배지 — .hd > .n (2026-09-12 추가)
+   스텝처럼 순서가 있는 카드에서 번호를 글자에서 떼어내 원형 배지로 세운다.
+   :has() 로 번호가 든 헤더에만 걸어, 번호 없는 기존 카드는 그대로 둔다.
+   구조 — <div class="hd"><span class="n">1</span>지점</div> */
+.dg-card > .hd:has(> .n){
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.dg-card > .hd > .n{
+  flex: 0 0 auto;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--bl-700); color: var(--white, #FFFFFF);
+  font-size: calc(var(--fs-body) * 0.79); font-weight: 700; line-height: 18px;
+  text-align: center; letter-spacing: 0;
+}
+
+.dg-card > .bd{ padding: 8px 10px; }
+.dg-card > .bd ul{ margin: 0; padding: 0; }
+.dg-card > .bd li{
+  list-style: none; position: relative; padding-left: 10px; margin-bottom: 5px;
+  font-size: calc(var(--fs-body) * 0.86); line-height: 1.44; color: var(--ink-80);
+}
+.dg-card > .bd li:last-child{ margin-bottom: 0; }
+.dg-card > .bd li::before{ content: "·"; position: absolute; left: 2px; color: var(--bl-500); font-weight: 700; }
+
+/* ============================================================
+   G3 · 캡슐 노드 체인 — 노드 아래에 세부 불릿
+   ※ 폭 698px 기준 4단까지. 5단은 노드 폭 112px 로 제목이 5자에서 깨진다.
+   ============================================================ */
+.dg-chain{ display: flex; align-items: flex-start; }
+.dg-chain > .col{ flex: 1 1 0; min-width: 0; }
+.dg-chain > .dg-ar{ align-self: flex-start; margin-top: 13px; }
+.dg-chain .dg-note{ margin: 7px 0 0; padding: 0; }
+.dg-chain .dg-note li{
+  list-style: none; position: relative; padding-left: 9px; margin-bottom: 3px;
+  font-size: calc(var(--fs-body) * 0.82); line-height: 1.40; color: var(--ink-80);
+}
+.dg-chain .dg-note li::before{ content: "·"; position: absolute; left: 1px; color: var(--bl-500); }
+.dg-chain .dg-note li.dash{ padding-left: 15px; color: var(--ink-60); }
+.dg-chain .dg-note li.dash::before{ content: "–"; left: 7px; color: var(--ink-40); }
+/* 노드 아래 캡션(레퍼런스 3-2) — 불릿 없이 한 줄 */
+.dg-chain .cap{
+  margin-top: 6px; text-align: center;
+  font-size: calc(var(--fs-body) * 0.79); color: var(--ink-60); line-height: 1.38;
+}
+
+/* ============================================================
+   G5 · 분기 · 수렴 브래킷 (1 → N → 1)
+   좌 노드에서 갈라져 N개를 거쳐 다시 1개로 모인다.
+   ============================================================ */
+.dg-fan{ display: flex; align-items: stretch; }
+.dg-fan > .one{ flex: 0 0 118px; align-self: center; }
+.dg-fan > .stack{ flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+.dg-fan > .br{ flex: 0 0 30px; position: relative; }
+.dg-fan > .br::before{                      /* 세로 브래킷 — 첫 행 중앙 ~ 끝 행 중앙 */
+  content: ""; position: absolute; left: 15px; top: 16%; bottom: 16%;
+  border-left: var(--hair) solid var(--bl-300);
+}
+.dg-fan > .br::after{                       /* 단일 노드 쪽 가로 스텁 */
+  content: ""; position: absolute; top: 50%; width: 15px;
+  border-top: var(--hair) solid var(--bl-300);
+}
+.dg-fan > .br.l::after{ left: 0; }
+.dg-fan > .br.r::after{ right: 0; }
+.dg-fan .stack > *{ position: relative; }
+.dg-fan .stack > *::before,                  /* 각 노드에서 브래킷으로 뻗는 스텁 */
+.dg-fan .stack > *::after{
+  content: ""; position: absolute; top: 50%; width: 15px;
+  border-top: var(--hair) solid var(--bl-300);
+}
+.dg-fan .stack > *::before{ left: -15px; }
+.dg-fan .stack > *::after { right: -15px; }
+/* 수렴 쪽 촉 — 마지막 구간에만 화살표를 둔다는 레퍼런스 규칙 */
+.dg-fan > .br.r .tip{
+  position: absolute; right: 0; top: 50%; margin-top: -3px;
+  width: 6px; height: 6px;
+  border-top: 1.5px solid var(--bl-300); border-right: 1.5px solid var(--bl-300);
+  transform: rotate(45deg);
+}
+
+/* ============================================================
+   G6 · 순서도 — 판단 마름모 + Yes/No 분기   ★A3 전용
+   A4 698px 에서는 마름모(90px) + 분기 2열이 들어가지 않는다.
+   .page.t-a3ref 안에서만 쓴다. validate.py 가 위반을 잡는다.
+   ============================================================ */
+.dg-fc{ display: flex; align-items: center; }
+.dg-fc .dia{
+  flex: 0 0 96px; height: 60px; position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.dg-fc .dia::before{
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  border: var(--hair) solid var(--bl-500); background: var(--white);
+  transform: rotate(45deg);
+}
+.dg-fc .dia > span{
+  position: relative; z-index: 1; text-align: center; line-height: 1.2;
+  font-size: calc(var(--fs-body) * 0.79); font-weight: 700; color: var(--ink);
+}
+.dg-fc .yn{ flex: 1 1 0; display: flex; flex-direction: column; gap: 8px; }
+.dg-fc .yn > .r{ display: flex; align-items: center; }
+.dg-fc .yn > .r > .k{
+  flex: 0 0 34px; font-size: calc(var(--fs-body) * 0.75); font-weight: 700;
+  color: var(--bl-700); text-align: center;
+}
+
+/* ============================================================
+   G7 · 계층 스택 — Layer 중첩
+   3.1 장비구성 · 2.3 적용기술 · 3.3 다층방어처럼 "쌓인 구조"에 쓴다.
+   ============================================================ */
+.dg-layer{ background: var(--bg-50); border: var(--hair) solid var(--line); padding: 9px; }
+.dg-layer + .dg-layer{ margin-top: 8px; }
+.dg-layer > .ly{
+  display: flex; align-items: stretch; gap: 8px;
+  background: var(--white); border: var(--hair) solid var(--line);
+  padding: 7px 9px;
+}
+.dg-layer > .ly + .ly{ margin-top: 7px; }
+.dg-layer > .ly > .lb{
+  flex: 0 0 104px; display: flex; align-items: center;
+  font-size: calc(var(--fs-body) * 0.86); font-weight: 700; color: var(--bl-700);
+}
+.dg-layer > .ly > .lc{ flex: 1 1 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.dg-layer > .ly > .lc > span{
+  flex: 1 1 auto; text-align: center; padding: 4px 8px;
+  background: var(--bl-050); border: var(--hair) solid var(--bl-100);
+  font-size: calc(var(--fs-body) * 0.79); color: var(--ink-80); white-space: nowrap;
+}
+.dg-layer > .cap{                            /* 스택 전체를 감싸는 이름 (예: 실행환경) */
+  text-align: center; margin-bottom: 7px;
+  font-size: calc(var(--fs-body) * 0.86); font-weight: 700; color: var(--bl-700);
+}
+
+/* ============================================================
+   G8 · 좌우 주석 지시선 — 중앙 도해 + 양옆 설명 박스
+   도해 자체를 설명하는 텍스트를 표로 빼지 않고 옆에 붙인다.
+   ============================================================ */
+.dg-annot{ display: grid; grid-template-columns: 158px 1fr 158px; gap: 16px; align-items: start; }
+.dg-annot.l{ grid-template-columns: 158px 1fr; }
+.dg-annot.r{ grid-template-columns: 1fr 158px; }
+.dg-annot .an{
+  position: relative; border: var(--hair) solid var(--line);
+  border-radius: var(--r-tag); padding: 7px 9px;
+}
+.dg-annot .an + .an{ margin-top: 10px; }
+.dg-annot .an ul{ margin: 0; padding: 0; }
+.dg-annot .an li{
+  list-style: none; position: relative; padding-left: 9px; margin-bottom: 4px;
+  font-size: calc(var(--fs-body) * 0.79); line-height: 1.40; color: var(--ink-80);
+}
+.dg-annot .an li:last-child{ margin-bottom: 0; }
+.dg-annot .an li::before{ content: "·"; position: absolute; left: 1px; color: var(--bl-500); }
+.dg-annot .an::after{                        /* 지시선 + 지시점 */
+  content: ""; position: absolute; top: 13px; width: 16px;
+  border-top: var(--hair) solid var(--bl-300);
+}
+.dg-annot > .sd-l .an::after{ right: -16px; }
+.dg-annot > .sd-r .an::after{ left: -16px; }
+.dg-annot .an > .dot{
+  position: absolute; top: 10px; width: 6px; height: 6px; border-radius: var(--r-pill);
+  background: var(--bl-500);
+}
+.dg-annot > .sd-l .an > .dot{ right: -19px; }
+.dg-annot > .sd-r .an > .dot{ left: -19px; }
+
+/* ============================================================
+   G9 · 상향 수렴 — 하단 블록에서 상단 블록으로 좁혀 올라간다
+   "배경·현황 → 추진방안" 처럼 근거에서 결론으로 올릴 때 쓴다.
+   ============================================================ */
+.dg-updown > .ar{
+  height: 26px; margin: 4px 0; color: var(--bl-300);
+  display: flex; justify-content: center;
+}
+.dg-updown > .ar::before{
+  content: ""; width: 74px; height: 26px; background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 93% 100%, 50% 12%, 7% 100%, 0 100%);
+}
+
+/* ============================================================
+   G11 · 구분 머리표 — ⊙ 소제목
+   한 지면을 2~3 구획으로 끊는다. 표가 2개인 페이지의 단조로움을
+   가장 적은 비용으로 깬다.
+   ============================================================ */
+.dg-h{
+  margin: 0 0 6px; font-size: calc(var(--fs-body) * 0.96); font-weight: 700;
+  color: var(--bl-700); letter-spacing: -0.02em;
+}
+/* 마커를 문자(⊙)로 두면 본문 글꼴에 그 글리프가 없어 Chromium 이 PDF 에
+   Type3 폰트를 따로 만든다(빌드 리포트 ⚠ Type3). 도형으로 그리면 사라진다. */
+.dg-h::before{
+  content: ""; display: inline-block; vertical-align: 1px;
+  width: 9px; height: 9px; margin-right: 7px; border-radius: 50%;
+  border: 1.5px solid var(--bl-500);
+}
+
+/* ============================================================
+   G12 · 결과 꼬리 — 노드 우측 대시선 + 결과 텍스트
+   "항목 → 효과" 2열 표를 선으로 푼 형태.
+   ============================================================ */
+.dg-tails{ display: flex; flex-direction: column; gap: 8px; }
+.dg-tails > .tl{ display: flex; align-items: center; }
+.dg-tails > .tl > .dg-node{ flex: 1 1 0; min-width: 0; }
+.dg-tails > .tl > .tx{
+  flex: 0 0 132px; position: relative; padding-left: 32px;
+  font-size: calc(var(--fs-body) * 0.86); color: var(--ink-80);
+}
+.dg-tails > .tl > .tx::before{
+  content: ""; position: absolute; left: 6px; top: 50%; width: 20px;
+  border-top: 1px dashed var(--bl-300);
+}
+
+/* 카드 안 연계 절 표시 — 표의 "연계" 열을 대체한다.
+   불릿 없이 우측 정렬해 본문과 구분한다. */
+.dg-card > .bd li.lk{
+  padding-left: 0; text-align: right; margin-top: 5px;
+  font-size: calc(var(--fs-body) * 0.79); color: var(--bl-700); font-weight: 600;
+}
+.dg-card > .bd li.lk::before{ content: none; }
+
+/* 요구사항 ID — 카드 본문과 분리되는 강조 라벨 */
+.dg-card > .bd li.lk.req-tags{
+  display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 4px;
+}
+.tag.req-id{
+  background: var(--bl-500); color: var(--white); font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 절 참조 — 요구사항 ID(진한 칩)와 성격이 다르다.
+   ID 는 "이 문장이 대응하는 요구사항", 절 참조는 "그 내용은 저기 있다" 이다.
+   같은 모양이면 읽는 사람이 둘을 구별할 수 없어 연한 칩 + 화살표로 나눈다. */
+.dg-card > .bd li.lk.ref-tags{
+  display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 4px;
+}
+.tag.sec-id{
+  background: var(--bl-050); color: var(--bl-700); font-weight: 600;
+  border: var(--hair) solid var(--bl-100);
+}
+.tag.sec-id::before{ content: "▶"; margin-right: 4px; font-size: 0.82em; opacity: .7; }
+
+/* ============================================================
+   별첨 컴포넌트 (v1 · 2026-08-12) — 접두사 at-
+
+   [배경] 2차 별첨 130p 실측. 구성은 두 가지뿐이다.
+          ① 스캔 증빙 1장 = 1페이지  (2차 63p)
+          ② 표 = 인력 총괄표 · 인력 프로필 신상표 + 경력표  (2차 66p)
+          3년차는 단독 입찰이라 증빙부가 63p → 12~18p 로 줄고 인력부가 주력이 된다.
+
+   [확정 사항] 2026-08-12 사용자 승인
+     · 증빙 페이지는 타이틀카드 대신 **얇은 머리띠 한 줄** — 이미지를 30% 키운다
+     · 2차의 ㄱ자 모서리 브래킷은 쓰지 않는다 — hairline 테두리만
+   ============================================================ */
+
+/* ── 얇은 머리띠 — 증빙 페이지 전용 상단 한 줄 ─────────────
+   타이틀카드(156px)를 쓰지 않으므로 증빙 이미지 영역이 그만큼 커진다.
+   좌측에 항목명, 우측에 매수 표시(3/9)를 둔다. */
+.at-strip{
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 2px solid var(--bl-500); padding-bottom: 7px;
+  margin-bottom: 12px;
+}
+.at-strip .nm{
+  font-size: calc(var(--fs-body) * 1.14); font-weight: 700; color: var(--bl-700);
+  letter-spacing: -0.02em;
+}
+.at-strip .nm b{ color: var(--bl-500); margin-right: 7px; }
+.at-strip .of{
+  font-size: calc(var(--fs-body) * 0.86); color: var(--ink-60);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.at-strip .of b{ color: var(--ink); }
+
+/* ── 증빙 스캔 액자 ────────────────────────────────────────
+   테두리만. 배경·그림자·모서리 장식 없음.
+   img 는 비율을 유지한 채 액자에 맞춰 들어간다(contain).
+   원본이 세로(A4 스캔)든 가로든 잘리지 않는다. */
+.at-shot{
+  border: var(--hair) solid var(--line);
+  background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.at-shot > img{ max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+/* 아직 이미지를 못 받은 자리 — validate 가 잡을 수 있게 표시를 남긴다 */
+.at-shot.ph{
+  border-style: dashed; border-color: var(--bl-300); background: var(--bg-50);
+  color: var(--ink-40); font-size: calc(var(--fs-body) * 0.93);
+}
+.at-cap{
+  margin-top: 7px; text-align: center;
+  font-size: calc(var(--fs-body) * 0.79); color: var(--ink-60);
+}
+
+/* ── 인력 프로필 신상표 ────────────────────────────────────
+   2차 실측 구조를 그대로 옮긴다. 라벨은 주색 채움, 값은 흰 지면.
+   4행 고정 — 성명·소속·직책·연령 / 등급·경력 / 기준·자격증 / 임무·공수 */
+table.at-prof{ width: 100%; border-collapse: collapse; table-layout: fixed; }
+table.at-prof th,
+table.at-prof td{
+  border: var(--hair) solid var(--line);
+  padding: 7px 9px; font-size: calc(var(--fs-body) * 0.93);
+  vertical-align: middle;
+}
+table.at-prof th{
+  background: var(--bl-500); color: var(--white); font-weight: 700;
+  text-align: center; letter-spacing: 0.02em;
+}
+table.at-prof td{ color: var(--ink); text-align: center; }
+table.at-prof td.l{ text-align: left; }
+/* 기준 체크칸 — 괄호 안 O 표기를 그대로 쓴다 */
+table.at-prof td.chk{
+  font-size: calc(var(--fs-body) * 0.86); line-height: 1.5; text-align: left;
+}
+table.at-prof td.chk b{ color: var(--bl-500); }
+
+/* ── 경력표 ────────────────────────────────────────────────
+   본 사업(경찰청) 행은 붉은 테두리로 강조한다 — 2차에서 평가위원이
+   "이 사람이 본 시스템을 해봤는가"를 먼저 찾는다는 판단. */
+table.at-career{ width: 100%; border-collapse: collapse; table-layout: fixed; }
+table.at-career th{
+  background: var(--ink); color: var(--white); font-weight: 700;
+  padding: 7px 6px; font-size: calc(var(--fs-body) * 0.86); text-align: center;
+}
+table.at-career thead tr.hd th{
+  background: var(--bg-50); color: var(--ink); border: var(--hair) solid var(--line);
+}
+table.at-career td{
+  border-bottom: var(--hair) solid var(--line);
+  padding: 6px; font-size: calc(var(--fs-body) * 0.86); text-align: center;
+  color: var(--ink-80); line-height: 1.38;
+}
+table.at-career td.l{ text-align: left; }
+table.at-career tr.own td{
+  border-top: 1.5px solid #C4342B; border-bottom: 1.5px solid #C4342B;
+  font-weight: 700; color: var(--ink);
+}
+table.at-career tr.own td:first-child{ border-left: 1.5px solid #C4342B; }
+table.at-career tr.own td:last-child { border-right: 1.5px solid #C4342B; }
+
+/* ── 투입인력 총괄표 ───────────────────────────────────────
+   9열 30행. 구분 열은 세로 병합되므로 옅은 면으로 묶어 보이게 한다. */
+table.at-roster{ width: 100%; border-collapse: collapse; table-layout: fixed; }
+table.at-roster th{
+  background: var(--bl-050); color: var(--bl-700); font-weight: 700;
+  border: var(--hair) solid var(--line); padding: 6px 4px;
+  font-size: calc(var(--fs-body) * 0.79); text-align: center; line-height: 1.3;
+}
+table.at-roster td{
+  border: var(--hair) solid var(--line-2); padding: 5px 4px;
+  font-size: calc(var(--fs-body) * 0.79); text-align: center;
+  color: var(--ink-80); line-height: 1.32;
+}
+table.at-roster td.grp{
+  background: var(--bg-50); font-weight: 700; color: var(--bl-700);
+  border: var(--hair) solid var(--line);
+}
+table.at-roster td.role{ text-align: left; }
+table.at-roster td.on{ color: var(--bl-500); font-weight: 700; }   /* ○ 표시 */
+table.at-roster tr.key td{ background: #FAFBFD; }                   /* 핵심인력 행 */
+
+/* ============================================================
+   전략 페이지 — 적색 계열 (2026-08-12 사용자 지시)
+
+   디자인규격서 §2 "팔레트 외 유채색 추가 금지"에 대한 예외다.
+   적용 범위는 Ⅱ.2.2 추진 전략 6면뿐이며, `.page.st-page` 로 명시한 면에만 든다.
+
+   [구현 방식] 개별 규칙을 적색으로 다시 쓰지 않는다.
+   theme.css 의 모든 색은 --bl-* 를 거치므로, 페이지 범위에서 --bl-* 를
+   --rd-* 로 재정의하면 장 태그·섹션바·카드·표 헤더·도형이 한 번에 따라온다.
+   규칙을 복제하면 나중에 주색을 바꿀 때 전략 면만 옛 색으로 남는다.
+
+   [색] --rd-500 은 table.at-career 에서 이미 쓰던 #C4342B 를 그대로 승계한다.
+   새 색을 늘리지 않기 위해서다. 진한 자주색은 경고로 읽혀 제안서 톤을 해친다.
+   ============================================================ */
+:root{
+  --rd-900 : #6E1D18;
+  --rd-700 : #9C2922;
+  --rd-500 : #C4342B;   /* 전략 주색 */
+  --rd-300 : #D97C75;
+  --rd-100 : #F2D0CD;
+  --rd-050 : #FDF1F0;
+}
+
+.page.st-page{
+  --bl-900 : var(--rd-900);
+  --bl-700 : var(--rd-700);
+  --bl-500 : var(--rd-500);
+  --bl-300 : var(--rd-300);
+  --bl-100 : var(--rd-100);
+  --bl-050 : var(--rd-050);
+}
+
+/* ============================================================
+   도형 라벨 스타일 개편 (2026-08-12 · 사용자 시안 반영)
+
+   ① 카드 하단 결론 라벨(.lk) — 우측 정렬 잔글씨 → 채움 바
+      카드 한 장의 결론을 마지막 줄에서 확실히 닫는다.
+      요구사항 ID 태그 줄(.req-tags)은 성격이 달라 제외한다.
+   ② 전략·목적 라벨(.pt) — 맨글씨 → 흰 칩
+      옅은 면 위에 흰 칩을 올려 라벨과 본문의 층을 나눈다.
+
+   ⚠ .lk 는 16개 파일 193곳, .purpose 는 26개 파일에서 쓴다.
+      라벨 높이가 커지므로 충전율이 높은 절은 넘침을 다시 확인해야 한다.
+   ============================================================ */
+
+.dg-card > .bd li.lk{
+  display: block; padding: 5px 9px;
+  text-align: center;
+  background: var(--bl-500); color: var(--white);
+  border-radius: var(--r-card);
+  font-size: calc(var(--fs-body) * 0.82); font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.dg-card > .bd li.lk b{ color: var(--white); }
+
+/* 요구사항 ID 태그 줄은 채움 바로 만들지 않는다 */
+.dg-card > .bd li.lk.req-tags{
+  display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 4px;
+  background: transparent; color: var(--bl-700);
+  padding: 0; font-weight: 600;
+}
+
+/* ── 결론 라벨 하단 고정 ───────────────────────────────────
+   한 줄에 놓인 카드는 본문 길이가 제각각이라 라벨 높이가 들쭉날쭉했다.
+   카드를 세로 flex 로 두고 라벨에 margin-top:auto 를 주면
+   본문이 짧아도 라벨이 카드 바닥에 붙어 줄이 맞는다.
+   그리드가 이미 카드 높이를 맞춰 주므로 별도 높이 지정은 필요 없다.
+   본문이 가득 찬 경우에도 앞 항목의 margin-bottom 5px 가 남아 붙지 않는다.
+   라벨이 없는 카드는 ul 이 위에서부터 쌓이므로 영향이 없다. */
+.dg-card{ display: flex; flex-direction: column; }
+.dg-card > .bd{ flex: 1 1 auto; display: flex; flex-direction: column; }
+.dg-card > .bd > ul{ flex: 1 1 auto; display: flex; flex-direction: column; }
+.dg-card > .bd li.lk{ margin-top: auto; }
+
+.purpose .pt{
+  display: block; text-align: center;
+  background: var(--white); border: var(--hair) solid var(--bl-100);
+  border-radius: var(--r-tag);
+  padding: 4px 8px; margin-bottom: 8px;
+}
+
+/* ── 별첨 재직증명서 서식 (ATT-DOC) ─────────────────────────
+   회사가 발급하는 문서라 증빙 스캔이 아니라 서식으로 조판한다.
+   샘플(02_재직증명서_샘플.pdf) 배치를 그대로 옮겼다. */
+.doc-cert{ padding: 24px 28px; }
+.dc-title{
+  font-family: var(--font-title,"Paperlogy"); font-weight: 800;
+  font-size: 28px; letter-spacing: 6px; text-align: center;
+  color: var(--ink); margin: 8px 0 34px;
+}
+.dc-sec{
+  font-weight: 700; font-size: calc(var(--fs-body) * 0.95);
+  color: var(--bl-700); margin: 22px 0 8px;
+}
+.dc-stmt{
+  text-align: center; margin: 46px 0 0;
+  font-size: calc(var(--fs-body) * 1.02); color: var(--ink);
+}
+.dc-date{ text-align: center; margin: 28px 0 0; color: var(--ink-80); }
+.dc-sign{
+  position: relative; text-align: center; margin-top: 42px;
+  font-size: calc(var(--fs-body) * 1.05); color: var(--ink);
+}
+.dc-sign .seal{
+  position: absolute; width: 62px; height: 62px; object-fit: contain;
+  margin-left: 6px; top: -18px;
+}
+
+/* ── 표지 (t-cover) ─────────────────────────────────────────
+   2차 표지는 사진 배경 + 다크 그라데이션이었으나, 3년차 디자인 언어는
+   평면·미니멀이다. 사진과 그라데이션을 쓰지 않고 여백과 hairline 으로
+   위계를 만든다. A안(백지)·B안(딥블루 단색) 두 가지를 같은 골격으로 둔다. */
+.t-cover{ background: var(--white); }
+.cv-wrap{ position: absolute; inset: 0; }
+
+.cv-head{
+  position: absolute; left: 64px; right: 64px; top: 56px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.cv-head .mk{
+  width: 132px; height: 38px;
+  background: url("../assets/img/client-logo.png") no-repeat left center / contain;
+}
+.cv-head .doc{
+  font-family: var(--font-title,"Paperlogy"); font-weight: 700;
+  font-size: 13px; letter-spacing: 5px; color: var(--ink-40);
+}
+
+.cv-body{ position: absolute; left: 64px; right: 64px; top: 372px; }
+.cv-bar{ width: 46px; height: 3px; background: var(--bl-500); margin-bottom: 26px; }
+.cv-org{
+  font-family: var(--font-title,"Paperlogy"); font-weight: 700;
+  font-size: 19px; color: var(--bl-500); margin-bottom: 16px;
+}
+.cv-tit{
+  font-family: var(--font-title,"Paperlogy"); font-weight: 800;
+  font-size: 41px; line-height: 1.32; color: var(--ink);
+  margin: 0 0 18px; letter-spacing: -0.5px;
+}
+.cv-eng{
+  font-size: 13px; letter-spacing: 1.6px; color: var(--ink-40);
+  text-transform: uppercase; margin-bottom: 30px;
+}
+.cv-line{ height: 1px; background: var(--line); margin-bottom: 24px; }
+.cv-kind{
+  display: inline-block; padding: 7px 18px; border-radius: var(--r-pill);
+  border: 1px solid var(--bl-100); background: var(--bl-050);
+  font-weight: 700; font-size: 15px; color: var(--bl-700);
+}
+
+.cv-foot{
+  position: absolute; left: 64px; right: 64px; bottom: 62px;
+  display: flex; justify-content: space-between; align-items: flex-end;
+}
+.cv-date{ font-size: 15px; color: var(--ink-60); font-variant-numeric: tabular-nums; }
+.cv-sign{
+  width: 148px; height: 42px;
+  background: url("../assets/img/company-logo.png") no-repeat right center / contain;
+}
+
+/* B안 — 딥블루 단색. 그라데이션 없이 평면 한 톤. */
+.t-cover.dark{ background: var(--bl-900); }
+.t-cover.dark .cv-org{ color: var(--bl-100); }
+.t-cover.dark .cv-tit{ color: var(--white); }
+.t-cover.dark .cv-eng{ color: rgba(255,255,255,.52); }
+.t-cover.dark .cv-line{ background: rgba(255,255,255,.22); }
+.t-cover.dark .cv-bar{ background: var(--bl-100); }
+.t-cover.dark .cv-kind{
+  border-color: rgba(255,255,255,.34); background: transparent; color: var(--white);
+}
+.t-cover.dark .cv-date{ color: rgba(255,255,255,.62); }
+.t-cover.dark .cv-head .doc{ color: rgba(255,255,255,.46); }
+/* 컬러 로고를 어두운 면에 그대로 얹으면 탁해진다. 흰 칩 위에 올린다. */
+.t-cover.dark .cv-head .mk,
+.t-cover.dark .cv-sign{
+  background-color: var(--white); border-radius: var(--r-card,4px);
+  padding: 0; background-origin: content-box;
+}
+.t-cover.dark .cv-head .mk{ width: 148px; height: 46px; background-size: 120px auto; background-position: center; }
+.t-cover.dark .cv-sign{ width: 164px; height: 50px; background-size: 132px auto; background-position: center; }
+
+/* 육각 모티프 — 디자인 언어의 모티프를 표지에서 한 번만 크게 쓴다. */
+.cv-motif{
+  position: absolute; right: -70px; top: 150px;
+  width: 420px; height: 420px; border: 1px solid var(--line);
+  clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+}
+.t-cover.dark .cv-motif{ border-color: rgba(255,255,255,.14); }
+
+/* ── A3 전체 추진일정표 (간트) ──────────────────────────────
+   2차 제안서 A3(추진일정계획)의 구조 — 좌측 구분 · 상단 월 눈금 ·
+   사업관리 마일스톤 행 · 과제별 단계 바 — 를 3년차 디자인 언어로 옮겼다.
+   눈금은 5일 = 1트랙 × 48트랙 = 240일. 단계 일수가 그대로 폭이 된다.
+   착수15(3) 분석35(7) 설계45(9) 구현75(15) 시험40(8) 이행30(6) = 48 ✓ */
+.gantt{ width: 100%; }
+.gantt .gt-row{
+  display: grid;
+  grid-template-columns: 118px 208px repeat(48, 1fr);
+  align-items: stretch;
+  border-bottom: var(--hair) solid var(--line-2);
+}
+.gantt .gt-row.head{ border-bottom: var(--hair) solid var(--line); }
+.gantt .gt-row.grp{ border-top: var(--hair) solid var(--line); }
+
+.gantt .gt-c, .gantt .gt-t{
+  font-size: calc(var(--fs-body) * 0.82); line-height: 1.35;
+  padding: 7px 9px; color: var(--ink-80);
+}
+.gantt .gt-c{ font-weight: 700; color: var(--ink); background: var(--bg-50); }
+.gantt .gt-t{ border-left: var(--hair) solid var(--line-2); }
+
+/* 월 눈금 — 6트랙(30일)이 한 달 */
+.gantt .gt-m{
+  grid-column: span 6; text-align: center;
+  font-size: calc(var(--fs-body) * 0.8); font-weight: 700; color: var(--bl-700);
+  background: var(--bl-050); padding: 7px 0;
+  border-left: var(--hair) solid var(--white);
+}
+.gantt .gt-hd{
+  font-size: calc(var(--fs-body) * 0.8); font-weight: 700; color: var(--ink);
+  background: var(--bl-050); padding: 7px 9px; text-align: center;
+}
+
+/* 단계 띠 */
+.gantt .gt-ph{
+  text-align: center; padding: 6px 0; font-weight: 700;
+  font-size: calc(var(--fs-body) * 0.82); color: var(--white);
+  background: var(--bl-500); border-left: var(--hair) solid var(--white);
+}
+.gantt .gt-ph .d{ font-weight: 400; opacity: .8; margin-left: 5px; }
+
+/* 작업 바 */
+.gantt .gt-bar{
+  margin: 6px 2px; border-radius: var(--r-card,4px);
+  background: var(--bl-050); border: var(--hair) solid var(--bl-100);
+  font-size: calc(var(--fs-body) * 0.78); color: var(--bl-700);
+  display: flex; align-items: center; justify-content: center;
+  padding: 3px 6px; text-align: center;
+}
+.gantt .gt-bar.on{ background: var(--bl-500); border-color: var(--bl-500); color: var(--white); font-weight: 700; }
+.gantt .gt-bar.cp{ border-style: dashed; border-color: var(--bl-500); font-weight: 700; }
+
+/* 마일스톤 */
+.gantt .gt-ms{
+  margin: 6px 1px; align-self: center; text-align: center;
+  font-size: calc(var(--fs-body) * 0.74); font-weight: 700; color: var(--bl-700);
+  background: var(--white); border: var(--hair) solid var(--bl-500);
+  border-radius: var(--r-pill); padding: 3px 2px; white-space: nowrap;
+}
+.gantt .gt-legend{
+  display: flex; gap: 18px; align-items: center; margin-top: 10px;
+  font-size: calc(var(--fs-body) * 0.78); color: var(--ink-60);
+}
+.gantt .gt-legend i{
+  display: inline-block; width: 22px; height: 10px; margin-right: 6px;
+  vertical-align: -1px; border-radius: 2px;
+  background: var(--bl-050); border: var(--hair) solid var(--bl-100);
+}
+.gantt .gt-legend i.on{ background: var(--bl-500); border-color: var(--bl-500); }
+.gantt .gt-legend i.cp{ background: var(--white); border: 1px dashed var(--bl-500); }

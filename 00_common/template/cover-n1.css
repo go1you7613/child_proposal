@@ -1,0 +1,69 @@
+/* cover-n1.css - 표지, 간지 (Figma SMARTIT_PJT 8040:6663, 8040:6272 기준)
+   Figma 2480 x 3508 → A4 794 x 1123 (배율 0.3202)
+   글꼴 대체 (발주기관 전용 글꼴이 있을 때): 제목 → esamanru Bold, 본문 → Wanted Sans, SunBatang(장 번호) → Paperlogy ExtraBold */
+@font-face{ font-family:"esamanru"; font-weight:700; font-display:block; src:url("../assets/fonts/esamanru Bold.ttf") format("truetype"); }
+@font-face{ font-family:"Wanted Sans"; font-weight:400; font-display:block; src:url("../assets/fonts/WantedSans-Regular.ttf") format("truetype"); }
+@font-face{ font-family:"Wanted Sans"; font-weight:500; font-display:block; src:url("../assets/fonts/WantedSans-Medium.ttf") format("truetype"); }
+@font-face{ font-family:"Paperlogy"; font-weight:800; font-display:block; src:url("../assets/fonts/Paperlogy-8ExtraBold.ttf") format("truetype"); }
+
+.cv1, .dv1{ position:relative; width:794px; height:1123px; overflow:hidden; background:#fff;
+  font-family:"Wanted Sans","Pretendard",sans-serif; page-break-after:always; break-after:page; }
+.cv1 img, .dv1 img{ position:absolute; display:block; max-width:none; }
+
+/* 발주기관 로고 (assets/img/cover/client_mark.svg, client_name.svg) */
+.k-logo{ position:absolute; width:147.3px; height:54.4px; }
+.k-logo .m{ left:0; top:1px; width:122.5px; height:32.3px; }
+.k-logo .k{ left:21.2px; top:41.4px; width:126.1px; height:13px; }
+
+/* ---------- 표지 ---------- */
+.cv1 .top{ left:0; top:-.5px; width:794px; height:12.8px; }
+.cv1 .k-logo{ left:608.3px; top:51.2px; }
+.cv1 .ttl{ position:absolute; left:67.2px; top:179.3px; width:607px; }
+.cv1 .yr{ margin:0; font-weight:400; font-size:64px; line-height:73.6px; color:#004a98; letter-spacing:-.5px; }
+.cv1 .nm{ margin:19.2px 0 0; font-family:"esamanru","Pretendard",sans-serif; font-weight:700; font-size:48px; line-height:1.3; color:#111; letter-spacing:-.5px; white-space:nowrap; }
+.cv1 .meta{ position:absolute; left:67.2px; top:385.8px; display:flex; align-items:center; gap:19.2px;
+  font-size:19.2px; line-height:1.4; color:#000; }
+.cv1 .meta i{ display:block; width:2px; height:17px; background:#ccc; }
+.cv1 .cons{ left:67.2px; top:477.7px; width:144px; height:46.6px; }
+.cv1 .art{ left:0; top:431.3px; width:794px; height:691.9px; }
+
+/* ---------- 간지 ---------- */
+.dv1 .bar{ left:-69.5px; top:-7.4px; width:863.5px; height:76.2px; }
+.dv1 .slant{ left:-73.9px; top:49.8px; width:217.6px; height:28.5px; transform:scaleX(-1); }
+.dv1 .k-logo{ left:608.3px; top:64px; }
+.dv1 .corner{ right:-21.3px; bottom:-55.7px; width:350.1px; height:350.1px; transform:scaleX(-1); }
+.dv1 .illust{ left:537.9px; top:879.8px; width:198.5px; height:204.9px; }
+.dv1 .body{ position:absolute; left:115.3px; top:243px; width:563.5px; }
+.dv1 .hd{ padding:0 0 38.4px 12.8px; border-bottom:1.3px solid #ddd; }
+.dv1 .no{ margin:0; font-family:"esamanru","Pretendard",sans-serif; font-weight:700; font-size:76.8px; line-height:1; color:#004a98; letter-spacing:0; }
+.dv1 .ch{ margin:51.2px 0 0; font-family:"esamanru","Pretendard",sans-serif; font-weight:700; font-size:51.2px; line-height:1.3; color:#111; }
+.dv1 ol{ list-style:none; margin:80px 0 0; padding:0 0 0 12.8px; display:flex; flex-direction:column; gap:25.6px; }
+.dv1 li{ display:flex; gap:12.8px; font-size:25.6px; line-height:1.4; letter-spacing:-.5px; white-space:nowrap; }
+.dv1 li b{ font-weight:400; color:#003b7a; }
+.dv1 li span{ color:#333; }
+
+/* ---------- 장별 목차 (Figma 본제안서_개별목차 8040:6415) ---------- */
+.tc1{ position:relative; width:794px; height:1123px; overflow:hidden; background:#fff;
+  font-family:"Wanted Sans","Pretendard",sans-serif; page-break-after:always; break-after:page; }
+.tc1 .band{ position:absolute; left:0; top:0; width:794px; height:83.2px; background:#004a98; }
+.tc1 .band::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:3.2px; background:linear-gradient(90deg,#56ccf2,#2f80ed); }
+.tc1 .ct{ position:absolute; left:38.4px; top:24px; margin:0; font-family:"esamanru","Pretendard",sans-serif; font-weight:700; font-size:25.6px; line-height:1.2; color:#fff; }
+.tc1 .bz{ position:absolute; right:38.4px; top:31.4px; margin:0; font-size:14.7px; line-height:1.4; color:#fff; letter-spacing:-.3px; }
+.tc1 .tri{ position:absolute; right:0; top:51.2px; width:32px; height:32px; clip-path:polygon(100% 0,100% 100%,0 100%); background:linear-gradient(135deg,#56ccf2,#2f80ed); }
+.tc1 .foot{ position:absolute; left:0; right:0; bottom:0; height:12.8px; background:#004a98; }
+.tc1 .tbody{ position:absolute; left:166px; top:172px; width:462px; }
+.tc1 .hd .no{ margin:0; font-family:"esamanru","Pretendard",sans-serif; font-weight:700; font-size:30.7px; line-height:1; color:#004a98; }
+.tc1 .hd .ch{ margin:12.8px 0 0; font-family:"esamanru","Pretendard",sans-serif; font-weight:700; font-size:25.6px; line-height:1.3; color:#333; letter-spacing:-.5px; }
+.tc1 .hd.sm .ch{ margin:0; font-size:20px; }
+.tc1 .hd.sm .ch .no{ color:#004a98; margin-right:6px; }
+.tc1 .hd small, .tc1 .st small{ font-family:"Wanted Sans","Pretendard",sans-serif; font-weight:400; font-size:.7em; color:#888; }
+.tc1 .list{ margin-top:44px; }
+.tc1 .sec + .sec{ margin-top:20px; }
+.tc1 .st{ display:flex; align-items:center; gap:9.6px; line-height:27px; }
+.tc1 .st b{ flex:none; width:27px; font-weight:400; font-size:19.2px; color:#003b7a; letter-spacing:-.4px; }
+.tc1 .st span{ font-family:"esamanru","Pretendard",sans-serif; font-weight:700; font-size:16.6px; color:#333; letter-spacing:-.3px; }
+.tc1 ul{ list-style:none; margin:9px 0 0 10px; padding:0 0 0 27px; border-left:1.9px solid #eee; display:flex; flex-direction:column; gap:4px; }
+.tc1 li{ display:flex; align-items:center; gap:9.6px; }
+.tc1 li span{ flex:0 1 auto; max-width:360px; font-size:14px; line-height:21px; color:#333; letter-spacing:-.3px; }
+.tc1 li i, .tc1 .st i{ flex:1 1 20px; min-width:20px; height:0; border-bottom:1px dotted #b8b8b8; }
+.tc1 li em, .tc1 .st em{ flex:none; min-width:28px; text-align:right; font-style:normal; font-weight:500; font-size:14px; line-height:21px; color:#555; }

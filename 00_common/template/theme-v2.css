@@ -1,0 +1,1533 @@
+/* ══════════════════════════════════════════════════════════════
+   theme-v2.css — 확장 레이어 (시안 · 밴드형)
+
+   theme.css 를 수정하지 않고 그 뒤에 얹는다. 되돌리려면 <link>
+   한 줄만 지우면 된다. 확정 전까지 본문 페이지에는 걸지 않는다.
+
+   ── 골격은 건드리지 않는다 ────────────────────────────────
+   상단 밴드는 0~238px 를 덮는 "그리기"일 뿐, 헤더·타이틀카드의
+   고정 좌표(--hd-y 16 / --tc-y 52 / --ct-y 258)는 그대로다.
+   콘텐츠도 258/808 을 유지하므로 validate.py §8 좌표 검사를
+   통과한다. 푸터(1066~1107)는 로고 포함 원본 유지.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 1. 팔레트 ───────────────────────────────────────────────
+   기존 코퍼레이트 블루 계열을 남색–청록–레드 구성으로 교체한다.
+   레드는 강조 전용이며 면적을 넓게 쓰지 않는다. */
+:root{
+  --nv-900 : #12233B;
+  --nv-700 : #1D3557;   /* 주색 — 밴드 · 제목 · 라벨셀 */
+  --nv-500 : #2E4E77;
+  --nv-300 : #457B9D;   /* 중간 청색 — 페이지 번호 · 보조 */
+  --nv-200 : #5E86A8;   /* 밴드 내 영문 부제 */
+  --aq-300 : #A8DADC;   /* 청록 — 밴드 내 보조 텍스트 */
+  --aq-200 : #C9DDE6;   /* 밴드 내 요약문 */
+  --mint   : #F1FAEE;   /* 카드 면 */
+  --rd-600 : #C1121F;   /* 진한 레드 — 번호 · 인라인 강조 */
+  --rd-500 : #E63946;   /* 레드 — 장 태그 · 수치 강조 */
+  --gy-600 : #4B5F70;   /* 본문 */
+  --gy-300 : #DCE8EA;   /* 구분선 */
+  --eng    : #3A6B8A;   /* 영문 부제 */
+
+  /* 기존 변수 재매핑 — theme.css 가 참조하는 이름을 그대로 덮는다 */
+  --bl-900 : var(--nv-900);
+  --bl-700 : var(--nv-700);
+  --bl-500 : var(--nv-700);
+  --bl-300 : var(--nv-300);
+  --bl-100 : var(--gy-300);
+  --bl-050 : var(--mint);
+  --ink    : var(--nv-700);
+  --ink-80 : var(--gy-600);
+  --ink-60 : var(--gy-600);
+  --ink-40 : var(--nv-200);
+  --line   : var(--gy-300);
+  --line-2 : #E8F0F1;
+  --bg-50  : var(--mint);
+  --r-card : 12px;
+  --r-tag  : 10px;
+
+  --lbl-bg : var(--nv-700);
+  --lbl-fg : #FFFFFF;
+  --hi-bd  : var(--rd-500);
+  --hi-bg  : #FDECEE;
+}
+
+/* ── 2. 상단 밴드 ────────────────────────────────────────────
+   .t-band 를 .page 에 함께 붙인다. 밴드는 페이지 폭 전체(794px)를
+   쓰므로 좌우 여백 48px 을 넘어 재단선까지 나간다. */
+/* 밴드 높이는 내용 끝(요약문 하단 178px) + 하단 여백 30px = 208px.
+   상단 여백을 20px 로 줄인 만큼 밴드도 30px 낮췄다.
+   콘텐츠 시작(258px)은 골격 고정값이라 밴드와 50px 떨어진다. */
+.page.t-band::before{
+  content:""; position:absolute; left:0; top:0;
+  width:100%; height:216px; background:var(--nv-700); z-index:0;
+}
+.page.t-band .page-header,
+.page.t-band .title-card{ z-index:1; }
+.page.t-band .section-bar{ display:none; }
+
+/* 헤더 — 사업명(좌) · 장 태그 + 문서구분(우) */
+.page.t-band .page-header{
+  grid-template-columns:1fr auto auto; column-gap:9px; }
+.page.t-band .hd-biz{
+  width:auto; color:var(--aq-300); font-size:11px; letter-spacing:-.01em; }
+.page.t-band .hd-tag{
+  position:static; width:auto; height:auto; background:var(--mint);
+  color:var(--nv-700); font-size:11px; font-weight:700; padding:5px 14px;
+  border-radius:100px; border:0; box-shadow:none; }
+.page.t-band .hd-doc{
+  width:auto; height:auto; background:transparent; color:var(--aq-300);
+  font-size:11px; padding:4px 12px; border-radius:100px; border:0;
+  box-shadow:inset 0 0 0 1px rgba(168,218,220,.5); }
+
+/* 타이틀 카드 — 좌측 정렬. 카드가 아니라 밴드 위 텍스트 블록이 된다. */
+/* 타이틀 카드는 52~207px 의 고정 영역이다. flex-end 로 두면 내용이
+   아래로 붙고 위에 50px 이 남았다. flex-start + padding-top 으로
+   그 여백을 20px 로 줄인다 (-60%). 영역 좌표 자체는 그대로다. */
+.page.t-band .title-card{
+  align-items:stretch; justify-content:flex-start; text-align:left;
+  padding:20px 0 0 0; box-sizing:border-box;
+  background:transparent; border:0; box-shadow:none; }
+.page.t-band .tc-crumb{
+  display:flex; align-items:baseline; justify-content:space-between; }
+.page.t-band .tc-crumb .path{ color:var(--aq-300); font-size:12px; font-weight:400; }
+.page.t-band .tc-crumb .path b{ color:#fff; font-weight:700; }
+.page.t-band .tc-crumb .eng{
+  color:var(--nv-200); font-size:11px; letter-spacing:.25em; }
+.page.t-band .tc-title{
+  color:#fff; font-size:30px; line-height:1.25; margin-top:10px;
+  letter-spacing:-.03em; text-align:left; }
+/* 요약문 2줄이 기본이다. 제목과의 간격을 8px 로 좁혀
+   밴드 하단에 여백을 남긴다(요약문 끝 ~191 · 밴드 끝 216). */
+.page.t-band .tc-summary{
+  color:var(--aq-200); font-size:14px; line-height:1.62; margin-top:8px;
+  max-width:640px; text-align:left; }
+/* 형광펜 밑줄 — 요약문 강조는 색이 아니라 밑면으로 준다 */
+.page.t-band .tc-summary b{
+  color:#fff; font-weight:700;
+  box-shadow:inset 0 -8px 0 rgba(230,57,70,.55); }
+
+/* ── 2-1. 표지 보정 ──────────────────────────────────────────
+   표지는 밴드형 골격을 쓸 수 없다(cv-* 구조가 다르다). 대신 밴드형과
+   같은 신호를 쓴다 — 남색 지면 · 청록 보조 텍스트 · 민트 배지.
+   §1 재매핑만으로 배경은 이미 --nv-900 이 된다. 아래는 대비 보정이다. */
+.t-cover.dark .cv-bar{ background:var(--rd-500); width:56px; height:4px; }
+.t-cover.dark .cv-org{ color:var(--aq-300); letter-spacing:-.01em; }
+.t-cover.dark .cv-eng{ color:var(--nv-200); letter-spacing:.08em; }
+.t-cover.dark .cv-line{ background:rgba(168,218,220,.28); }
+/* 문서 종류 배지 — 밴드형 헤더의 .hd-tag(민트 알약)와 같은 신호 */
+.t-cover.dark .cv-kind{
+  background:var(--mint); color:var(--nv-700); font-weight:700;
+  border:0; border-radius:100px; box-shadow:none; }
+.t-cover.dark .cv-head .doc{ color:var(--aq-300); letter-spacing:.28em; }
+.t-cover.dark .cv-date{ color:var(--aq-200); }
+.t-cover.dark .cv-motif{ border-color:rgba(168,218,220,.16); }
+
+/* ── 3. 소제목 — 하단 2px 실선 + 우측 영문 ───────────────── */
+.v2-h{ grid-column:1/-1; display:flex; align-items:baseline; gap:12px;
+  border-bottom:2px solid var(--nv-700); padding-bottom:8px; margin:0; }
+.v2-h .bar{ display:none; }
+.v2-h .tx{ font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:16px; color:var(--nv-700); letter-spacing:-.01em; }
+.v2-h .eng{ margin-left:auto; font-size:10px; letter-spacing:.25em;
+  color:var(--eng); text-transform:uppercase; }
+
+/* ── 4. 표 ───────────────────────────────────────────────────
+   셀 여백 상하 12px · 좌우 14px, 모든 셀에 1px 실선 테두리.
+   테두리 색을 따로 둔 이유 — 본문 hairline(--gy-300)보다 진해야
+   셀 격자가 끊기지 않는다. */
+:root{
+  --tb-line : #CFE0E3;   /* 셀 테두리 */
+  --tb-val  : #33475A;   /* 값 텍스트 */
+  --tb-hi   : #FDECED;   /* 강조 행 면 */
+}
+
+table.task, table.matrix{
+  border-collapse:collapse; width:100%; font-size:12.5px; }
+
+/* 셀 상하 여백 — 두 단계로 나눈다.
+     기본 5px   : 원본 3px 대비 +67%. 본문의 20행짜리 밀집 표는
+                  12px 을 쓰면 한 면이 200px 씩 밀려 조판이 무너진다.
+     .v2-tbl 12px: 첨부 디자인 원안. 행이 적고 여유 있는 표에 붙인다.
+   좌우 14px 은 두 경우 모두 동일. */
+table.task th, table.task td,
+table.matrix th, table.matrix td{
+  border:1px solid var(--tb-line); padding:7px 14px 3px 14px;
+  vertical-align:middle; }
+table.v2-tbl th, table.v2-tbl td{ padding:7px 14px 3px 14px; }
+
+/* 헤더 — 민트 면 + 남색 2px 밑줄로 본문과 끊는다 */
+table.task thead th, table.matrix thead th{
+  background:var(--mint); color:var(--nv-700);
+  font-family:var(--font-title,"Paperlogy"); font-weight:700; font-size:13px;
+  border-bottom:2px solid var(--nv-700); text-align:center; }
+
+table.task tbody td, table.matrix tbody td{ color:var(--tb-val); }
+
+/* 라벨 반전셀
+   ⚠ theme.css 197행 `tbody tr:nth-child(even) td` 가 특정도 0,2,2 로
+   짝수 행 배경을 덮어쓴다. 라벨셀이 흰 글씨만 남아 사라지므로
+   반드시 그보다 높은 특정도(0,2,3)로 선언한다. */
+table tbody tr td.v2-lbl, table tbody tr th.v2-lbl,
+table tbody tr th[scope="row"]{
+  background:var(--nv-700); color:#fff;
+  font-family:var(--font-title,"Paperlogy"); font-weight:700; font-size:13px;
+  padding:5px 10px; text-align:center; vertical-align:middle;
+  border-color:var(--tb-line); }
+table.v2-tbl tbody tr td.v2-lbl{ padding:12px 10px; }
+table tbody tr td.v2-lbl2{
+  background:var(--mint); color:var(--nv-700);
+  font-weight:700; text-align:center; vertical-align:middle; }
+
+/* 강조 행 — 면(#FDECED) + 맨 앞 6px 적색 축.
+   이전 방식(inset box-shadow 좌우)은 인쇄에서 얇게 날아갔다.
+   축을 실제 셀로 세우면 확실히 남는다. */
+table tbody tr.v2-hi td{ background:var(--tb-hi); }
+table tbody tr.v2-hi td:first-child{ box-shadow:none; }
+table tbody tr.v2-hi td:last-child { box-shadow:none; }
+table .ax{ width:6px; padding:0 !important; }
+table thead .ax{ background:var(--mint); }
+table tbody tr.v2-hi .ax{ background:var(--rd-500); border-color:var(--rd-500); }
+
+/* 나머지 표(별첨 계열)는 기존 구조를 유지하되 상하 여백만 +40% */
+th, td                { padding-top:4.2px;  padding-bottom:4.2px; }
+table.at-prof  td     { padding-top:9.8px;  padding-bottom:9.8px; }
+table.at-career th    { padding-top:9.8px;  padding-bottom:9.8px; }
+table.at-career td    { padding-top:8.4px;  padding-bottom:8.4px; }
+table.at-roster th    { padding-top:8.4px;  padding-bottom:8.4px; }
+table.at-roster td    { padding-top:7px;    padding-bottom:7px;   }
+
+/* ── 5. 컴포넌트 ─────────────────────────────────────────── */
+
+/* 5-1. 카드 그리드 — 민트 면 · 테두리 없음 · 번호는 작은 레드 */
+.v2-cards{ grid-column:1/-1; display:grid; gap:12px;
+  grid-template-columns:repeat(var(--n,4),1fr); }
+.v2-cards .c{ background:var(--mint); border-radius:12px; padding:18px 16px 20px; }
+.v2-cards .c .n{ font-size:11px; font-weight:700; color:var(--rd-600);
+  letter-spacing:.09em; }
+.v2-cards .c .t{ font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:15px; color:var(--nv-700); margin-top:8px; }
+.v2-cards .c .d{ font-size:12.5px; color:var(--gy-600); line-height:1.7; margin-top:9px; }
+
+/* 5-2. 결론 바 — 카드들이 수렴하는 한 문장 */
+/* 상하 여백 11.2px — 원본 16px 대비 -30%. 좌우 24px 은 유지. */
+.v2-bar{ grid-column:1/-1; display:flex; align-items:center; justify-content:center;
+  gap:14px; background:var(--rd-500); border-radius:12px; padding:11.2px 24px; color:#fff; }
+.v2-bar .t{ font-family:var(--font-title,"Paperlogy"); font-weight:700; font-size:16px; }
+.v2-bar .sep{ width:1px; height:18px; background:rgba(255,255,255,.4); }
+.v2-bar .d{ font-size:12px; }
+.v2-bar.nv{ background:var(--nv-700); }
+
+/* 5-3. KPI — 박스가 아니라 세로 구분선으로만 나눈다 */
+/* 숫자가 34px 로 크고 위가 실선이라, 제목 기본 간격 8px 로는
+   수치가 선에 붙어 보인다. 이 블록만 10px 을 더해 18px 로 띄운다. */
+.v2-kpi{ grid-column:1/-1; display:grid; grid-template-columns:repeat(var(--n,4),1fr);
+  padding-top:10px; }
+.v2-kpi .k{ text-align:center; padding:0 10px; border-right:1px solid var(--gy-300); }
+.v2-kpi .k:last-child{ border-right:0; }
+.v2-kpi .k .v{ font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:34px; color:var(--nv-700); line-height:1; letter-spacing:-.02em; }
+.v2-kpi .k .v small{ font-size:14px; font-weight:700; }
+.v2-kpi .k.on .v{ color:var(--rd-500); }
+.v2-kpi .k .l{ font-size:12px; color:var(--gy-600); margin-top:10px; }
+
+/* 5-4. AS-IS / TO-BE — 좌 민트 · 우 남색 반전 */
+.v2-vs{ grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.v2-vs .side{ border-radius:12px; padding:18px 22px; border:0; }
+.v2-vs .side.as-is{ background:var(--mint); }
+.v2-vs .side.to-be{ background:var(--nv-700); color:#fff; }
+.v2-vs .arw{ display:none; }
+.v2-vs .side .h{ font-size:12px; font-weight:700; letter-spacing:.16em; }
+.v2-vs .as-is .h{ color:var(--nv-700); } .v2-vs .to-be .h{ color:var(--aq-300); }
+.v2-vs .side ul{ margin:12px 0 0; padding-left:18px; }
+.v2-vs .side li{ font-size:12.5px; line-height:2; }
+.v2-vs .as-is li{ color:var(--gy-600); }
+.v2-vs .to-be li{ color:#DCEAF1; }
+.v2-vs .to-be li b{ color:#fff; }
+
+/* 5-5. 레일 — 민트 pill · 라벨 반전 없음 */
+/* 행 간격 8px — 단락 간 여백을 28px 로 키운 만큼, 한 단락 안의
+   행 사이는 좁혀 단락 경계가 더 또렷해지게 한다. */
+.v2-rail{ grid-column:1/-1; display:flex; flex-direction:column; gap:8px; }
+.v2-rail .rw{ display:flex; gap:18px; align-items:baseline;
+  padding:14px 18px; background:var(--mint); border-radius:10px; border:0; }
+.v2-rail .rl{ flex:0 0 var(--rail-w,132px); width:auto; background:transparent;
+  color:var(--nv-700); font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:13px; display:block; text-align:left; padding:0; }
+.v2-rail .rw.alt .rl{ background:transparent; }
+.v2-rail .rb{ flex:1; padding:0; background:transparent; }
+.v2-rail .rb p{ margin:0; font-size:12.5px; color:var(--gy-600); line-height:1.7; }
+.v2-rail .rb ul{ margin:0; padding-left:16px; }
+.v2-rail .rb li{ font-size:12.5px; color:var(--gy-600); line-height:1.7; }
+.v2-rail .rb b{ color:var(--rd-600); font-weight:700; }
+
+/* 5-6. 요구사항 체크포인트 */
+.v2-ckpt{ grid-column:1/-1; display:flex; align-items:stretch;
+  background:var(--mint); border-radius:12px; overflow:hidden; border:0; }
+.v2-ckpt .ck-l{ flex:0 0 96px; background:var(--nv-700); color:#fff;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:10px 6px; text-align:center; }
+.v2-ckpt .ck-l .e{ font-size:9px; letter-spacing:.14em; color:var(--aq-300); }
+.v2-ckpt .ck-l .k{ font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:13px; line-height:1.3; margin-top:3px; }
+.v2-ckpt .ck-b{ flex:1; padding:13px 18px; }
+.v2-ckpt .ck-b ul{ margin:0; padding-left:16px; }
+.v2-ckpt .ck-b li{ font-size:12.5px; line-height:1.75; color:var(--gy-600); }
+.v2-ckpt .ck-b li b{ color:var(--nv-700); font-weight:700; }
+.v2-ckpt .ck-r{ flex:0 0 84px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:6px; border-left:1px solid var(--gy-300); }
+.v2-ckpt .ck-r .id{ font-size:11px; font-weight:700; color:var(--nv-700); letter-spacing:.04em; }
+.v2-ckpt .ck-r .ok{ background:var(--rd-500); color:#fff; border-radius:100px;
+  padding:3px 12px; font-size:11px; font-weight:700; }
+
+/* 5-7. 캐치프레이즈 */
+.v2-hero{ grid-column:1/-1; text-align:center; padding:2px 0; }
+.v2-hero .dots{ display:none; }
+.v2-hero .tx{ font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:19px; color:var(--nv-700); letter-spacing:-.02em; line-height:1.4; }
+.v2-hero .tx b{ color:var(--rd-500); }
+.v2-hero .tx em{ font-style:normal;
+  box-shadow:inset 0 -9px 0 rgba(230,57,70,.22); }
+
+/* 5-8. 체브론 플로우 */
+.v2-chev{ grid-column:1/-1; display:flex; gap:6px; }
+.v2-chev .cv{ flex:1 1 0; min-width:0; background:var(--mint);
+  padding:14px 12px 15px 21px;
+  clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%,11px 50%); }
+.v2-chev .cv:first-child{
+  clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%);
+  padding-left:16px; border-radius:10px 0 0 10px; }
+.v2-chev .cv:last-child{
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%,11px 50%); border-radius:0 10px 10px 0; }
+.v2-chev .cv.on{ background:var(--nv-700); }
+.v2-chev .cv .n{ font-size:10px; font-weight:700; color:var(--rd-600); letter-spacing:.09em; }
+.v2-chev .cv .t{ font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:14px; color:var(--nv-700); margin-top:5px; }
+.v2-chev .cv .d{ font-size:11.5px; color:var(--gy-600); line-height:1.6;
+  margin-top:5px; word-break:keep-all; }
+.v2-chev .cv.on .n{ color:var(--aq-300); }
+.v2-chev .cv.on .t{ color:#fff; }
+.v2-chev .cv.on .d{ color:var(--aq-200); }
+
+/* 5-9. 범례 */
+.v2-legend{ grid-column:1/-1; display:flex; gap:16px; justify-content:flex-end;
+  align-items:center; }
+.v2-legend .lg{ display:flex; align-items:center; gap:6px;
+  font-size:11px; color:var(--gy-600); }
+.v2-legend .sw{ width:16px; height:3px; border-radius:2px; background:var(--nv-700); }
+.v2-legend .sw.r{ background:var(--rd-500); }
+.v2-legend .sw.g{ background:var(--gy-300); }
+
+/* ── 6. 단락 간 세로 여백 ───────────────────────────────────
+   .content 는 grid 라 블록 사이 간격이 row-gap 하나로 결정된다.
+   제목(.v2-h)은 -12px 로 되당겨 "제목–내용 8px · 단락–단락 20px"
+   의 위계를 만든다. */
+.content{ row-gap:20px; }
+.v2-h{ margin-bottom:-12px; }
+
+/* ── 7. 푸터 — 원본 유지 ────────────────────────────────────
+   로고 이미지·페이지 번호·구분선은 theme.css 정의를 그대로 쓴다.
+   밴드 팔레트와 어긋나지 않도록 색만 남색 계열로 맞춘다. */
+.ft-no{ color:var(--nv-300); }
+.footer-line{ background:var(--gy-300); }
+
+/* ── 8. 그리드 행 압축 방지 ─────────────────────────────────
+   .content 는 height 가 808px 로 고정된 grid 다. 자식 합계가 808 을
+   넘으면 브라우저가 auto 행을 조용히 줄여 버린다. 실제로 체크포인트
+   박스가 43px 로 눌려 두 번째 줄이 잘린 채 렌더된 적이 있다.
+   행을 min-content 로 고정해 "줄이지 말고 넘치게" 만든다.
+   그래야 validate.py 의 넘침 검사가 정직하게 잡는다. */
+.content{ grid-auto-rows: min-content; }
+
+/* ── 9. 밴드형 전용 콘텐츠 영역 ─────────────────────────────
+   표준형 콘텐츠는 258/808 이다. 밴드가 208px 에서 끝나므로
+   258 까지 50px 이 비어 보였다. 30px 로 좁히고(-40%) 그만큼
+   콘텐츠를 늘린다 → 238 / 828.
+
+   ⚠ 이것은 골격 변경이다. .t-table 이 이미 같은 방식으로
+   자기 영역을 갖고 있으므로 유형 추가로는 정합하지만,
+   골격규격서 §9 페이지 유형 표와 validate.py 의 유형별 높이
+   테이블에 `.t-band  238 / 828` 을 반드시 추가해야 한다.
+   추가하지 않으면 넘침 오탐이 난다. */
+.page.t-band .content{ top:238px; height:828px; }
+
+/* ── 10. 단락 간 여백 ───────────────────────────────────────
+   20 → 28px (+40%). 제목(.v2-h)은 -20px 로 되당겨
+   "제목–내용 8px · 단락–단락 28px" 를 유지한다. */
+/* ⚠ row-gap 을 28px 로 올리면 .content 의 "모든" 자식 사이가 벌어진다.
+   시안은 자식이 5~9개의 큰 블록이라 문제가 없었지만, 기존 본문은
+   .row 가 6~11개씩 들어 있어 한 면에서 90~160px 이 늘어났다.
+   실제로 182면 중 70면이 넘쳤다.
+
+   단락 경계는 "소제목 앞"이지 "모든 블록 사이"가 아니다.
+   기본 간격은 원래대로 10px 로 두고, 소제목에만 위 여백을 준다.
+     소제목 위  = 10 + 18 = 28px  (단락 경계)
+     소제목 아래 = 10 -  2 =  8px  (제목–내용) */
+.content{ row-gap:var(--gut); }
+.content > .v2-h,
+.content > .h-sub{ margin-top:18px; }
+.content > .v2-h{ margin-bottom:-2px; }
+.content > .v2-h:first-child,
+.content > .h-sub:first-child{ margin-top:0; }
+
+/* 한 단락 안의 후속 블록에는 .v2-sub 를 붙인다.
+   결론 바·범례·캡션처럼 바로 위 블록에 딸린 요소는 단락이 바뀐 것이
+   아니므로 28px 이 아니라 8px 로 붙어 있어야 한다.
+   28 - 20 = 8. */
+.content > .v2-sub{ margin-top:-2px; }
+.content > .caption{ margin-top:-2px; font-size:11px; color:var(--nv-200); }
+
+/* 표 정렬 — 기본은 가운데, 명칭 열(.l)만 좌측.
+   길이가 제각각인 사업명을 가운데 정렬하면 시선이 흔들린다. */
+table.task th, table.task td{ text-align:center; }
+table.task th.l, table.task td.l{ text-align:left; }
+table.task td.nm{ color:var(--nv-700); }
+
+/* ── 11. 줄무늬 제거 ────────────────────────────────────────
+   theme.css 197행 `tbody tr:nth-child(even) td`(0,2,2)가 짝수 행에
+   민트 면을 깔아, 값 셀이 흰색이어야 할 자리에 배경이 비쳤다.
+   특정도 0,2,3 으로 흰색을 기본값으로 되돌린 뒤,
+   라벨셀·강조행을 그보다 뒤에 선언해 다시 덮는다. (선언 순서 중요) */
+table.task tbody tr td, table.matrix tbody tr td{ background:#fff; }
+
+table.task tbody tr.v2-hi td, table.matrix tbody tr.v2-hi td{ background:var(--tb-hi); }
+table.task tbody tr.v2-hi .ax{ background:var(--rd-500); }
+
+table.task tbody tr td.v2-lbl, table.matrix tbody tr td.v2-lbl{
+  background:var(--nv-700); }
+table.task tbody tr td.v2-lbl2, table.matrix tbody tr td.v2-lbl2{
+  background:var(--mint); }
+
+/* ── 12. 밀집 표 예외 ───────────────────────────────────────
+   원본이 3px 여백으로 한 면을 꽉 채워 조판된 표가 있다.
+   기본 5px 을 적용하면 20px 안쪽으로 넘치는데, 이 정도로
+   페이지를 나누면 새 면에 몇 줄만 남아 조판이 더 나빠진다.
+   해당 표에만 3.5px 을 준다. 20px 을 넘는 넘침은 분할한다. */
+table.v2-tight th, table.v2-tight td{ padding-top:3.5px; padding-bottom:3.5px; }
+table.v2-tight tbody tr td.v2-lbl{ padding-top:3.5px; padding-bottom:3.5px; }
+
+/* ── 13. 본문 행 배경 제거 ──────────────────────────────────
+   배경은 타이틀(헤더) 행에만 둔다. 본문 행은 전부 흰 바탕.
+
+   theme.css 에는 열 단위 배경(.cat · .task-n · .sol …)과
+   짝수 행 줄무늬가 흩어져 있어 본문이 얼룩져 보였다.
+   여기서 한 번에 끈다. 특정도 0,3,x 로 전부 덮는다.
+
+   라벨셀·강조행은 면을 잃는 대신
+     라벨셀 → 남색 볼드 글씨
+     강조행 → 좌측 적색 축(.ax)
+   으로 구분을 유지한다. */
+table.task tbody tr td, table.task tbody tr th,
+table.matrix tbody tr td, table.matrix tbody tr th,
+table.v2-tbl tbody tr td, table.v2-tbl tbody tr th{
+  background:transparent !important; }
+
+/* 라벨셀 — 면 대신 글자로 */
+table tbody tr td.v2-lbl, table tbody tr th.v2-lbl,
+table tbody tr th[scope="row"]{
+  color:var(--nv-700); border-color:var(--tb-line); }
+
+/* 라벨 보조셀 */
+table tbody tr td.v2-lbl2{ color:var(--nv-700); }
+
+/* 강조 행 — 좌측 축만 남긴다 (축은 배경 유지) */
+table tbody tr.v2-hi .ax,
+table.task tbody tr.v2-hi td.ax{
+  background:var(--rd-500) !important; border-color:var(--rd-500); }
+
+/* 헤더 행 — 배경은 여기에만 */
+table.task thead th, table.matrix thead th, table.v2-tbl thead th{
+  background:var(--mint) !important; color:var(--nv-700);
+  border-bottom:2px solid var(--nv-700); }
+table thead th.ax{ background:var(--mint) !important; }
+
+/* theme.css 의 .sol 은 남색 면 위 흰 글씨를 전제로 한다.
+   헤더 면을 민트로 통일했으므로 글자색도 남색으로 되돌린다.
+   (안 하면 흰 글씨가 민트 위에서 사라진다 — 실제로 발생했다) */
+table thead th, table thead th.sol,
+table.task thead th.sol, table.matrix thead th.sol{
+  color:var(--nv-700) !important; }
+
+/* ══════════════════════════════════════════════════════════════
+   14. 표 스타일 — 클래스 무관 전면 적용
+
+   본문 표 281개 중 139개가 클래스 없는 <table> 이었다.
+   앞의 규칙은 table.task / table.matrix 만 잡아서, 절반가량이
+   theme.css 의 기본값(짝수 행 줄무늬 포함)을 그대로 쓰고 있었다.
+   밴드형 페이지 안의 모든 표에 동일 규격을 건다.
+   ══════════════════════════════════════════════════════════════ */
+.page.t-band .content table{
+  border-collapse:collapse; width:100%; font-size:12.5px; }
+
+.page.t-band .content table th,
+.page.t-band .content table td{
+  border:1px solid var(--tb-line); padding:5px 14px;
+  vertical-align:middle; color:var(--tb-val); }
+
+/* 조견표 — 평가항목 25행이 한 면에 들어가야 한다.
+   밴드형 콘텐츠는 t-table(832) 보다 4px 짧은 828 이라, 표준 패딩(5px)
+   으로는 25행 면이 11px 넘쳤다. 이 면에서만 행 높이를 2px 줄인다.
+   행을 줄이거나 면을 분할하면 배점표가 두 면에 걸쳐 읽기 나빠진다. */
+.page[data-ch="조견표"] .content table th,
+.page[data-ch="조견표"] .content table td{ padding:4px 12px; }
+
+/* 헤더 행 — 배경은 여기에만. 정렬은 전부 가운데로 통일한다.
+   기존 본문은 표마다 좌·중앙이 섞여 있어 면마다 인상이 달랐다. */
+.page.t-band .content table thead th{
+  background:var(--mint) !important;
+  color:var(--nv-700) !important;
+  font-family:var(--font-title,"Paperlogy"); font-weight:700; font-size:13px;
+  border-bottom:2px solid var(--nv-700);
+  text-align:center !important; }
+
+/* 본문 행 — 배경 없음. theme.css 의 짝수 행 줄무늬(0,2,2)와
+   열 단위 배경(.cat · .task-n …)을 함께 끈다. */
+.page.t-band .content table tbody tr td,
+.page.t-band .content table tbody tr th{
+  background:transparent !important; }
+
+/* 예외 — 라벨셀·강조 축은 면을 유지한다 */
+.page.t-band .content table tbody tr td.v2-lbl,
+.page.t-band .content table tbody tr th.v2-lbl{
+  background:var(--nv-700) !important; color:#fff !important;
+  font-family:var(--font-title,"Paperlogy"); font-weight:700; font-size:13px;
+  padding:5px 10px; text-align:center; }
+.page.t-band .content table tbody tr .ax{
+  padding:0 !important; width:6px; }
+.page.t-band .content table tbody tr.v2-hi .ax{
+  background:var(--rd-500) !important; border-color:var(--rd-500); }
+.page.t-band .content table thead th.ax{
+  background:var(--mint) !important; padding:0 !important; }
+
+/* 여백 2단 — 여유 표 12px · 밀집 표 3.5px */
+.page.t-band .content table.v2-tbl th,
+.page.t-band .content table.v2-tbl td{ padding:12px 14px; }
+.page.t-band .content table.v2-tbl tbody tr td.v2-lbl{ padding:12px 10px; }
+.page.t-band .content table.v2-tight th,
+.page.t-band .content table.v2-tight td{ padding-top:3.5px; padding-bottom:3.5px; }
+
+/* 본문 셀 정렬 — 명칭 열(.l)만 좌측, 나머지는 가운데 */
+.page.t-band .content table tbody td{ text-align:center; }
+.page.t-band .content table tbody td.l,
+.page.t-band .content table tbody td.sol{ text-align:left; }
+
+/* ── 15. 단어 단위 줄바꿈 ───────────────────────────────────
+   한글은 기본값(break-all 성향)에서 단어 중간이 잘린다.
+   "피싱사이 / 트" 처럼 끊기면 읽는 속도가 떨어지고, 평가위원이
+   훑어보는 문서에서는 치명적이다. keep-all 로 어절을 지킨다.
+   URL·영문 식별자처럼 어절이 한 줄을 넘는 경우만
+   overflow-wrap 이 받아준다. */
+.page.t-band,
+.page.t-band .content,
+.page.t-band .title-card{
+  word-break:keep-all; overflow-wrap:break-word; }
+
+/* ══════════════════════════════════════════════════════════════
+   16. 본문 단락 타이틀 — .h-sub 를 밴드형 규격으로
+
+   본문의 단락 타이틀은 408개가 전부 .h-sub 이고 .v2-h 는 0개였다.
+   앞 규칙이 .v2-h 만 잡아서 본문에는 새 스타일이 하나도
+   적용되지 않았다. .t-band 안의 .h-sub 을 같은 규격으로 맞춘다.
+
+   영문 부제(우측)는 408개 모두 원문에 없다. 지어내지 않고
+   좌측 제목 + 하단 실선만으로 구성한다.
+   ══════════════════════════════════════════════════════════════ */
+.page.t-band .h-sub{
+  display:flex; align-items:baseline; gap:12px;
+  font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:16px; color:var(--nv-700); letter-spacing:-.01em;
+  border-bottom:2px solid var(--nv-700);
+  padding-bottom:7px; margin:0 0 3px; }
+
+/* 좌측 3px 막대는 밑줄과 역할이 겹친다 — 끈다 */
+.page.t-band .h-sub::before{ display:none; }
+
+/* 영문 부제가 있는 경우에만 우측으로 민다 */
+.page.t-band .h-sub .eng{
+  margin-left:auto; font-size:10px; letter-spacing:.25em;
+  color:var(--eng); text-transform:uppercase; font-weight:400; }
+
+/* 단락 타이틀 위 여백 — 실측 247곳이 모두 15px 이었다
+   (row-gap 10 + .sp 5). 30% 늘려 19.5px 로 맞춘다.
+   .h-sub 은 .row 안에 중첩돼 있어 .content > .h-sub 규칙이
+   닿지 않는다. 담고 있는 .row.sp 의 여백으로 조정한다. */
+.page.t-band .content > .row.sp{ margin-top:5px; }
+/* 소제목을 담은 행만 정확히 집는다. .sp 뿐 아니라 .sp-s 안에도
+   들어 있어(37곳) 클래스로는 구분되지 않는다. */
+.page.t-band .content > .row:has(.h-sub){ margin-top:9.5px; }
+
+/* 타이틀 밑줄 → 본문 여백 — 실측 404곳이 모두 21px 이었다
+   (h-sub 아래 6 + row-gap 10 + 다음 행 .sp-s 5).
+   40% 줄여 13px. h-sub 아래를 3px 로 좁히고, 소제목 바로 뒤
+   블록의 자체 여백은 없앤다. 뒤따르는 블록의 클래스가
+   .sp / .sp-s 로 제각각이라 인접 선택자로 잡는다. */
+.page.t-band .content > .row:has(.h-sub) + *{ margin-top:0; }
+
+/* ── 17. 직계 소제목 ────────────────────────────────────────
+   .h-sub 은 두 형태로 존재한다.
+     ① .content > .row > .h-sub   (252곳)
+     ② .content > .h-sub          (152곳)
+   앞의 .row 기반 규칙은 ②를 놓친다. 같은 여백을 직접 건다.
+   §16 의 `margin:0 0 3px` 이 위 여백을 0 으로 밀어버리므로
+   특정도 0,3,1 로 다시 지정한다. */
+.page.t-band .content > .h-sub{ margin-top:9.5px; }
+.page.t-band .content > .h-sub:first-child{ margin-top:0; }
+.page.t-band .content > .h-sub + *{ margin-top:0 !important; }
+
+/* ══════════════════════════════════════════════════════════════
+   18. 강조 행 (본 사업 직접 수행 실적)
+
+   §13 에서 본문 행 배경을 전부 껐을 때 강조 행 면까지 함께
+   사라졌다. 강조는 살려야 하므로 여기서 되살린다.
+     · 면   — 아주 옅은 적색. 흰 바탕과 구분되되 글자를 방해하지 않는다.
+     · 좌축 — 첫 셀의 왼쪽 테두리 4px.
+
+   축을 border 로 준 이유 — 앞서 쓰던 inset box-shadow 는
+   인쇄에서 얇게 날아갔고, 별도 셀(.ax)을 세우려면 모든 표에
+   열을 하나씩 추가해야 한다. border 는 마크업 변경 없이
+   PDF 에서도 그대로 남는다.
+   ══════════════════════════════════════════════════════════════ */
+.page.t-band .content table tbody tr.v2-hi td,
+.page.t-band .content table tbody tr.v2-hi th{
+  background:#FDF3F4 !important; }
+
+.page.t-band .content table tbody tr.v2-hi td:first-child{
+  border-left:4px solid var(--rd-500); }
+
+/* .ax 열을 이미 둔 표(시안 계열)는 축이 중복되므로 테두리를 뺀다 */
+.page.t-band .content table tbody tr.v2-hi td.ax{
+  border-left:0; background:var(--rd-500) !important; }
+.page.t-band .content table tbody tr.v2-hi td.ax + td{ border-left:0; }
+
+/* ══════════════════════════════════════════════════════════════
+   19. .dg-h 도 단락 타이틀이다
+
+   본문 소제목은 .h-sub(408) 외에 .dg-h(34) 가 더 있었다.
+   원형 마커(○)를 단 다른 서식이라 밴드형 규격에서 벗어나 있었다.
+   실측 결과 34개 전부 콘텐츠 폭 698px 을 차지하는 단락 타이틀이다.
+
+   .banner(26개)는 제외한다 — 소제목이 아니라 결론 문장 배너다.
+   ══════════════════════════════════════════════════════════════ */
+.page.t-band .dg-h{
+  display:flex; align-items:baseline; gap:12px;
+  font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:16px; color:var(--nv-700); letter-spacing:-.01em;
+  border-bottom:2px solid var(--nv-700);
+  padding-bottom:7px; margin:0 0 3px; }
+
+/* 원형 마커는 밑줄과 역할이 겹친다 */
+.page.t-band .dg-h::before{ display:none; }
+
+/* 여백 체계도 .h-sub 과 동일하게 — 위 20px · 아래 13px */
+.page.t-band .content > .row:has(.dg-h){ margin-top:9.5px; }
+.page.t-band .content > .row:has(.dg-h) + *{ margin-top:0 !important; }
+.page.t-band .content > .dg-h{ margin-top:9.5px; }
+.page.t-band .content > .dg-h:first-child{ margin-top:0; }
+.page.t-band .content > .dg-h + *{ margin-top:0 !important; }
+
+/* ── 20. 시점 배지 ──────────────────────────────────────────
+   "착수 직후" "분석 단계" 처럼 표의 마지막 열에 있던 시점 값을
+   카드·레일 안으로 옮길 때 쓴다. 표를 도형으로 바꿔도
+   언제까지인지가 사라지지 않게 하는 장치다. */
+.v2-when{
+  display:inline-block; background:var(--nv-700); color:#fff;
+  border-radius:100px; padding:3px 11px; white-space:nowrap;
+  font-size:10.5px; font-weight:700; letter-spacing:-.01em; }
+.v2-when.on{ background:var(--rd-500); }
+
+/* 카드 하단에 배지를 붙일 때 — 카드 높이를 맞추고 배지를 바닥에 */
+.v2-cards .c.has-when{ display:flex; flex-direction:column; }
+.v2-cards .c.has-when .d{ flex:1; }
+.v2-cards .c.has-when .w{ margin-top:10px; }
+
+/* 레일 우측 시점 열 */
+.v2-rail .rw.has-when{ align-items:center; }
+.v2-rail .rr{ flex:0 0 74px; text-align:right; }
+
+/* ══════════════════════════════════════════════════════════════
+   21. 결론 배너 — .banner 를 .v2-bar 규격으로
+
+   .banner 26개는 각 절의 결론 한 문장이다. 기존 서식은
+   위아래 hairline 뿐이라, 정작 가장 강조돼야 할 문장이
+   본문 사이에 묻혔다. 적색 면으로 세운다.
+
+   .v2-bar 와 같은 규격이되, .banner 는 내부 구조 없이
+   문장 하나만 들어 있어 flex 분할을 쓰지 않는다.
+   ══════════════════════════════════════════════════════════════ */
+.page.t-band .banner{
+  background:var(--rd-500); color:#fff;
+  border:0; border-radius:12px;
+  padding:11.2px 24px; text-align:center;
+  font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:15px; line-height:1.45; letter-spacing:-.01em; }
+
+/* 배너 안의 강조는 면 위에서 색으로 구분되지 않는다 — 밑줄로 */
+.page.t-band .banner b{
+  color:#fff; box-shadow:inset 0 -7px 0 rgba(255,255,255,.28); }
+
+/* ── 22. 압축 레일 ──────────────────────────────────────────
+   표를 레일로 바꾸면 행마다 여백이 늘어(5px → 14px) 면이 밀린다.
+   원본이 이미 꽉 찬 면에서는 압축형을 쓴다. */
+.v2-rail.compact{ gap:6px; }
+.v2-rail.compact .rw{ padding:8px 16px; }
+.v2-rail.compact .rb p, .v2-rail.compact .rb li{ line-height:1.55; }
+.v2-rail.compact.tight{ gap:4px; }
+.v2-rail.compact.tight .rw{ padding:7px 16px; }
+
+/* ══════════════════════════════════════════════════════════════
+   23. 세로 배치 컴포넌트
+
+   지금까지의 도형(.v2-cards · .v2-chev · .v2-rail)은 전부
+   가로로 흐른다. 한 면에 가로형만 쌓이면 리듬이 단조로워지고,
+   순서가 있는 내용도 "나열"로 읽힌다.
+   세로로 진행하는 형태를 섞는다.
+   ══════════════════════════════════════════════════════════════ */
+
+/* 23-1. 세로 타임라인 — 단계·절차용.
+   좌측 세로선 위에 번호 노드를 얹어 진행 방향을 위→아래로 고정한다.
+   가로 체브론과 달리 각 단계의 설명 길이가 달라도 무너지지 않는다. */
+.v2-vtl{ grid-column:1/-1; position:relative; padding-left:34px; }
+.v2-vtl::before{
+  content:""; position:absolute; left:11px; top:6px; bottom:6px;
+  width:2px; background:var(--bl-100); }
+.v2-vtl .st{ position:relative; padding:0 0 14px 0; }
+.v2-vtl .st:last-child{ padding-bottom:0; }
+.v2-vtl .st::before{
+  content:""; position:absolute; left:-34px; top:2px;
+  width:24px; height:24px; border-radius:50%;
+  background:#fff; border:2px solid var(--nv-700); box-sizing:border-box; }
+.v2-vtl .st .no{
+  position:absolute; left:-34px; top:2px; width:24px; height:24px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:700; color:var(--nv-700); }
+.v2-vtl .st.on::before{ background:var(--nv-700); border-color:var(--nv-700); }
+.v2-vtl .st.on .no{ color:#fff; }
+.v2-vtl .st .t{
+  font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:13.5px; color:var(--nv-700); line-height:1.35; }
+.v2-vtl .st .d{
+  font-size:12.5px; color:var(--gy-600); line-height:1.6; margin-top:3px; }
+.v2-vtl .st .w{ margin-top:5px; }
+
+/* 23-2. 세로 계층 스택 — 층으로 쌓이는 구조(아키텍처·권한 등급 등).
+   위가 상위 계층. 아래로 갈수록 면을 옅게 해 깊이를 만든다. */
+.v2-vstack{ grid-column:1/-1; display:flex; flex-direction:column; gap:4px; }
+.v2-vstack .ly{
+  display:flex; align-items:center; gap:14px;
+  padding:11px 18px; border-radius:8px; background:var(--mint); }
+.v2-vstack .ly:nth-child(1){ background:var(--nv-700); color:#fff; }
+.v2-vstack .ly:nth-child(1) .lt{ color:#fff; }
+.v2-vstack .ly:nth-child(1) .ld{ color:var(--aq-200); }
+.v2-vstack .ly .lt{
+  flex:0 0 120px; font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:13px; color:var(--nv-700); }
+.v2-vstack .ly .ld{ flex:1; font-size:12.5px; color:var(--gy-600); line-height:1.6; }
+
+/* 23-3. 세로 2단 — 좌측 세로 라벨 기둥 + 우측 내용.
+   레퍼런스 제안서의 "라벨 레일"을 세로로 세운 형태다. */
+.v2-vcol{ grid-column:1/-1; display:flex; gap:0;
+  border:1px solid var(--tb-line); border-radius:10px; overflow:hidden; }
+.v2-vcol .side{
+  flex:0 0 116px; background:var(--nv-700); color:#fff;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:16px 10px; text-align:center; }
+.v2-vcol .side .t{
+  font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:14px; line-height:1.35; }
+.v2-vcol .side .e{
+  font-size:9.5px; letter-spacing:.16em; color:var(--aq-300); margin-top:5px; }
+.v2-vcol .body{ flex:1; padding:12px 16px; }
+.v2-vcol .body .it{ display:flex; gap:10px; padding:5px 0; }
+.v2-vcol .body .it + .it{ border-top:1px solid var(--line-2); }
+.v2-vcol .body .k{
+  flex:0 0 96px; font-weight:700; font-size:12.5px; color:var(--nv-700); }
+.v2-vcol .body .v{ flex:1; font-size:12.5px; color:var(--gy-600); line-height:1.6; }
+/* 압축 타임라인 — 원본이 꽉 찬 면용 */
+.v2-vtl.compact .st{ padding-bottom:9px; }
+.v2-vtl.compact .st .d{ line-height:1.5; margin-top:2px; }
+
+/* 23-4. 세로 2단 묶음 — .v2-vcol 여러 개를 세로로 쌓을 때 */
+.v2-vcols{ grid-column:1/-1; display:flex; flex-direction:column; gap:8px; }
+.v2-vcols .v2-vcol{ grid-column:auto; }
+/* 최후 수단처럼 결말에 해당하는 항목은 적색 계열로 */
+.v2-vcol .body .it.fin .k{ color:var(--rd-600); }
+.v2-vcol .body .it.fin .v{ color:var(--rd-600); font-weight:700; }
+.v2-vcol .side.lv-max{ background:var(--rd-500); }
+.v2-vcol .side.lv-max .e{ color:var(--p-alert-t); }
+
+/* ══════════════════════════════════════════════════════════════
+   24. 그룹·주석 계열 컴포넌트
+
+   지금까지의 도형은 "항목을 나열"하는 형태뿐이었다.
+   묶음을 표시하거나, 도형 옆에 근거를 덧붙이거나, 여러 항목이
+   하나의 결론으로 수렴하는 것을 보여주는 수단이 없었다.
+   ══════════════════════════════════════════════════════════════ */
+
+/* 24-1. 점선 그룹 박스 — 여러 카드가 하나의 묶음임을 표시한다.
+   상단 중앙 라벨이 묶음의 이름이다. 실선을 쓰면 카드 테두리와
+   경쟁하므로 점선으로 한 단계 낮춘다. */
+.v2-group{ grid-column:1/-1; position:relative;
+  border:1px dashed var(--bl-100); border-radius:12px;
+  padding:20px 16px 14px; }
+.v2-group > .gl{
+  position:absolute; top:-9px; left:50%; transform:translateX(-50%);
+  background:#fff; padding:0 12px; white-space:nowrap;
+  font-size:11px; font-weight:700; color:var(--nv-300); letter-spacing:.02em; }
+.v2-group > .gl::before{ content:"{ "; } .v2-group > .gl::after{ content:" }"; }
+.v2-group .in{ display:grid; gap:12px;
+  grid-template-columns:repeat(var(--n,3),1fr); }
+
+/* 24-2. 제목바 카드 — 제목을 면으로 분리해 항목 성격을 먼저 읽히게 한다.
+   .v2-cards 가 "번호 + 제목 + 설명"이라면 이쪽은 "제목바 + 불릿"이다. */
+.v2-hcards{ grid-column:1/-1; display:grid; gap:12px;
+  grid-template-columns:repeat(var(--n,3),1fr); }
+.v2-hcards .c{ border:1px solid var(--bl-100); border-radius:10px; overflow:hidden;
+  display:flex; flex-direction:column; }
+.v2-hcards .c > .h{
+  background:var(--mint); color:var(--nv-700); text-align:center;
+  font-family:var(--font-title,"Paperlogy"); font-weight:700; font-size:13px;
+  padding:8px 10px; border-bottom:1px solid var(--bl-100); }
+.v2-hcards .c > .b{ padding:10px 13px; flex:1; }
+.v2-hcards .c > .b ul{ margin:0; padding-left:14px; }
+.v2-hcards .c > .b li{ font-size:12px; line-height:1.65; color:var(--gy-600);
+  margin-bottom:3px; }
+.v2-hcards .c > .b li b{ color:var(--nv-700); }
+.v2-hcards .c.on > .h{ background:var(--nv-700); color:#fff; border-color:var(--nv-700); }
+
+/* 24-3. 말풍선 주석 — 도형 옆에 근거를 덧붙인다.
+   본문에 넣으면 흐름이 끊기고, 캡션으로 내리면 어느 도형에 대한
+   설명인지 사라진다. 점선으로 대상과 묶는다. */
+.v2-note{ grid-column:1/-1; display:flex; align-items:center; gap:0; }
+.v2-note .obj{ flex:1 1 58%; }
+.v2-note .lead{ flex:0 0 34px; height:1px; align-self:center;
+  background:repeating-linear-gradient(to right,
+    var(--bl-100) 0 6px, transparent 6px 11px); }
+.v2-note .txt{ flex:1 1 42%; font-size:11.5px; line-height:1.7; color:var(--gy-600); }
+.v2-note .txt b{ color:var(--nv-700); }
+
+/* 24-4. 수렴 결론 — 여러 항목이 하나로 모인다는 것을 형태로 보인다.
+   위 도형과 점선으로 이어 붙이고, 결론은 남색 pill 로 세운다. */
+.v2-conv{ grid-column:1/-1; display:flex; flex-direction:column; align-items:center; }
+.v2-conv .drop{ width:1px; height:14px;
+  background:repeating-linear-gradient(to bottom,
+    var(--bl-100) 0 4px, transparent 4px 8px); }
+.v2-conv .pill{
+  background:var(--nv-700); color:#fff; border-radius:100px;
+  padding:9px 26px; text-align:center;
+  font-family:var(--font-title,"Paperlogy"); font-weight:700; font-size:14px; }
+.v2-conv.rd .pill{ background:var(--rd-500); }
+.v2-conv .sub{ font-size:11.5px; color:var(--gy-600); margin-top:7px; text-align:center; }
+
+/* 그룹 박스 안의 도형은 부모 그리드가 아니라 .in 의 열을 따른다.
+   .v2-* 들이 전부 grid-column:1/-1 을 갖고 있어, 넣기만 하면
+   세로로 쌓여 버린다(실제로 3열 그룹이 3행으로 렌더됐다). */
+.v2-group .in > *{ grid-column:auto !important; }
+
+/* ══════════════════════════════════════════════════════════════
+   자문 반영 (2026-11-04) - 강조와 영문 부제
+   근거: K-MEDI 자문 #1, #5 「빨간 줄, 색 강조 = 누가 봐도 AI」
+         reference/문체규칙.md §3, §4
+   ① 강조는 굵기 600 만 쓴다. 색, 밑줄, 형광을 쓰지 않는다.
+      (20px 이하에 700 이상을 주면 한글 획이 뭉친다 - 2026-09-19 결정)
+   ② 영문 부제(.eng, .dv-eng)는 쓰지 않는다.
+   ③ 위쪽 규칙을 지우지 않고 여기서 덮는다. 되돌릴 때는 이 블록만 지운다.
+      크럼(.path b), 번호 배지, 짙은 면 위 흰 글자처럼 「표시」인 색은 건드리지 않는다.
+   ══════════════════════════════════════════════════════════════ */
+.content b, .content strong{ font-weight:600; }
+
+.tc-summary b,
+.page.t-band .tc-summary b,
+.v2-rail .rb b,
+.v2-ckpt .ck-b li b,
+.v2-hcards .c > .b li b,
+.v2-note .txt b,
+.page.t-band .banner b{
+  color:inherit; font-weight:600; box-shadow:none; }
+
+/* 히어로 문장은 전체가 700 이라 600 으로 내리면 강조가 오히려 가늘어진다 */
+.v2-hero .tx b{ color:inherit; font-weight:800; }
+.v2-hero .tx em{ box-shadow:none; }
+
+/* 영문 부제는 쓰지 않는다 (2026-11-05 사용자 결정 - 켜는 옵션도 없앴다) */
+.eng, .dv-eng{ display:none !important; }
+
+
+/* ══════════════════════════════════════════════════════════════
+   템플릿 개편 1차 (2026-11-05 사용자 결정)
+   ① 제목(h1) 30% 축소 - 밴드형 30px → 21px
+   ② 거버닝 멘트(.tc-summary)는 본문 면마다 필수, 3줄 이하 (문체규칙 §4)
+   ③ 본문 타이틀(.h-sub, .dg-h) = 옅은 남색 둥근 바 + 남색 글자 + 원형 아이콘. 「가. 나.」 번호 없음
+   ④ 2단계 소제목 .h-sub2 = ■ 표시 + 본문색 글자 (파란 글자 아님)
+   ⑤ 표·그림 아래 캡션은 쓰지 않는다 (검사기 경고)
+   ══════════════════════════════════════════════════════════════ */
+.page.t-band .tc-title{ font-size:21px; line-height:1.3; }
+
+.page.t-band .h-sub,
+.page.t-band .dg-h,
+.h-sub{
+  display:flex; align-items:center; gap:9px;
+  /* 옅은 남색 바 + 남색 글자 - 남색 콘텐츠 블록과 겹쳐 보이지 않게 (2026-11-05) */
+  background:var(--hbar-bg, var(--p-hbar)); color:var(--nv-700);
+  font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:15px; line-height:1.3; letter-spacing:-.01em;
+  border:0; border-radius:16px;
+  padding:6px 18px 6px 6px; margin:0 0 6px; }
+.page.t-band .h-sub::before,
+.page.t-band .dg-h::before,
+.h-sub::before{
+  display:block; content:""; flex:none;
+  width:20px; height:20px; border-radius:50%;
+  /* 아이콘은 파일 하나가 정한다 - 00_common/assets/icon/title-bar.svg 만 바꾸면 전체가 바뀐다
+     (아이콘 묶음: 스킬 template/icons/title-bar/, 선택: init_project.py --title-icon) */
+  background:var(--nv-700) url("../assets/icon/title-bar.svg") center / 14px 14px no-repeat; }
+
+.h-sub2{
+  grid-column:1/-1;                       /* 본문 12칸 격자 전체 폭 */
+  display:flex; align-items:center; gap:7px;
+  font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:14px; line-height:1.35; color:var(--ink);
+  margin:4px 0 6px 2px; }
+.h-sub2::before{
+  content:""; flex:none; width:8px; height:8px; background:var(--nv-700); }
+
+/* ══════════════════════════════════════════════════════════════
+   25. 그림 층 시험판 템플릿 L7~L12 (2026-11-08)
+   근거: 참고제안서 300면 판별 (장애관리, 사업관리, 보안 / 수주 우선)
+         판별 결과는 PROPOSED FACTORY 00_common/자료실/layouts.jsonl
+   ① 구조만 따왔다. 다른 회사의 디자인, 로고, 문장은 쓰지 않는다
+   ② 색은 팔레트 안에서만 쓴다. 강조는 굵기 600 (자문 반영 규칙 유지)
+   ③ 기존 컴포넌트는 고치지 않는다. 새 이름만 더한다
+      L7  .v2-lrow    라벨-설명 행
+      L8  (새 CSS 없음) .v2-bar + .v2-hcards + .v2-vcol 조합
+      L9  .v2-lane    스윔레인 절차도
+      L10 .lvb        등급 배지 (표 + .v2-chev 조합)
+      L11 .v2-org     체계도 (상위 1 + 하위 n)
+      L12 .v2-cycle   순환 개념도
+   ══════════════════════════════════════════════════════════════ */
+
+/* 25-1. L7 라벨-설명 행 — 번호 + 라벨 + 설명.
+   .v2-rail 은 선 없이 글자만 나열한다. 이쪽은 행마다 테두리를 둘러
+   항목 경계를 먼저 읽히게 한다 (참고 면 최다 빈도 유형). */
+.v2-lrow{ grid-column:1/-1; display:flex; flex-direction:column; gap:6px; }
+.v2-lrow .rw{ display:grid; grid-template-columns:30px var(--lw,136px) 1fr;
+  border:1px solid var(--bl-100); border-radius:8px; overflow:hidden; }
+.v2-lrow .no{ background:var(--nv-700); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-title,"Paperlogy"); font-weight:700; font-size:12px; }
+.v2-lrow .lb{ background:var(--mint); border-right:1px solid var(--bl-100);
+  display:flex; align-items:center; padding:8px 12px;
+  font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:13px; line-height:1.35; color:var(--nv-700); }
+.v2-lrow .ds{ padding:8px 14px; font-size:12.5px; line-height:1.6; color:var(--gy-600); }
+.v2-lrow .ds ul{ margin:0; padding-left:15px; }
+.v2-lrow .ds li{ margin:0; }
+/* 3열 변형 — 대상 / 위협 / 대책 처럼 설명이 두 갈래일 때 */
+.v2-lrow.c3 .rw{ grid-template-columns:30px var(--lw,116px) 1fr 1fr; }
+.v2-lrow.c3 .ds + .ds{ border-left:1px dashed var(--bl-100); }
+/* 머리 행 — 테두리, 면 없음 */
+.v2-lrow .rw.hd{ border:0; border-radius:0; }
+.v2-lrow .rw.hd > div{ background:none; border:0; padding:0 12px 1px;
+  font-family:inherit; font-size:11px; font-weight:700; color:var(--nv-300); }
+
+/* 25-2. L9 스윔레인 절차도 — 행 = 담당(레인), 열 = 단계.
+   레인마다 열 수(--n)만큼 .cell 을 둔다 (빈 칸도 .cell).
+   화살표는 칸에 붙인다: .r 오른쪽 · .d 아래 · .u 위
+   (.r 은 ::after, .d .u 는 ::before 를 쓴다. 한 칸에 .d 와 .u 를 같이 쓰지 않는다) */
+.v2-lane{ grid-column:1/-1; display:grid;
+  grid-template-columns:var(--lnw,78px) repeat(var(--n,5),1fr);
+  border:1px solid var(--bl-100); border-radius:10px; overflow:hidden; }
+.v2-lane .ln{ grid-column:1; background:var(--nv-700); color:#fff;
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  padding:6px; font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:12.5px; line-height:1.35; }
+.v2-lane .ln + .cell, .v2-lane .cell{ position:relative;
+  display:flex; align-items:center; justify-content:center;
+  min-height:var(--lnh,70px); padding:10px 9px; }
+.v2-lane .ln:not(:first-child),
+.v2-lane .ln:not(:first-child) ~ .cell{ border-top:1px solid var(--line-2); }
+.v2-lane .ln:not(:first-child){ border-top-color:rgba(255,255,255,.22); }
+.v2-lane .cell.z{ background:var(--p-surf-0); }
+.v2-lane .nd{ position:relative; z-index:1; width:100%;
+  background:#fff; border:1.5px solid var(--nv-700); border-radius:6px;
+  padding:6px 7px; text-align:center;
+  font-size:11.5px; font-weight:600; line-height:1.4; color:var(--nv-700); }
+.v2-lane .nd small{ display:block; font-size:10.5px; font-weight:400; color:var(--gy-600); }
+.v2-lane .nd.on{ background:var(--nv-700); color:#fff; }
+.v2-lane .nd.on small{ color:var(--aq-200); }
+/* 판단 마디 — 마름모 대신 이중선 알약 (글자가 잘리지 않게) */
+.v2-lane .nd.dec{ border:3px double var(--nv-700); border-radius:100px; }
+.v2-lane .cell.r::after{ content:""; position:absolute; z-index:2;
+  right:-4px; top:50%; margin-top:-5px;
+  border:5px solid transparent; border-right:0; border-left:7px solid var(--nv-300); }
+.v2-lane .cell.d::before{ content:""; position:absolute; z-index:2;
+  bottom:-4px; left:50%; margin-left:-5px;
+  border:5px solid transparent; border-bottom:0; border-top:7px solid var(--nv-300); }
+.v2-lane .cell.u::before{ content:""; position:absolute; z-index:2;
+  top:-4px; left:50%; margin-left:-5px;
+  border:5px solid transparent; border-top:0; border-bottom:7px solid var(--nv-300); }
+/* 오른쪽 설명 열을 붙일 때 */
+.v2-lanewrap{ grid-column:1/-1; display:grid;
+  grid-template-columns:1fr var(--ldw,176px); gap:12px; align-items:stretch; }
+.v2-lanewrap .v2-lane{ grid-column:auto; }
+.v2-lanewrap .desc{ border:1px solid var(--bl-100); border-radius:10px; padding:10px 12px; }
+.v2-lanewrap .desc .t{ font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:12.5px; color:var(--nv-700); margin-bottom:6px; }
+.v2-lanewrap .desc ul{ margin:0; padding-left:14px; }
+.v2-lanewrap .desc li{ font-size:11.5px; line-height:1.6; color:var(--gy-600); margin-bottom:3px; }
+
+/* 25-3. L10 등급 배지 — 등급 정의표 첫 열에 쓴다.
+   등급은 명도로만 나눈다 (팔레트 외 유채색 금지) */
+.lvb{ display:inline-block; min-width:46px; padding:3px 9px; border-radius:100px;
+  font-size:11.5px; font-weight:700; line-height:1.4; text-align:center; }
+.lvb.l1{ background:var(--nv-700); color:#fff; }
+.lvb.l2{ background:var(--nv-500); color:#fff; }
+.lvb.l3{ background:var(--nv-300); color:#fff; }
+.lvb.l4{ background:var(--mint); color:var(--nv-700); box-shadow:inset 0 0 0 1px var(--bl-100); }
+
+/* 25-4. L11 체계도 — 상위 1개 + 하위 n개. 연결선은 CSS 로 그린다.
+   .esc 를 붙이면 하위 칸 사이에 이관 화살표(→)가 생긴다 */
+.v2-org{ grid-column:1/-1; display:flex; flex-direction:column; align-items:center; }
+.v2-org .top{ background:var(--nv-700); color:#fff; border-radius:8px;
+  padding:9px 30px; text-align:center;
+  font-family:var(--font-title,"Paperlogy"); font-weight:700; font-size:14px; }
+.v2-org .top small{ display:block; margin-top:2px;
+  font-family:var(--font-body,"Pretendard"); font-weight:500; font-size:11px; color:var(--aq-200); }
+.v2-org .stem{ width:2px; height:14px; background:var(--nv-300); }
+.v2-org .kids{ position:relative; width:100%; padding-top:14px;
+  display:grid; grid-template-columns:repeat(var(--n,3),1fr); gap:var(--og,16px); }
+.v2-org .kids::before{ content:""; position:absolute; top:0; height:2px; background:var(--nv-300);
+  left:calc((100% - var(--og,16px) * (var(--n,3) - 1)) / var(--n,3) / 2);
+  right:calc((100% - var(--og,16px) * (var(--n,3) - 1)) / var(--n,3) / 2); }
+.v2-org .kid{ position:relative; border:1px solid var(--bl-100); border-radius:10px;
+  display:flex; flex-direction:column; }
+.v2-org .kid::before{ content:""; position:absolute; top:-15px; left:50%;
+  width:2px; height:14px; margin-left:-1px; background:var(--nv-300); }
+.v2-org .kid > .h{ background:var(--mint); border-bottom:1px solid var(--bl-100);
+  border-radius:10px 10px 0 0; padding:7px 10px; text-align:center;
+  font-family:var(--font-title,"Paperlogy"); font-weight:700; font-size:13px; color:var(--nv-700); }
+.v2-org .kid > .h .tg{ display:inline-block; margin-right:6px; padding:1px 7px; border-radius:100px;
+  background:var(--nv-700); color:#fff; font-size:10.5px; vertical-align:1px; }
+.v2-org .kid > .b{ flex:1; padding:8px 12px; }
+.v2-org .kid > .b ul{ margin:0; padding-left:14px; }
+.v2-org .kid > .b li{ font-size:12px; line-height:1.6; color:var(--gy-600); margin-bottom:2px; }
+.v2-org.esc .kid:not(:last-child)::after{ content:""; position:absolute; z-index:2;
+  right:calc(var(--og,16px) / -2 - 4px); top:50%; margin-top:-5px;
+  border:5px solid transparent; border-right:0; border-left:8px solid var(--nv-300); }
+
+/* 25-5. L12 순환 개념도 — 가운데 원 + 둘레 n개 (타원 배치).
+   각 항목에 style="--i:0" ~ "--i:n-1" 을 준다. 0 이 12시 방향 */
+.v2-cycle{ grid-column:1/-1; position:relative; height:var(--h,330px); }
+.v2-cycle .ring{ position:absolute; left:50%; top:50%;
+  width:calc(var(--rx,232px) * 2); height:calc(var(--ry,120px) * 2);
+  transform:translate(-50%,-50%);
+  border:2px dashed var(--bl-100); border-radius:50%; }
+.v2-cycle .core{ position:absolute; left:50%; top:50%; z-index:1;
+  width:var(--cd,124px); height:var(--cd,124px); transform:translate(-50%,-50%);
+  border-radius:50%; background:var(--nv-700); color:#fff;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  font-family:var(--font-title,"Paperlogy"); font-weight:700; font-size:15px; line-height:1.35; }
+.v2-cycle .core small{ font-family:var(--font-body,"Pretendard"); font-weight:500;
+  font-size:10.5px; color:var(--aq-200); margin-top:3px; }
+.v2-cycle .it{ --a:calc(360deg / var(--n,4) * var(--i,0));
+  position:absolute; left:50%; top:50%; z-index:2; width:var(--iw,156px);
+  transform:translate(-50%,-50%)
+    translate(calc(sin(var(--a)) * var(--rx,232px)), calc(cos(var(--a)) * var(--ry,120px) * -1));
+  background:#fff; border:1px solid var(--bl-100); border-radius:10px;
+  padding:8px 10px; text-align:center; }
+.v2-cycle .it .n{ display:inline-block; padding:1px 8px; border-radius:100px;
+  background:var(--nv-700); color:#fff; font-size:10.5px; font-weight:700; }
+.v2-cycle .it .t{ font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:13px; color:var(--nv-700); margin-top:4px; }
+.v2-cycle .it .d{ font-size:11.5px; line-height:1.55; color:var(--gy-600); margin-top:3px; }
+/* ══════════════════════════════════════════════════════════════
+   26. 팔레트 v3 - 콘텐츠 영역 (2026-11-08 사용자 결정 D-069)
+   ① 상단 밴드, 표지, 간지는 그대로 둔다. .content 안에서만 색을 바꾼다
+   ② 변수는 :root 에서 한 번 계산되므로 별칭(--ink-80 등)도 함께 다시 정한다
+   ③ 되돌릴 때는 이 블록만 지운다
+     본문 글자 #3E4950 · 표 헤더 #2664A6(흰 글자) · 행 머리 칸 #EFEDE6 · 카드 면 #F5F4F0
+     구분선 #E2E0D8 · 결론 바 #2664A6 · 소제목 바 #E8EEF6 · 작은 번호(STEP 등) 빨강 유지
+   ══════════════════════════════════════════════════════════════ */
+.page.t-band .content{
+  --pv-blue:#2664A6; --pv-paper:#F5F4F0; --pv-text:#3E4950; --pv-line:#E2E0D8; --pv-tint:#E8EEF6; --pv-head:#EFEDE6;
+  --gy-600:var(--pv-text); --ink-80:var(--pv-text); --ink-60:var(--pv-text); --tb-val:var(--pv-text);
+  --mint:var(--pv-paper); --bg-50:var(--pv-paper); --bl-050:var(--pv-paper);
+  --gy-300:var(--pv-line); --bl-100:var(--pv-line); --line:var(--pv-line); --line-2:#EDEBE5;
+  --tb-line:#DAD8D0;
+  --hbar-bg:var(--pv-tint);
+  color:var(--pv-text); }
+
+/* 표 헤더 - 파랑 면 + 흰 글자. 남색 밑줄은 면과 겹쳐 뺀다 */
+.page.t-band .content table thead th,
+.page.t-band .content table thead th.sol{
+  background:var(--pv-blue) !important; color:#fff !important;
+  border-color:var(--pv-blue); border-bottom:0; }
+.page.t-band .content table thead th.ax{ background:var(--pv-blue) !important; }
+
+/* 라벨 칸(행 머리) - 카드 면보다 한 단계 진한 종이색 + 남색 글자. 본문 행은 흰 바탕 유지 */
+.page.t-band .content table tbody tr th[scope="row"],
+.page.t-band .content table tbody tr td.v2-lbl2{
+  background:var(--pv-head) !important; color:var(--nv-700) !important; }
+
+/* 소제목 바 - 아이콘 원을 파랑으로 */
+.page.t-band .content .h-sub::before{ background-color:var(--pv-blue); }
+
+/* 결론 바 - 빨강 대신 파랑 (자문: 빨간 띠 = AI 느낌) */
+.page.t-band .banner,
+.page.t-band .content .v2-bar{ background:var(--pv-blue); }
+
+/* ══════════════════════════════════════════════════════════════
+   27. 팔레트 토큰 (2026-11-16, D-121) - 기본 B안. 사업별로 :root 의 --p-* 값만 바꾼다
+   ══════════════════════════════════════════════════════════════ */
+/* 팔레트 토큰 (2026-11-16, 사용자 결정: 토큰 구조 + 기본 B)
+   ① 색은 역할 토큰(--p-*)으로만 쓴다. 사업별로 이 블록 값만 바꾼다 (발주처 CI 연동 시 주색, 보조색만)
+   ② 빨강(--p-alert)은 위험, 장애, 미충족에만 쓴다. 강조는 --p-acc 한 면 1~2곳
+   ③ 아래 「기존 변수 연결」이 theme.css, theme-v2.css(v2, v3 §26)의 옛 변수를 토큰으로 묶는다
+   theme-v2.css 다음, std.css 앞에 읽는다 */
+:root{
+  /* B안: 블루 + 오렌지 (기본값) */
+  --p-pri-900:#15376E;  /* 상단 밴드, 진한 제목 */
+  --p-pri:#1F4E99;      /* 주색: 제목, 표 헤더, 단계 머리 */
+  --p-sec:#4C7FC4;      /* 보조색: 선, 보조 도형, 번호 */
+  --p-tint:#E8EFF9;     /* 주색 옅은 면: 소제목 바, 행 머리 */
+  --p-acc:#F28C28;      /* 강조색: 핵심 수치, 차별점 */
+  --p-acc-700:#C96A10;  /* 강조 글자 (흰 바탕 대비용) */
+  --p-acc-050:#FEF1E4;  /* 강조 옅은 면 */
+  --p-surf:#F5F7FA;     /* 카드, 단계 면 */
+  --p-line:#DCE3EC;     /* 구분선, 테두리 */
+  --p-text:#34404C;     /* 본문 글자 */
+  --p-band-t:#C8D8F0;   /* 밴드 위 보조 글자 */
+  --p-alert:#D64545;    /* 위험, 장애, 미충족 전용 */
+  /* 보조 토큰 (2026-11-28): 공통 부품에 남아 있던 고정색. 값은 기존 색 그대로 (모양 변화 없음). 테마가 바꿀 수 있다 */
+  --p-var-bg:#EFE9FB; --p-var-fg:#5B3FA0; --p-var-line:#8C6BD1;   /* 변수 표시 (시안 전용) */
+  --p-on-dark-acc:#FFD29E;   /* 진한 바탕 위 강조 글자 */
+  --p-alert-t:#FFE0E2;       /* 빨강 바탕 위 글자 */
+  --p-ok:#1E8E5A;            /* 정상, 충족 */
+  --p-acc-line:#F6CFA6;      /* 강조 옅은 면의 테두리 */
+  --p-hbar:#E3EAF3;          /* 제목바 카드 기본 면 */
+  --p-surf-0:#FAFCFC; --p-surf-1:#F7FBFC;   /* 아주 옅은 면 */
+  --p-frame-line:#DCE3EC;    /* 화면 틀 선 */
+  --p-gray-50:#F2F4F7; --p-gray-75:#EEF2F7; --p-gray-100:#E5E8EC; --p-gray-150:#DDE2E8; --p-gray-200:#C9D3E0;
+  --p-gray-500:#7A8796; --p-gray-600:#6B7684; --p-gray-700:#4B5563;   /* 중립 (As-Is, 화면 틀) */
+}
+
+/* 기존 변수 연결 */
+:root, .page.t-band, .page.t-band .content{
+  --nv-900:var(--p-pri-900); --nv-700:var(--p-pri); --nv-500:var(--p-pri); --nv-300:var(--p-sec); --nv-200:var(--p-sec);
+  --aq-300:var(--p-band-t); --aq-200:var(--p-band-t);
+  --rd-600:var(--p-acc-700); --rd-500:var(--p-acc);
+  --eng:var(--p-sec);
+  --hi-bd:var(--p-acc); --hi-bg:var(--p-acc-050);
+}
+.page.t-band .content{
+  --pv-blue:var(--p-pri); --pv-paper:var(--p-surf); --pv-text:var(--p-text); --pv-line:var(--p-line);
+  --pv-tint:var(--p-tint); --pv-head:var(--p-tint);
+  --gy-600:var(--p-text); --gy-300:var(--p-line); --mint:var(--p-surf);
+  --tb-line:var(--p-line); --tb-val:var(--p-text); --line-2:var(--p-line);
+}
+/* 상단 밴드 면 */
+.page.t-band::before{ background:var(--p-pri-900) !important; }
+
+/* 인라인 SVG 의 고정색 → 토큰 (CSS 가 표현 속성보다 우선) */
+svg [fill="#1D3557"]{ fill:var(--p-pri); }   svg [stroke="#1D3557"]{ stroke:var(--p-pri); }
+svg [fill="#457B9D"]{ fill:var(--p-sec); }   svg [stroke="#457B9D"]{ stroke:var(--p-sec); }
+svg [fill="#F1FAEE"]{ fill:var(--p-surf); }  svg [stroke="#A8DADC"]{ stroke:var(--p-line); }
+svg [stroke="#DCE8EA"]{ stroke:var(--p-line); }
+svg [fill="#E63946"]{ fill:var(--p-acc); }   svg [stroke="#E63946"]{ stroke:var(--p-acc); }
+svg [fill="#C1121F"]{ fill:var(--p-acc-700); }
+svg [fill="#4B5F70"]{ fill:var(--p-text); }
+svg [fill="#C9DDE6"]{ fill:var(--p-band-t); }
+
+/* ══════════════════════════════════════════════════════════════
+   28. 표준 모듈 부품 L13~L17, 공통 부품, 아이콘 (2026-11-16, D-119~D-123)
+   ══════════════════════════════════════════════════════════════ */
+/* 표준 모듈 시안 부품 (2026-11-16, D-119) - 레이아웃 L13~L17 + 공통 부품
+   theme-v2.css 다음에 읽는다. 색은 theme-v2 팔레트 변수만 쓴다. */
+
+/* 변수 표시: 사업마다 바꿀 값 */
+.var{ background:var(--p-var-bg); color:var(--p-var-fg); border-bottom:1px dashed var(--p-var-line);
+  padding:0 3px; border-radius:3px; font-weight:600; white-space:nowrap; }
+.hd-biz .var{ background:var(--p-var-bg); }
+
+/* 공통 부품 ① 슬로건 */
+.s-slogan{ text-align:center; padding:4px 0 2px; }
+.s-slogan .t{ font-family:var(--font-title,"Paperlogy"); font-weight:700; font-size:21px; color:var(--nv-700); }
+.s-slogan .d{ font-size:12.5px; color:var(--gy-600); margin-top:4px; }
+
+/* 공통 부품 ② 핵심 포인트 박스 (면 하단) */
+.s-point{ display:grid; grid-template-columns:104px 1fr; border:1.5px solid var(--nv-700); border-radius:10px; overflow:hidden; }
+.s-point .lb{ background:var(--nv-700); color:#fff; font-family:var(--font-title,"Paperlogy"); font-weight:700;
+  font-size:13.5px; display:flex; align-items:center; justify-content:center; text-align:center; }
+.s-point ul{ margin:0; padding:8px 14px 8px 26px; font-size:12.5px; color:var(--gy-600); }
+.s-point li{ margin:2px 0; }
+
+/* 공통 부품 ③ 특징 칸 (가로 n칸) */
+.s-feat{ display:grid; grid-template-columns:repeat(var(--n,4),1fr); gap:8px; }
+.s-feat .f{ border:1.5px solid var(--nv-300); border-radius:22px; padding:6px 10px; text-align:center; background:#fff; }
+.s-feat .f b{ display:block; color:var(--nv-700); font-size:12.5px; }
+.s-feat .f span{ display:block; color:var(--gy-600); font-size:11.5px; margin-top:1px; }
+
+/* L13 방사형: 중심 원 + 4사분면 */
+.s-radial{ position:relative; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.s-radial .q{ background:var(--mint); border:1px solid var(--gy-300); border-radius:14px; padding:12px 14px; min-height:150px; }
+.s-radial .q:nth-child(1){ padding-right:92px; } .s-radial .q:nth-child(2){ padding-left:92px; }
+.s-radial .q:nth-child(3){ padding-right:92px; } .s-radial .q:nth-child(4){ padding-left:92px; }
+.s-radial .q .h{ display:flex; align-items:center; gap:8px; font-family:var(--font-title,"Paperlogy"); font-weight:700; color:var(--nv-700); font-size:14.5px; }
+.s-radial .q .h i{ font-style:normal; background:var(--p-sec); color:#fff; border-radius:50%; width:22px; height:22px;
+  display:inline-flex; align-items:center; justify-content:center; font-size:12px; }
+.s-radial .q .h small{ font-family:inherit; font-weight:500; color:var(--nv-300); font-size:12px; }
+.s-radial .q ul{ margin:6px 0 0; padding-left:16px; font-size:12.5px; color:var(--gy-600); }
+.s-radial .q li{ margin:2px 0; }
+.s-radial .core{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:156px; height:156px; border-radius:50%;
+  background:var(--nv-700); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  box-shadow:0 0 0 8px #fff, 0 0 0 10px var(--nv-300); font-family:var(--font-title,"Paperlogy"); font-weight:700; font-size:16px; line-height:1.3; }
+.s-radial .core small{ font-weight:500; font-size:11.5px; color:var(--aq-300); margin-top:4px; }
+
+/* L14 목표 카드 */
+.s-kpi{ display:grid; grid-template-columns:repeat(var(--n,4),1fr); gap:10px; }
+.s-kpi .k{ border:1px solid var(--gy-300); border-top:4px solid var(--nv-700); border-radius:10px; padding:10px 10px 9px; text-align:center; background:#fff; }
+.s-kpi .k.on{ border-top-color:var(--p-acc); background:var(--p-acc-050); }
+.s-kpi .k.on .v{ color:var(--p-acc-700); }
+.s-kpi .id{ font-size:11px; color:var(--nv-300); }
+.s-kpi .nm{ font-family:var(--font-title,"Paperlogy"); font-weight:700; color:var(--nv-700); font-size:14px; margin-top:2px; }
+.s-kpi .v{ margin:8px 0 4px; font-family:var(--font-title,"Paperlogy"); font-weight:700; font-size:20px; color:var(--p-pri); }
+.s-kpi .v .var{ font-size:16px; }
+.s-kpi .v em{ font-style:normal; font-size:12.5px; color:var(--nv-700); margin-left:2px; }
+.s-kpi .d{ font-size:11.5px; color:var(--gy-600); border-top:1px dashed var(--gy-300); padding-top:5px; }
+
+/* L15 단계 × 활동 매트릭스 */
+.s-mx{ display:grid; grid-template-columns:86px repeat(var(--n,3),1fr); gap:6px; }
+.s-mx .ph{ background:var(--nv-700); color:#fff; border-radius:8px; padding:7px 8px; text-align:center;
+  font-family:var(--font-title,"Paperlogy"); font-weight:700; font-size:13.5px; position:relative; }
+.s-mx .ph b{ display:inline-block; background:rgba(255,255,255,.22); border-radius:10px; padding:0 7px; margin-right:6px; font-size:11.5px; }
+.s-mx .ph.on{ background:var(--p-acc); }
+.s-mx .rh{ background:var(--mint); color:var(--nv-700); border-radius:8px; display:flex; align-items:center; justify-content:center;
+  text-align:center; font-weight:700; font-size:12.5px; padding:6px; }
+.s-mx .cl{ border:1px solid var(--gy-300); border-radius:8px; padding:7px 8px; font-size:12px; color:var(--gy-600); }
+.s-mx .cl .bx{ border:1px solid var(--nv-300); border-radius:6px; padding:4px 6px; text-align:center; color:var(--nv-700); font-weight:600; background:#fff; }
+.s-mx .cl .bx + .bx{ margin-top:14px; position:relative; }
+.s-mx .cl .bx + .bx::before{ content:""; position:absolute; left:50%; top:-12px; border:5px solid transparent; border-top:7px solid var(--nv-300); transform:translateX(-50%); }
+.s-mx .cl ul{ margin:0; padding-left:14px; } .s-mx .cl li{ margin:1px 0; }
+.s-mx .cl.out{ text-align:center; font-weight:600; color:var(--nv-700); background:var(--p-surf-1); }
+
+/* L16 그림 상자 (SVG 구성도, 그래프 예시) */
+.s-fig{ position:relative; border:1px solid var(--gy-300); border-radius:12px; padding:10px; background:#fff; }
+.s-fig svg{ display:block; width:100%; height:auto; }
+.s-fig .ex{ position:absolute; top:8px; right:10px; background:var(--rd-500); color:#fff; font-size:11px; font-weight:700; border-radius:10px; padding:1px 9px; }
+.s-fig-row{ display:grid; grid-template-columns:var(--c,1.4fr 1fr); gap:12px; align-items:stretch; }
+.s-side{ border-left:3px solid var(--nv-700); padding:4px 0 4px 12px; font-size:12.5px; color:var(--gy-600); }
+.s-side .t{ font-weight:700; color:var(--nv-700); font-size:13.5px; margin-bottom:4px; }
+.s-side ul{ margin:0; padding-left:16px; } .s-side li{ margin:3px 0; }
+
+/* L17 영역 계층도 (사용자 → 영역별 항목) */
+.s-tree{ display:grid; grid-template-columns:76px repeat(var(--n,3),1fr); gap:10px; align-items:stretch; }
+.s-tree .who{ display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--nv-700); font-weight:700; font-size:12.5px; }
+.s-tree .who svg{ width:46px; height:46px; }
+.s-tree .ar{ border:1.5px solid var(--nv-300); border-radius:10px; overflow:hidden; background:#fff; }
+.s-tree .ar .h{ background:var(--nv-700); color:#fff; text-align:center; padding:5px; font-family:var(--font-title,"Paperlogy"); font-weight:700; font-size:13px; }
+.s-tree .ar .b{ padding:8px; display:flex; flex-direction:column; gap:6px; }
+.s-tree .ar .c{ background:var(--mint); border-radius:14px; text-align:center; padding:4px 6px; font-size:12px; color:var(--nv-700); font-weight:600; }
+.s-tree .ar .c small{ display:block; font-weight:400; color:var(--gy-600); font-size:11px; }
+
+/* 산식 상자 */
+.s-formula{ border:1.5px dashed var(--nv-300); border-radius:10px; padding:10px 14px; text-align:center; background:var(--p-surf-1); }
+.s-formula .f{ font-family:var(--font-title,"Paperlogy"); font-weight:700; color:var(--nv-700); font-size:15px; }
+.s-formula .d{ font-size:11.5px; color:var(--gy-600); margin-top:4px; }
+
+/* 2단 카드 */
+.s-two{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.s-two .c{ border:1px solid var(--gy-300); border-radius:10px; overflow:hidden; }
+.s-two .c .h{ background:var(--p-tint); color:var(--nv-700); font-weight:700; text-align:center; padding:5px; font-size:13px; }
+.s-two .c ul{ margin:0; padding:7px 12px 8px 26px; font-size:12.5px; color:var(--gy-600); }
+
+/* 표준 모듈 시안(body.std-sample)에서만: 바닥글 로고 자리를 변수로 표시 */
+.std-sample .page-footer .ft-logo-l, .std-sample .page-footer .ft-logo-r{ background-image:none !important; display:flex; align-items:center; }
+.std-sample .page-footer .ft-logo-r{ justify-content:flex-end; }
+.std-sample .page-footer .ft-logo-l::after{ content:"{발주처 로고}"; }
+.std-sample .page-footer .ft-logo-r::after{ content:"{제안사 로고}"; }
+.std-sample .page-footer .ft-logo-l::after, .std-sample .page-footer .ft-logo-r::after{ font-size:11px; font-weight:600; color:var(--p-var-fg);
+  background:var(--p-var-bg); border-bottom:1px dashed var(--p-var-line); padding:0 4px; border-radius:3px; white-space:nowrap; }
+.s-side ul.n{ list-style:none; padding-left:0; }
+
+/* 도해 아이콘 (스타일 1, D-123) + 기호 아이콘 (Tabler, D-123) */
+.ic-b{fill:var(--p-tint);stroke:var(--p-pri);stroke-width:2.6}
+.ic-s{fill:#fff;stroke:var(--p-pri);stroke-width:2.6}
+.ic-d,.ic-d0{fill:none;stroke:var(--p-pri);stroke-width:2.6}
+.ic-d2{fill:none;stroke:#fff;stroke-width:2.8}
+.ic-a{fill:var(--p-acc);stroke:none}
+.ic-ad{fill:none;stroke:var(--p-acc);stroke-width:2.6}
+.ic-r{fill:var(--p-alert);stroke:none}
+.dic *{stroke-linecap:round;stroke-linejoin:round}
+.tbi{ display:inline-block; vertical-align:-3px; margin-right:3px; }
+
+/* §28 추가 (2026-11-16, 품질 요구사항 모듈) */
+/* L18 궤도형: 가운데 원 + 둘레 원 n개 (위치는 stdlib.orbit() 이 계산) */
+.s-orbit{ position:relative; height:var(--h,330px); }
+.s-orbit .ring{ position:absolute; left:8%; right:8%; top:12%; bottom:12%; border:2px dashed var(--p-line); border-radius:50%; }
+.s-orbit .core{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:132px; height:132px; border-radius:50%;
+  background:var(--p-pri); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  box-shadow:0 0 0 7px #fff, 0 0 0 9px var(--p-sec); font-family:var(--font-title,"Paperlogy"); font-weight:700; font-size:15px; line-height:1.3; }
+.s-orbit .core small{ font-weight:500; font-size:11px; color:var(--p-band-t); margin-top:3px; }
+.s-orbit .ob{ position:absolute; transform:translate(-50%,-50%); width:118px; text-align:center; }
+.s-orbit .ob .c{ width:84px; height:84px; margin:0 auto; border-radius:50%; background:#fff; border:2px solid var(--p-sec);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:700; color:var(--p-pri); font-size:12.5px; line-height:1.25; }
+.s-orbit .ob.on .c{ border-color:var(--p-acc); background:var(--p-acc-050); }
+.s-orbit .ob .d{ font-size:11px; color:var(--p-text); margin-top:3px; line-height:1.3; }
+
+/* L19 확인/검증 띠: [단계…] → 가운데 원 → [단계…] */
+.s-vv{ display:grid; grid-template-columns:1fr 74px 1fr; gap:8px; align-items:center; }
+.s-vv .g{ border:1px solid var(--p-line); border-radius:10px; padding:6px 8px 8px; background:var(--p-surf); }
+.s-vv .g .hd{ text-align:center; font-weight:700; color:#fff; background:var(--p-sec); border-radius:12px; font-size:12px; padding:2px 0; margin-bottom:6px; }
+.s-vv .g.r .hd{ background:var(--p-pri); }
+.s-vv .g .st{ display:flex; align-items:center; justify-content:space-between; gap:4px; }
+.s-vv .g .st span{ flex:1; text-align:center; background:#fff; border:1px solid var(--p-sec); border-radius:6px; font-size:12px; font-weight:600; color:var(--p-pri); padding:3px 0; }
+.s-vv .g .st i{ font-style:normal; color:var(--p-sec); font-size:11px; }
+.s-vv .mid{ width:74px; height:74px; border-radius:50%; background:var(--p-acc); color:#fff; display:flex; align-items:center; justify-content:center;
+  text-align:center; font-weight:700; font-size:13px; line-height:1.2; box-shadow:0 0 0 5px var(--p-acc-050); }
+.s-vv .g .ds{ font-size:11.5px; color:var(--p-text); margin-top:6px; text-align:center; }
+
+/* 아이콘 흐름 띠: 도해 아이콘 + 라벨을 화살표로 잇는다 */
+.s-iflow{ display:flex; align-items:flex-start; justify-content:space-between; background:var(--p-surf); border-radius:12px; padding:12px 14px; }
+.s-iflow .n{ flex:0 0 auto; width:96px; text-align:center; font-size:12px; font-weight:700; color:var(--p-pri); }
+.s-iflow .n svg{ display:block; margin:0 auto 4px; }
+.s-iflow .n small{ display:block; font-weight:400; color:var(--p-text); font-size:11px; margin-top:1px; }
+.s-iflow .ar{ flex:1; height:2px; background:var(--p-sec); margin-top:26px; position:relative; min-width:16px; }
+.s-iflow .ar::after{ content:""; position:absolute; right:-2px; top:-5px; border:6px solid transparent; border-left:8px solid var(--p-sec); }
+
+/* ══════════════════════════════════════════════════════════════
+   29. 킥 부품 (2026-11-17, D-125) - 히어로 면, 큰 숫자, 차별점 배지, 약속 카드, 증거 블록, 예시 화면
+   ══════════════════════════════════════════════════════════════ */
+/* 차별점 배지: 제안사 고유 내용 표시. 면당 1~2개 */
+.k-diff{ display:inline-flex; align-items:center; gap:3px; background:var(--p-acc); color:#fff; font-size:10.5px; font-weight:700;
+  border-radius:10px; padding:1px 8px 1px 6px; vertical-align:2px; white-space:nowrap; }
+.k-diff::before{ content:"★"; font-size:9px; }
+
+/* 히어로 판 (모듈 첫 면) */
+.k-hero{ position:relative; background:linear-gradient(135deg, var(--p-pri-900) 0%, var(--p-pri) 100%); border-radius:16px; color:#fff;
+  padding:22px 24px 64px; display:grid; grid-template-columns:1.25fr 1fr; gap:10px; align-items:center; overflow:hidden; }
+.k-hero::after{ content:""; position:absolute; right:-60px; top:-60px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.06); }
+.k-hero .kk{ font-size:12px; font-weight:700; color:var(--p-acc); letter-spacing:.5px; }
+.k-hero .hl{ font-family:var(--font-title,"Paperlogy"); font-weight:800; font-size:27px; line-height:1.32; margin-top:6px; }
+.k-hero .hl em{ font-style:normal; color:var(--p-on-dark-acc); }
+.k-hero .sb{ font-size:12.5px; color:var(--p-band-t); margin-top:10px; line-height:1.5; }
+.k-hero .vis{ position:relative; z-index:1; }
+.k-hero .vis svg{ display:block; width:100%; height:auto; }
+.k-hero .var{ background:rgba(255,255,255,.16); color:#fff; border-bottom-color:var(--p-on-dark-acc); }
+
+/* 큰 숫자 (히어로 아래에 겹치거나 단독) */
+.k-nums{ display:grid; grid-template-columns:repeat(var(--n,3),1fr); gap:10px; position:relative; z-index:2; }
+.k-nums.lift{ margin:-50px 16px 0; }
+.k-num{ background:#fff; border-radius:12px; box-shadow:0 4px 14px rgba(21,55,110,.14); border:1px solid var(--p-line); padding:10px 12px 9px; text-align:center; }
+.k-num .lb{ font-size:11.5px; color:var(--p-sec); font-weight:700; }
+.k-num .v{ font-family:var(--font-title,"Paperlogy"); font-weight:800; font-size:34px; line-height:1.15; color:var(--p-pri); margin-top:2px; }
+.k-num .v .var{ font-size:20px; }
+.k-num .v em{ font-style:normal; font-size:15px; font-weight:700; margin-left:2px; }
+.k-num .d{ font-size:11px; color:var(--p-text); }
+.k-num.on .v{ color:var(--p-acc-700); }
+.k-num.on{ border-top:4px solid var(--p-acc); }
+
+/* 단계 사슬 (안전장치 등): 아이콘 + 제목 + 설명, 화살표 연결 */
+.k-chain{ display:grid; grid-template-columns:repeat(var(--n,4),1fr); gap:14px; }
+.k-chain .s{ position:relative; border:1px solid var(--p-line); border-radius:12px; padding:10px 8px 9px; text-align:center; background:#fff; }
+.k-chain .s + .s::before{ content:""; position:absolute; left:-13px; top:42px; border:6px solid transparent; border-left:8px solid var(--p-sec); }
+.k-chain .s svg{ display:block; margin:0 auto 4px; }
+.k-chain .s .no{ position:absolute; left:8px; top:8px; font-size:11px; font-weight:800; color:var(--p-sec); }
+.k-chain .s b{ display:block; color:var(--p-pri); font-size:13px; }
+.k-chain .s span{ display:block; color:var(--p-text); font-size:11.5px; margin-top:3px; line-height:1.4; }
+.k-chain .s.on{ border:2px solid var(--p-acc); background:var(--p-acc-050); }
+.k-chain .s .k-diff{ position:absolute; right:6px; top:-9px; }
+
+/* 약속 카드: 약속 + 미달 시 조치 + 확인 방법 */
+.k-promise{ border:2px solid var(--p-pri); border-radius:14px; overflow:hidden; }
+.k-promise .hd{ display:flex; align-items:center; gap:8px; background:var(--p-pri); color:#fff; padding:8px 14px;
+  font-family:var(--font-title,"Paperlogy"); font-weight:700; font-size:15px; }
+.k-promise .hd small{ font-family:inherit; font-weight:500; font-size:11.5px; color:var(--p-band-t); margin-left:auto; }
+.k-promise table{ width:100%; border-collapse:collapse; font-size:12.5px; }
+.k-promise th{ background:var(--p-tint); color:var(--p-pri); font-weight:700; padding:6px 8px; text-align:center; border-bottom:1px solid var(--p-line); }
+.k-promise td{ padding:7px 10px; border-bottom:1px solid var(--p-line); color:var(--p-text); vertical-align:middle; }
+.k-promise td:first-child{ font-weight:700; color:var(--p-pri); }
+.k-promise td.fix{ background:var(--p-acc-050); }
+.k-promise tr:last-child td{ border-bottom:0; }
+
+/* 증거 블록: 유사 사업 실측 전후 */
+.k-proof{ display:grid; grid-template-columns:120px 1fr; border-radius:14px; overflow:hidden; border:1px solid var(--p-line); }
+.k-proof .lb{ background:var(--p-pri-900); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:10px;
+  font-family:var(--font-title,"Paperlogy"); font-weight:700; font-size:15px; }
+.k-proof .lb small{ font-weight:500; font-size:11px; color:var(--p-band-t); margin-top:4px; }
+.k-proof .bd{ display:grid; grid-template-columns:repeat(var(--n,2),1fr); gap:0; }
+.k-proof .it{ padding:10px 14px; border-left:1px solid var(--p-line); }
+.k-proof .it:first-child{ border-left:0; }
+.k-proof .it .t{ font-size:12px; font-weight:700; color:var(--p-pri); }
+.k-proof .ba{ display:flex; align-items:baseline; gap:8px; margin-top:4px; font-family:var(--font-title,"Paperlogy"); font-weight:800; }
+.k-proof .ba .b{ font-size:18px; color:var(--p-text); text-decoration:line-through; text-decoration-color:rgba(214,69,69,.6); }
+.k-proof .ba .ar{ color:var(--p-acc); font-size:16px; }
+.k-proof .ba .a{ font-size:28px; color:var(--p-acc-700); }
+.k-proof .it .s{ font-size:11px; color:var(--p-text); margin-top:2px; }
+
+/* 예시 화면: 브라우저 틀 + 번호 말풍선 */
+.k-screen{ border:1px solid var(--p-gray-200); border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 6px 18px rgba(21,55,110,.12); position:relative; }
+.k-screen .bar{ display:flex; align-items:center; gap:5px; background:var(--p-gray-75); padding:6px 10px; border-bottom:1px solid var(--p-frame-line); }
+.k-screen .bar i{ width:8px; height:8px; border-radius:50%; background:var(--p-gray-200); }
+.k-screen .bar span{ margin-left:8px; flex:1; background:#fff; border-radius:8px; font-size:10px; color:var(--p-gray-500); padding:1px 10px; }
+.k-screen .body{ padding:10px; }
+.k-screen .ex{ position:absolute; top:6px; right:8px; background:var(--p-acc); color:#fff; font-size:10.5px; font-weight:700; border-radius:9px; padding:0 8px; }
+.k-call{ position:absolute; width:20px; height:20px; border-radius:50%; background:var(--p-acc); color:#fff; font-size:11px; font-weight:800;
+  display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 3px #fff; z-index:3; }
+/* 대시보드 목업 조각 */
+.k-db{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+.k-db .tile{ border:1px solid var(--p-line); border-radius:6px; padding:5px 7px; }
+.k-db .tile .l{ font-size:9.5px; color:var(--p-gray-500); }
+.k-db .tile .n{ font-family:var(--font-title,"Paperlogy"); font-weight:800; font-size:17px; color:var(--p-pri); }
+.k-db .tile .n.ok{ color:var(--p-ok); } .k-db .tile .n.w{ color:var(--p-acc-700); }
+.k-db .tile .n small{ font-size:10px; font-weight:600; color:var(--p-gray-500); margin-left:2px; }
+.k-db .wide{ grid-column:span 3; border:1px solid var(--p-line); border-radius:6px; padding:5px 7px; }
+.k-db .side{ grid-column:span 1; border:1px solid var(--p-line); border-radius:6px; padding:5px 7px; font-size:9.5px; color:var(--p-text); }
+.k-db .side .r{ display:flex; justify-content:space-between; padding:2px 0; border-bottom:1px dashed var(--p-line); }
+.k-db .ttl{ font-size:10px; font-weight:700; color:var(--p-pri); margin-bottom:3px; }
+.k-db .bars .r{ display:grid; grid-template-columns:34px 1fr 30px; align-items:center; gap:4px; font-size:9.5px; color:var(--p-text); margin:2px 0; }
+.k-db .bars .bg{ height:7px; background:var(--p-surf); border-radius:4px; overflow:hidden; }
+.k-db .bars .fg{ height:100%; background:var(--p-sec); border-radius:4px; }
+.k-db .bars .fg.w{ background:var(--p-acc); }
+/* 변수 칩이 큰 숫자 안에 들어갈 때 크기 조정 (시안 전용 표시) */
+.k-num .v .var{ font-size:15px; vertical-align:4px; }
+.k-proof{ grid-template-columns:96px 1fr; }
+.k-proof .it{ min-width:0; }
+.k-proof .ba{ flex-wrap:wrap; }
+.k-proof .ba .var{ font-size:12px; vertical-align:3px; }
+.k-proof .ba .a .var{ font-size:13px; }
+
+/* ══════════════════════════════════════════════════════════════
+   30. A3 가로 레이아웃 W1~W5 (2026-11-17, D-125) - .page.wide (1588 × 1123), 본문 폭 1492px
+   W1 한 장 요약 / W2 요구사항 대응 맵 / W3 단계 타임라인 / W4 전후 비교 / W5 큰 화면 시연
+   ══════════════════════════════════════════════════════════════ */
+.page.wide.t-band::before{ width:100%; }
+.t-a3 .content{ display:flex; flex-direction:column; gap:10px; }
+.t-a3 .content > :first-child{ flex:1; min-height:0; }
+.t-a3 .content > .row{ margin:0; }
+
+/* W1 한 장 요약: 왼쪽 결론 기둥 | 가운데 전체 그림 | 오른쪽 약속, 증거 */
+.w-sum{ display:grid; grid-template-columns:var(--wc,350px 1fr 330px); gap:18px; height:100%; }
+.w-col{ display:flex; flex-direction:column; gap:12px; min-width:0; }
+.w-hero{ background:linear-gradient(160deg, var(--p-pri-900) 0%, var(--p-pri) 100%); color:#fff; border-radius:16px; padding:20px 20px 16px;
+  display:flex; flex-direction:column; gap:10px; flex:1; position:relative; overflow:hidden; }
+.w-hero::after{ content:""; position:absolute; right:-70px; bottom:-70px; width:240px; height:240px; border-radius:50%; background:rgba(255,255,255,.06); }
+.w-hero .kk{ font-size:12px; font-weight:700; color:var(--p-acc); letter-spacing:.5px; }
+.w-hero .hl{ font-family:var(--font-title,"Paperlogy"); font-weight:800; font-size:28px; line-height:1.3; }
+.w-hero .hl em{ font-style:normal; color:var(--p-on-dark-acc); }
+.w-hero .sb{ font-size:12.5px; color:var(--p-band-t); line-height:1.5; }
+.w-hero .var{ background:rgba(255,255,255,.16); color:#fff; border-bottom-color:var(--p-on-dark-acc); }
+.w-hero .k-num{ text-align:left; display:grid; grid-template-columns:1fr auto; align-items:center; padding:8px 12px; box-shadow:none; position:relative; z-index:1; }
+.w-hero .k-num .v{ font-size:26px; grid-row:span 2; }
+.w-hero .k-num .lb{ grid-column:1; } .w-hero .k-num .d{ grid-column:1; }
+.w-hero .gz{ position:relative; z-index:1; margin-top:auto; }
+.w-box{ border:1px solid var(--p-line); border-radius:14px; padding:10px 12px; background:#fff; }
+.w-box > .t{ font-family:var(--font-title,"Paperlogy"); font-weight:700; color:var(--p-pri); font-size:15px; margin-bottom:8px; display:flex; align-items:center; gap:6px; }
+.w-box > .t .k-diff{ margin-left:auto; }
+
+/* W3 단계 타임라인: 단계 머리 + 줄(레인)마다 막대, 이정표 */
+.w-time{ --lb:132px; }
+.w-time .ph{ display:grid; grid-template-columns:var(--lb) repeat(var(--n),1fr); gap:4px; margin-bottom:6px; }
+.w-time .ph div{ background:var(--p-pri); color:#fff; text-align:center; font-weight:700; font-size:13px; padding:6px 0;
+  clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%); }
+.w-time .ph div:first-child{ background:transparent; clip-path:none; }
+.w-time .ph div:nth-child(2){ clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); }
+.w-time .ln{ display:grid; grid-template-columns:var(--lb) repeat(var(--n),1fr); gap:4px 4px; align-items:center; padding:7px 0; border-bottom:1px dashed var(--p-line);
+}
+.w-time .ln .lb{ grid-column:1; display:flex; align-items:center; gap:6px; font-weight:700; color:var(--p-pri); font-size:12.5px; line-height:1.25; }
+.w-time .ln .lb svg{ flex:0 0 auto; }
+.w-time .ln .bar{ background:var(--p-tint); border:1px solid var(--p-sec); border-radius:14px; padding:4px 10px; font-size:12px; color:var(--p-pri); font-weight:600;
+  position:relative; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.w-time .ln .bar.on{ background:var(--p-acc-050); border:1.5px solid var(--p-acc); color:var(--p-acc-700); }
+.w-time .ln .bar.dk{ background:var(--p-pri); border-color:var(--p-pri); color:#fff; }
+.w-time .ln .ms{ justify-self:center; display:flex; align-items:center; gap:4px; font-size:11.5px; font-weight:700; color:var(--p-acc-700); }
+.w-time .ln .ms::before{ content:""; width:11px; height:11px; background:var(--p-acc); transform:rotate(45deg); flex:0 0 auto; }
+
+/* W2 요구사항 대응 맵: 요구사항 → 해결 방안 → 효과 */
+.w-map{ display:grid; grid-template-columns:var(--mc,1fr 34px 1.5fr 34px 1fr); gap:8px 0; align-items:stretch; }
+.w-map .hd{ text-align:center; font-weight:700; color:#fff; background:var(--p-pri); border-radius:10px; padding:6px; font-size:14px; }
+.w-map .hd.ef{ background:var(--p-acc); }
+.w-map .gap{ display:flex; align-items:center; justify-content:center; }
+.w-map .gap::after{ content:""; border:8px solid transparent; border-left:11px solid var(--p-sec); margin-left:6px; }
+.w-map .hgap::after{ border:0; }
+.w-map .rq, .w-map .so, .w-map .ef{ border:1px solid var(--p-line); border-radius:10px; padding:8px 12px; background:#fff; }
+.w-map .rq{ border-left:4px solid var(--p-pri); }
+.w-map .rq .id{ font-size:11px; color:var(--p-sec); font-weight:700; }
+.w-map .rq b{ display:block; color:var(--p-pri); font-size:14px; }
+.w-map .rq span{ font-size:12px; color:var(--p-text); }
+.w-map .so{ display:grid; grid-template-columns:auto 1fr; gap:4px 10px; align-items:center; }
+.w-map .so svg{ grid-row:span 2; }
+.w-map .so b{ color:var(--p-pri); font-size:13.5px; }
+.w-map .so ul{ margin:0; padding-left:16px; font-size:12px; color:var(--p-text); }
+.w-map .so .k-diff{ justify-self:start; }
+.w-map .ef{ background:var(--p-acc-050); border-color:var(--p-acc-line); }
+.w-map .ef b{ display:block; color:var(--p-acc-700); font-family:var(--font-title,"Paperlogy"); font-size:18px; font-weight:800; }
+.w-map .ef span{ font-size:12px; color:var(--p-text); }
+
+/* W4 전후 비교: As-Is | 화살표 | To-Be */
+.w-ba{ display:grid; grid-template-columns:1fr 92px 1.15fr; gap:0; align-items:stretch; }
+.w-ba .pn{ border-radius:16px; padding:14px 16px; display:flex; flex-direction:column; gap:10px; }
+.w-ba .pn.as{ background:var(--p-gray-50); border:1px solid var(--p-gray-150); }
+.w-ba .pn.tb{ background:#fff; border:2px solid var(--p-pri); box-shadow:0 6px 18px rgba(21,55,110,.10); }
+.w-ba .pn .hd{ display:flex; align-items:center; gap:8px; font-family:var(--font-title,"Paperlogy"); font-weight:800; font-size:20px; }
+.w-ba .pn.as .hd{ color:var(--p-gray-600); } .w-ba .pn.tb .hd{ color:var(--p-pri); }
+.w-ba .pn .hd small{ font-family:inherit; font-size:12px; font-weight:600; padding:2px 10px; border-radius:10px; }
+.w-ba .pn.as .hd small{ background:var(--p-gray-150); color:var(--p-gray-600); } .w-ba .pn.tb .hd small{ background:var(--p-acc); color:#fff; }
+.w-ba .mid{ display:flex; align-items:center; justify-content:center; }
+.w-ba .mid div{ width:70px; height:70px; border-radius:50%; background:var(--p-acc); color:#fff; display:flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:14px; text-align:center; line-height:1.2; box-shadow:0 0 0 6px var(--p-acc-050); }
+.w-ba .it{ display:grid; grid-template-columns:44px 1fr; gap:10px; align-items:center; border-radius:10px; padding:8px 10px; background:#fff; }
+.w-ba .pn.as .it{ background:#fff; opacity:.92; } .w-ba .pn.as .it svg{ filter:grayscale(1); opacity:.7; }
+.w-ba .pn.tb .it{ background:var(--p-surf); }
+.w-ba .it b{ display:block; font-size:14px; } .w-ba .pn.as .it b{ color:var(--p-gray-700); } .w-ba .pn.tb .it b{ color:var(--p-pri); }
+.w-ba .it span{ font-size:12px; color:var(--p-text); }
+.w-ba .res{ margin-top:auto; border-radius:10px; padding:10px 12px; font-weight:700; font-size:14px; text-align:center; }
+.w-ba .pn.as .res{ background:var(--p-gray-100); color:var(--p-gray-700); } .w-ba .pn.tb .res{ background:var(--p-pri); color:#fff; }
+
+/* W5 큰 화면 시연: 화면 2/3 + 설명 1/3 */
+.w-scr{ display:grid; grid-template-columns:var(--sc,2fr 1fr); gap:20px; align-items:start; }
+.w-scr .k-screen .body{ padding:16px; }
+.w-scr .k-db{ gap:10px; } .w-scr .k-db .tile{ padding:10px 12px; } .w-scr .k-db .tile .l{ font-size:12px; } .w-scr .k-db .tile .n{ font-size:30px; }
+.w-scr .k-db .ttl{ font-size:13px; } .w-scr .k-db .side{ font-size:12.5px; } .w-scr .k-db .bars .r{ font-size:12px; grid-template-columns:44px 1fr 40px; } .w-scr .k-db .bars .bg{ height:11px; }
+.w-scr .k-call{ width:28px; height:28px; font-size:14px; }
+.w-co{ display:flex; flex-direction:column; gap:10px; }
+.w-co .c{ display:grid; grid-template-columns:30px 1fr; gap:10px; border:1px solid var(--p-line); border-radius:12px; padding:10px 12px; background:#fff; }
+.w-co .c i{ font-style:normal; width:28px; height:28px; border-radius:50%; background:var(--p-acc); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; }
+.w-co .c b{ display:block; color:var(--p-pri); font-size:14px; } .w-co .c span{ font-size:12.5px; color:var(--p-text); line-height:1.45; }
+.w-co .c.on{ border:1.5px solid var(--p-acc); background:var(--p-acc-050); }
+.w-hero .k-num .var{ background:var(--p-var-bg); color:var(--p-var-fg); border-bottom-color:var(--p-var-line); }
+.w-time .ln{ padding:10px 0; }
+.w-time .ln .bar{ white-space:normal; overflow:visible; line-height:1.35; font-size:12.5px; }
+.w-sum .w-col > .w-box:first-child{ flex:1; display:flex; flex-direction:column; }
+.w-sum .w-col > .w-box:first-child > .w-time{ flex:1; display:flex; flex-direction:column; }
+.w-sum .w-col > .w-box:first-child > .w-time .ln{ flex:1; }
+.w-sum .w-col > .w-box:first-child > .w-co{ flex:1; justify-content:space-around; }
+
+/* A3 면 채우기: 주 레이아웃이 남는 높이를 채운다 */
+.t-a3 .content > .w-box{ display:flex; flex-direction:column; }
+.t-a3 .content > .w-box > .w-time{ flex:1; display:flex; flex-direction:column; }
+.t-a3 .content > .w-box > .w-time .ln{ flex:1; }
+.w-map{ grid-template-rows:auto; grid-auto-rows:1fr; }
+.w-map .rq b{ font-size:16px; } .w-map .rq span, .w-map .so ul, .w-map .ef span{ font-size:13px; }
+.w-map .so b{ font-size:15px; } .w-map .ef b{ font-size:24px; }
+.w-map .rq, .w-map .so, .w-map .ef{ display:flex; flex-direction:column; justify-content:center; }
+.w-map .so{ display:grid; align-content:center; }
+.w-ba .pn{ height:100%; box-sizing:border-box; } .w-ba .it{ flex:1; } .w-ba .it b{ font-size:16px; } .w-ba .it span{ font-size:13px; }
+.w-ba .it svg{ width:52px; height:52px; } .w-ba .it{ grid-template-columns:56px 1fr; }
+.w-scr{ height:100%; align-items:stretch; }
+.w-scr .k-screen{ display:flex; flex-direction:column; } .w-scr .k-screen .body{ flex:1; display:flex; }
+.w-scr .k-db{ flex:1; grid-template-rows:auto 1fr auto; }
+.w-scr .k-db .wide svg{ width:100%; height:calc(100% - 20px); }
+.w-co{ justify-content:space-between; } .w-scr .w-co .c{ flex:1; align-items:center; }
+.w-co .c b{ font-size:16px; } .w-co .c span{ font-size:13.5px; }
+
+/* ══════════════════════════════════════════════════════════════
+   31. 열 카드, 리드 제목 (2026-11-20, 테마 N1 시안에서 추가. 모든 테마 공통)
+   ══════════════════════════════════════════════════════════════ */
+.x-lead{ display:flex; flex-direction:column; gap:3px; }
+.x-lead b{ font-family:var(--font-title,"Paperlogy"); font-weight:600; font-size:26px; color:var(--p-pri-900); }
+.x-lead span{ font-size:14px; color:var(--p-pri); }
+.x-cols{ display:grid; grid-template-columns:var(--xc,1fr 1.2fr .67fr); gap:12px; align-items:stretch; }
+.x-col{ background:var(--p-surf); border:1px solid var(--p-line); border-radius:16px; padding:17px 19px; display:flex; flex-direction:column; align-items:center; gap:15px; min-width:0; }
+.x-col > b{ font-weight:700; font-size:14px; color:var(--p-text); }
+.x-col ul{ list-style:none; margin:0; padding:0; width:100%; display:flex; flex-direction:column; gap:8px; }
+.x-col li{ font-size:13px; color:var(--p-text); text-align:center; padding-bottom:8px; border-bottom:1.3px solid var(--p-line); }
+.x-col.key li{ color:var(--p-pri); }

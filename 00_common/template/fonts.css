@@ -1,0 +1,158 @@
+/* ============================================================
+   fonts.css — 제안서 공통 폰트 정의
+   전기통신금융사기 통합분석대응시스템 3년차 고도화
+
+   [적용 원칙]
+   · 상단(헤더) · 타이틀  → Paperlogy
+   · 본문 · 표 · 캡션      → Pretendard
+
+   [경로 규칙]
+   url()은 이 CSS 파일 기준 상대경로로 해석되므로,
+   HTML 파일이 어느 폴더 깊이에 있어도 수정 없이 동작한다.
+
+   [PDF 렌더 주의]
+   font-display:block 필수 — 폰트 로드 완료 전 스냅샷되면
+   대체 폰트 메트릭으로 조판되어 페이지 넘침이 발생한다.
+   렌더 스크립트에서 document.fonts.ready 대기 필요.
+
+   [폰트 파일 형식 제약 — 반드시 .ttf 사용]
+   Chromium PDF 출력 시 형식에 따라 임베딩 결과가 달라진다.
+     · .ttf (TrueType)     → CID TrueType · 이름 O · 서브셋 O   [정상]
+     · .otf (OpenType CFF) → Type 3 · 이름 없음 · 서브셋 X      [퇴화]
+     · .ttc (컬렉션)       → Type 3                             [퇴화]
+   폰트를 추가할 때 .otf/.ttc를 그대로 넣으면 임베딩 품질이 떨어진다.
+   .ttf 버전을 구하거나 fonttools로 변환 후 등록할 것.
+   ============================================================ */
+
+/* ---------- Paperlogy — 상단 · 타이틀 ---------- */
+@font-face { font-family:"Paperlogy"; font-weight:100; font-style:normal; font-display:block;
+  src:url("../assets/fonts/Paperlogy-1Thin.ttf") format("truetype"); }
+@font-face { font-family:"Paperlogy"; font-weight:200; font-style:normal; font-display:block;
+  src:url("../assets/fonts/Paperlogy-2ExtraLight.ttf") format("truetype"); }
+@font-face { font-family:"Paperlogy"; font-weight:300; font-style:normal; font-display:block;
+  src:url("../assets/fonts/Paperlogy-3Light.ttf") format("truetype"); }
+@font-face { font-family:"Paperlogy"; font-weight:400; font-style:normal; font-display:block;
+  src:url("../assets/fonts/Paperlogy-4Regular.ttf") format("truetype"); }
+@font-face { font-family:"Paperlogy"; font-weight:500; font-style:normal; font-display:block;
+  src:url("../assets/fonts/Paperlogy-5Medium.ttf") format("truetype"); }
+@font-face { font-family:"Paperlogy"; font-weight:600; font-style:normal; font-display:block;
+  src:url("../assets/fonts/Paperlogy-6SemiBold.ttf") format("truetype"); }
+@font-face { font-family:"Paperlogy"; font-weight:700; font-style:normal; font-display:block;
+  src:url("../assets/fonts/Paperlogy-7Bold.ttf") format("truetype"); }
+@font-face { font-family:"Paperlogy"; font-weight:800; font-style:normal; font-display:block;
+  src:url("../assets/fonts/Paperlogy-8ExtraBold.ttf") format("truetype"); }
+@font-face { font-family:"Paperlogy"; font-weight:900; font-style:normal; font-display:block;
+  src:url("../assets/fonts/Paperlogy-9Black.ttf") format("truetype"); }
+
+/* ---------- Pretendard — 본문 ---------- */
+@font-face { font-family:"Pretendard"; font-weight:100; font-style:normal; font-display:block;
+  src:url("../assets/fonts/Pretendard-Thin.ttf") format("truetype"); }
+@font-face { font-family:"Pretendard"; font-weight:200; font-style:normal; font-display:block;
+  src:url("../assets/fonts/Pretendard-ExtraLight.ttf") format("truetype"); }
+@font-face { font-family:"Pretendard"; font-weight:300; font-style:normal; font-display:block;
+  src:url("../assets/fonts/Pretendard-Light.ttf") format("truetype"); }
+@font-face { font-family:"Pretendard"; font-weight:400; font-style:normal; font-display:block;
+  src:url("../assets/fonts/Pretendard-Regular.ttf") format("truetype"); }
+@font-face { font-family:"Pretendard"; font-weight:500; font-style:normal; font-display:block;
+  src:url("../assets/fonts/Pretendard-Medium.ttf") format("truetype"); }
+@font-face { font-family:"Pretendard"; font-weight:600; font-style:normal; font-display:block;
+  src:url("../assets/fonts/Pretendard-SemiBold.ttf") format("truetype"); }
+@font-face { font-family:"Pretendard"; font-weight:700; font-style:normal; font-display:block;
+  src:url("../assets/fonts/Pretendard-Bold.ttf") format("truetype"); }
+@font-face { font-family:"Pretendard"; font-weight:800; font-style:normal; font-display:block;
+  src:url("../assets/fonts/Pretendard-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family:"Pretendard"; font-weight:900; font-style:normal; font-display:block;
+  src:url("../assets/fonts/Pretendard-Black.ttf") format("truetype"); }
+
+/* ============================================================
+   폰트 역할 변수 — 교체는 이 두 줄만 수정
+   ============================================================ */
+:root{
+  --font-title: "Paperlogy", "Pretendard", sans-serif;   /* 상단 · 타이틀 */
+  --font-body : "Pretendard", "Paperlogy", sans-serif;   /* 본문 · 표 */
+}
+
+/* ============================================================
+   적용 규칙
+   ============================================================ */
+
+/* 기본값 = 본문 */
+html, body{
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: -0.01em;   /* Pretendard 한글 가독성 보정 */
+}
+
+/* 상단 영역 · 타이틀 = Paperlogy */
+.page-header,          /* 페이지 상단 밴드 */
+.page-header *,
+.chapter-label,        /* 장 표기 (Ⅲ. 기술 및 기능) */
+.page-title,           /* 페이지 대제목 */
+.section-title,        /* 절 제목 */
+.subsection-title,     /* 소절 제목 */
+h1, h2, h3, h4, h5, h6{
+  font-family: var(--font-title);
+}
+
+/* 타이틀 계층 기본 굵기 — Paperlogy 9단계 활용 */
+.page-title      { font-weight: 800; }
+.section-title   { font-weight: 700; }
+.subsection-title{ font-weight: 600; }
+.chapter-label   { font-weight: 500; }
+
+/* 본문 요소는 명시적으로 본문 폰트 유지 (타이틀 내부 포함) */
+p, li, td, th, dd, dt,
+.body-text, .table-cell, .caption, .note, .page-number{
+  font-family: var(--font-body);
+}
+
+/* 표 헤더는 본문 폰트 + 굵기로 구분 (타이틀 폰트 미적용) */
+th{ font-weight: 600; }
+
+/* 캡션 · 주석 */
+.caption, .note{ font-weight: 400; }
+
+/* 숫자 정렬 — 표 안 수치 컬럼 */
+.num{ font-variant-numeric: tabular-nums; }
+
+/* ---------- N1Sym 기호 보충 (2026-11-27, 세션 S-FM) ----------
+   Pretendard, Paperlogy, Wanted Sans, esamanru 에 없는 기호(▸ ⇄ ⇢ ➜ ✔ ✕ ┆ ┅ ⋮ ∙)가 시스템 글꼴로 떨어져
+   PDF 에서 Type3 로 나가는 문제를 막는다. DejaVu Sans(자유 라이선스)에서 10자만 뽑은 .ttf.
+   같은 family 이름 + unicode-range, 굵기별로 선언(범위 선언은 Chromium 이 굵기 묶음에서 빼서 안 먹음).
+   본문 HTML 은 고칠 필요 없음 */
+@font-face { font-family:"Pretendard"; font-weight:100; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Pretendard"; font-weight:200; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Pretendard"; font-weight:300; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Pretendard"; font-weight:400; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Pretendard"; font-weight:500; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Pretendard"; font-weight:600; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Pretendard"; font-weight:700; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Pretendard"; font-weight:800; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Pretendard"; font-weight:900; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Paperlogy"; font-weight:100; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Paperlogy"; font-weight:200; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Paperlogy"; font-weight:300; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Paperlogy"; font-weight:400; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Paperlogy"; font-weight:500; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Paperlogy"; font-weight:600; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Paperlogy"; font-weight:700; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Paperlogy"; font-weight:800; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Paperlogy"; font-weight:900; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Wanted Sans"; font-weight:100; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Wanted Sans"; font-weight:200; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Wanted Sans"; font-weight:300; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Wanted Sans"; font-weight:400; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Wanted Sans"; font-weight:500; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Wanted Sans"; font-weight:600; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Wanted Sans"; font-weight:700; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Wanted Sans"; font-weight:800; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"Wanted Sans"; font-weight:900; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"esamanru"; font-weight:100; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"esamanru"; font-weight:200; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"esamanru"; font-weight:300; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"esamanru"; font-weight:400; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"esamanru"; font-weight:500; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"esamanru"; font-weight:600; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"esamanru"; font-weight:700; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"esamanru"; font-weight:800; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
+@font-face { font-family:"esamanru"; font-weight:900; font-style:normal; font-display:block; src:url("../assets/fonts/N1Sym.ttf") format("truetype"); unicode-range:U+25B8, U+21C4, U+21E2, U+279C, U+2714, U+2715, U+2505-2506, U+22EE, U+2219; }
