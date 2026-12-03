@@ -567,3 +567,7 @@ section.page.t-band.n1:has(.pf-mark) .content{top:195px!important;height:855px!i
 
 /* 2026-11-29: 2단 높이 맞춤(.eqh)에서 소제목 줄은 늘리지 않음 (소제목이 가운데로 밀려 좌우 시작 위치가 어긋나는 문제) */
 .page.t-band.n1 .eqh>div>.row:has(.h-sub){ flex:0 0 auto; }
+
+/* 제목 앞 적색 라벨 (전략 1 등) - Doc.page(tag=) (2026-12-03) */
+.n1 .n1-title h1 .h1-tag{ display:inline-block; background:var(--n1-red); color:#fff; font-family:var(--n1-text);
+  font-size:15px; font-weight:700; line-height:1; padding:7px 12px; border-radius:6px; margin-right:12px; vertical-align:7px; letter-spacing:0; }
