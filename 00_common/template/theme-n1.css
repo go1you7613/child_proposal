@@ -619,3 +619,10 @@ section.page.t-band.n1:has(.pf-mark) .content{top:195px!important;height:855px!i
 .n1 .s-mx .ph b{ flex:none; margin-right:0; font-size:10px; }
 .n1 .s-mx .rh{ background:#DCE7FF; color:#0347D9; font-weight:800; }
 .n1 .s-mx .cl{ border-radius:8px; }
+/* 2026-12-04 검수 2: 가로형 매트릭스 (matrix_t) - 단계는 왼쪽 행 머리, 위 머리는 가운데. 글머리 없는 칸은 세로 가운데 (S-66) */
+.n1 .s-mxt .ph{ justify-content:center; text-align:center; }
+.n1 .s-mx .rh-t{ flex-direction:column; gap:2px; padding:8px 6px; text-align:center; }
+.n1 .s-mx .rh-t b{ background:#0347D9; color:#fff; border-radius:9px; padding:0 7px; font-size:10px; line-height:16px; }
+.n1 .s-mx .rh-t span{ font-size:12.5px; }
+.n1 .s-mx .rh-t em{ font-style:normal; font-size:11px; font-weight:600; color:#427EFF; }
+.n1 .s-mx .cl:not(:has(ul)){ display:flex; flex-direction:column; justify-content:center; }
